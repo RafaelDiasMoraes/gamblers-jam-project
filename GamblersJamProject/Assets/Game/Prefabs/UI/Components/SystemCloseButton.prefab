@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 7380567444335450110}
   - component: {fileID: 1941733959254959066}
   m_Layer: 5
-  m_Name: CloseButton
+  m_Name: SystemCloseButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
