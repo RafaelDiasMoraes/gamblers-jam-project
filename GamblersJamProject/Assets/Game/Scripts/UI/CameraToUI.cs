@@ -1,0 +1,27 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class CameraToUI : MonoBehaviour
+{
+    [SerializeField] private Camera cam;
+
+    private RenderTexture rt;
+
+    private void Start()
+    {
+        var windowsUI = BasicUIManager.Instance.GetUI<WindowsUI>();
+        
+        var rawImage = windowsUI.RawImage;
+        
+        Rect r = rawImage.rectTransform.rect;
+        rt = new RenderTexture((int)r.width, (int)r.height, 24);
+        cam.targetTexture = rt;
+        rawImage.texture = rt;
+    }
+
+    private void OnDestroy()
+    {
+        if (cam != null) cam.targetTexture = null;
+        if (rt != null) rt.Release();
+    }
+}
