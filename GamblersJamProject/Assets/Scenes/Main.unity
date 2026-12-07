@@ -409,8 +409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37705cbe7e0a464da1daf5cfca55e882, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.TaskManager.GameTaskManager
-  minClockValue: 0
-  maxClockValue: 11
+  clockAmount: 11
 --- !u!4 &303886867
 Transform:
   m_ObjectHideFlags: 0

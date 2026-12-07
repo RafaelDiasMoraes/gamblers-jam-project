@@ -5,14 +5,13 @@ namespace Game.Scripts.GamePlay.TaskManager
 {
     public class GameTaskManager : MonoBehaviour
     {
-        [SerializeField] [Range(0f, 11f)] private int minClockValue = 1;
-        [SerializeField] [Range(0f, 11f)] private int maxClockValue = 11;
+        [SerializeField] [Range(0, 20)]int clockAmount = 11;
         public static GameTaskManager Instance;
         public Action<int> OnCPUClockUpdate;
         public Action<int> OnMemoryClockUpdate;
         public int CurrentCPUClockValue { get; private set; } = 5;
         public int CurrentMemoryClockValue { get; private set; } = 5;
-        public int ClockAmount => maxClockValue - minClockValue;
+        public int ClockAmount => clockAmount;
 
         private void Awake()
         {
@@ -27,7 +26,7 @@ namespace Game.Scripts.GamePlay.TaskManager
 
         public void SetNewCPUClockValue(int value)
         {
-            int newValue = Math.Clamp(value, minClockValue, maxClockValue);
+            int newValue = Math.Clamp(value, 0, ClockAmount);
             if (newValue == CurrentCPUClockValue)
             {
                 return;
@@ -38,7 +37,7 @@ namespace Game.Scripts.GamePlay.TaskManager
 
         public void SetNewMemoryClockValue(int value)
         {
-            int newValue = Math.Clamp(value, minClockValue, maxClockValue);
+            int newValue = Math.Clamp(value, 0, ClockAmount);
             if (newValue == CurrentMemoryClockValue)
             {
                 return;
