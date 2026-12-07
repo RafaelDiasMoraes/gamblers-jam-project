@@ -11,6 +11,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 		_TextureRamp( "Texture Ramp", 2D ) = "white" {}
 		_WindScroll( "Wind Scroll", Range( 0, 3 ) ) = 0.1
 		_WindJitter( "Wind Jitter", Range( 0, 3 ) ) = 0.1
+		_Opacity("Opacity", Range(0, 1)) = 1
 		[HideInInspector] _texcoord( "", 2D ) = "white" {}
 
 
@@ -281,6 +282,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -584,7 +586,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 				float3 BakedAlbedo = 0;
 				float3 BakedEmission = 0;
 				float3 Color = CustomLighting180.rgb;
-				float Alpha = OpacityMask157;
+				float Alpha = OpacityMask157 * _Opacity;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 
@@ -593,7 +595,9 @@ Shader "Toon/TFF_CustomToonVegetation"
 				#endif
 
 				#if defined( _ALPHATEST_ON )
-					AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined(MAIN_LIGHT_CALCULATE_SHADOWS) && defined(ASE_CHANGES_WORLD_POS)
@@ -718,6 +722,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;			
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -893,7 +898,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 				float OpacityMask157 = tex2DNode156.a;
 				
 
-				float Alpha = OpacityMask157;
+				float Alpha = OpacityMask157 * _Opacity;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 
@@ -903,9 +908,13 @@ Shader "Toon/TFF_CustomToonVegetation"
 
 				#if defined( _ALPHATEST_ON )
 					#if defined( _ALPHATEST_SHADOW_ON )
-						AlphaDiscard( Alpha, AlphaClipThresholdShadow );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 					#else
-						AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 					#endif
 				#endif
 
@@ -988,6 +997,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1144,7 +1154,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 				float OpacityMask157 = tex2DNode156.a;
 				
 
-				float Alpha = OpacityMask157;
+				float Alpha = OpacityMask157 * _Opacity;
 				float AlphaClipThreshold = 0.5;
 
 				#if defined( ASE_DEPTH_WRITE_ON )
@@ -1152,7 +1162,9 @@ Shader "Toon/TFF_CustomToonVegetation"
 				#endif
 
 				#if defined( _ALPHATEST_ON )
-					AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined(LOD_FADE_CROSSFADE)
@@ -1229,6 +1241,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1395,7 +1408,9 @@ Shader "Toon/TFF_CustomToonVegetation"
 					#if ALPHA_CLIP_THRESHOLD
 						alphaClipThreshold = surfaceDescription.AlphaClipThreshold;
 					#endif
-					clip(surfaceDescription.Alpha - alphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(_Opacity - ditherThreshold);
 				#endif
 
 				half4 outColor = half4(_ObjectId, _PassValue, 1.0, 1.0);
@@ -1469,6 +1484,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1626,7 +1642,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 				float OpacityMask157 = tex2DNode156.a;
 				
 
-				surfaceDescription.Alpha = OpacityMask157;
+				surfaceDescription.Alpha = OpacityMask157 * _Opacity;
 				surfaceDescription.AlphaClipThreshold = 0.5;
 
 				#if _ALPHATEST_ON
@@ -1634,7 +1650,9 @@ Shader "Toon/TFF_CustomToonVegetation"
 					#if ALPHA_CLIP_THRESHOLD
 						alphaClipThreshold = surfaceDescription.AlphaClipThreshold;
 					#endif
-					clip(surfaceDescription.Alpha - alphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(_Opacity - ditherThreshold);
 				#endif
 
 				half4 outColor = 0;
@@ -1726,6 +1744,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+        	float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1906,7 +1925,9 @@ Shader "Toon/TFF_CustomToonVegetation"
 				#endif
 
 				#ifdef _ALPHATEST_ON
-					clip(Alpha - AlphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(_Opacity - ditherThreshold);
 				#endif
 
 				#if defined(LOD_FADE_CROSSFADE)
@@ -2014,6 +2035,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;
 			#ifdef ASE_TRANSMISSION
 				float _TransmissionShadow;
 			#endif
@@ -2112,7 +2134,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 
 				
 
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 
 				#if defined( ASE_DEPTH_WRITE_ON )
@@ -2120,7 +2142,9 @@ Shader "Toon/TFF_CustomToonVegetation"
 				#endif
 
 				#ifdef _ALPHATEST_ON
-					clip(Alpha - AlphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined( ASE_CHANGES_WORLD_POS )
@@ -2259,6 +2283,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 			float4 _TextureSample_ST;
 			float _WindJitter;
 			float _WindScroll;
+			float _Opacity;
 			#ifdef ASE_TRANSMISSION
 				float _TransmissionShadow;
 			#endif
@@ -2427,7 +2452,7 @@ Shader "Toon/TFF_CustomToonVegetation"
 				
 
 				float3 Color = float3(0.5, 0.5, 0.5);
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 

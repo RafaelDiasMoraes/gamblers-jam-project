@@ -10,6 +10,7 @@ Shader "Toon/TFF_CustomToonOutline"
 		_TextureRamp( "Texture Ramp", 2D ) = "white" {}
 		_OutlineWidth( "Outline  Width", Range( 0.0001, 0.5 ) ) = 0.0065
 		_OutlineColor( "Outline Color", Color ) = ( 0, 0, 0, 0 )
+		_Opacity("Opacity", Range(0, 1)) = 1
 		[HideInInspector] _texcoord( "", 2D ) = "white" {}
 
 
@@ -224,6 +225,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -385,11 +387,13 @@ Shader "Toon/TFF_CustomToonOutline"
 				
 
 				float3 Color = _OutlineColor.rgb;
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 
 				#if defined( _ALPHATEST_ON )
-					AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				InputData inputData = (InputData)0;
@@ -540,6 +544,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -828,7 +833,7 @@ Shader "Toon/TFF_CustomToonOutline"
 				float3 BakedAlbedo = 0;
 				float3 BakedEmission = 0;
 				float3 Color = ( ( float4( localAdditionalLightsFlatMask171x339_g61147 , 0.0 ) * tex2DNode123 ) + ( float4( bakedGI127 , 0.0 ) * tex2DNode123 ) + ( ( tex2DNode123 * float4( staticSwitch122 , 0.0 ) ) * ( tex2D( _TextureRamp, temp_cast_4 ) * ( temp_output_118_0 * max( max( temp_output_117_0.x , 0.0 ) , 0.0 ) ) ) ) ).rgb;
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 
@@ -837,7 +842,9 @@ Shader "Toon/TFF_CustomToonOutline"
 				#endif
 
 				#if defined( _ALPHATEST_ON )
-					AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined(MAIN_LIGHT_CALCULATE_SHADOWS) && defined(ASE_CHANGES_WORLD_POS)
@@ -960,6 +967,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1115,7 +1123,7 @@ Shader "Toon/TFF_CustomToonOutline"
 
 				
 
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 
@@ -1125,9 +1133,13 @@ Shader "Toon/TFF_CustomToonOutline"
 
 				#if defined( _ALPHATEST_ON )
 					#if defined( _ALPHATEST_SHADOW_ON )
-						AlphaDiscard( Alpha, AlphaClipThresholdShadow );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 					#else
-						AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 					#endif
 				#endif
 
@@ -1208,6 +1220,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1344,7 +1357,7 @@ Shader "Toon/TFF_CustomToonOutline"
 
 				
 
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 
 				#if defined( ASE_DEPTH_WRITE_ON )
@@ -1352,7 +1365,9 @@ Shader "Toon/TFF_CustomToonOutline"
 				#endif
 
 				#if defined( _ALPHATEST_ON )
-					AlphaDiscard( Alpha, AlphaClipThreshold );
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined(LOD_FADE_CROSSFADE)
@@ -1427,6 +1442,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1645,6 +1661,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -1880,6 +1897,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+        	float _Opacity;
 			#ifdef ASE_TESSELLATION
 				float _TessPhongStrength;
 				float _TessValue;
@@ -2032,7 +2050,7 @@ Shader "Toon/TFF_CustomToonOutline"
 
 				
 
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 
 				#if defined( ASE_DEPTH_WRITE_ON )
@@ -2040,7 +2058,9 @@ Shader "Toon/TFF_CustomToonOutline"
 				#endif
 
 				#ifdef _ALPHATEST_ON
-					clip(Alpha - AlphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined(LOD_FADE_CROSSFADE)
@@ -2148,6 +2168,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TRANSMISSION
 				float _TransmissionShadow;
 			#endif
@@ -2246,7 +2267,7 @@ Shader "Toon/TFF_CustomToonOutline"
 
 				
 
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 
 				#if defined( ASE_DEPTH_WRITE_ON )
@@ -2254,7 +2275,9 @@ Shader "Toon/TFF_CustomToonOutline"
 				#endif
 
 				#ifdef _ALPHATEST_ON
-					clip(Alpha - AlphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				#if defined( ASE_CHANGES_WORLD_POS )
@@ -2393,6 +2416,7 @@ Shader "Toon/TFF_CustomToonOutline"
 			float4 _OutlineColor;
 			float4 _TextureSample_ST;
 			float _OutlineWidth;
+			float _Opacity;
 			#ifdef ASE_TRANSMISSION
 				float _TransmissionShadow;
 			#endif
@@ -2561,7 +2585,7 @@ Shader "Toon/TFF_CustomToonOutline"
 				
 
 				float3 Color = float3(0.5, 0.5, 0.5);
-				float Alpha = 1;
+				float Alpha = _Opacity;
 				float AlphaClipThreshold = 0.5;
 				float AlphaClipThresholdShadow = 0.5;
 
@@ -2570,7 +2594,9 @@ Shader "Toon/TFF_CustomToonOutline"
 				#endif
 
 				#ifdef _ALPHATEST_ON
-					clip(Alpha - AlphaClipThreshold);
+					float2 ditherPos = fmod(floor(input.positionCS.xy), 4.0);
+					float ditherThreshold = frac(dot(ditherPos, float2(0.25, 0.0625)) * 4.0 + 0.03125);
+					clip(Alpha - ditherThreshold);
 				#endif
 
 				InputData inputData = (InputData)0;
