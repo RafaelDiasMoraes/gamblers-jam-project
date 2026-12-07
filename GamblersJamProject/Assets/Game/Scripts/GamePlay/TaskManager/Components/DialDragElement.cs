@@ -13,12 +13,14 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         public event Action<float> OnDialFinished;
         private float _initialZRotation;
         private float _angleStepAmount;
+        private Camera _camera;
 
-        public void Initialize(Transform pivotPoint, Vector2 minMaxZRotation, float angleStepAmount)
+        public void Initialize(Transform pivotPoint, Vector2 minMaxZRotation, float angleStepAmount, Canvas canvas)
         {
             _pivotPoint = pivotPoint;
             _minMaxZRotation = minMaxZRotation;
             _angleStepAmount = angleStepAmount;
+            _camera = canvas.worldCamera;
         }
 
         public void OnBeginDrag(PointerEventData eventData)
@@ -27,7 +29,8 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         }
         public void OnDrag(PointerEventData eventData)
         {
-            float newAngle = GetZRotation(eventData.position);
+            RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)transform, eventData.position, _camera, out Vector3 position);
+            float newAngle = GetZRotation(position);
             if (Mathf.Approximately(_initialZRotation, newAngle))
             {
                 return;
@@ -37,7 +40,8 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         
         public void OnEndDrag(PointerEventData eventData)
         {
-            float newAngle = GetZRotation(eventData.position);
+            RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)transform, eventData.position, _camera, out Vector3 position);
+            float newAngle = GetZRotation(position);
             if (Mathf.Approximately(_initialZRotation, newAngle))
             {
                 return;

@@ -26,11 +26,11 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
 
         private int _stepAmount;
         private float _angleStepAmount;
-        public void Initialize(int stepAmount)
+        public void Initialize(int stepAmount, Canvas canvas)
         {
             _stepAmount = stepAmount;
             _angleStepAmount = (Mathf.Abs(minMaxZRotation.x) + Mathf.Abs(minMaxZRotation.y)) / stepAmount;
-            dragElement.Initialize(dialRoot, minMaxZRotation, _angleStepAmount);
+            dragElement.Initialize(dialRoot, minMaxZRotation, _angleStepAmount, canvas);
             dragElement.OnDialChanged += HandleOnDialChanged;
             dragElement.OnDialFinished += HandleOnDialFinished;
             UpdateDial(0);

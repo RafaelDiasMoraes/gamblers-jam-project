@@ -1134,7 +1134,7 @@ Camera:
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
-  orthographic: 0
+  orthographic: 1
   orthographic size: 5
   m_Depth: -1
   m_CullingMask:
@@ -1511,6 +1511,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 4126132801075120132, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5228718034555744662, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -1640,6 +1644,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 1515288095406632360, guid: af53476388d148444a45d2c9ef55d04a, type: 3}
+      propertyPath: canvas
+      value: 
+      objectReference: {fileID: 7674292847316457163}
     - target: {fileID: 1515288095406632360, guid: af53476388d148444a45d2c9ef55d04a, type: 3}
       propertyPath: cpuDial
       value: 
@@ -2062,6 +2070,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b90f7b1fb75e401895a6966a779e9451, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.TaskManager.GameTaskManagerUI
+--- !u!223 &7674292847316457163 stripped
+Canvas:
+  m_CorrespondingSourceObject: {fileID: 6445736976344537679, guid: af53476388d148444a45d2c9ef55d04a, type: 3}
+  m_PrefabInstance: {fileID: 4680776412374439491}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
