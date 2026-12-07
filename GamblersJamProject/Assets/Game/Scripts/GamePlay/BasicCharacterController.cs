@@ -1,30 +1,19 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class BasicCharacterController : MonoBehaviour
 {
-    [SerializeField]
-    private CharacterController characterController;
-
-    [SerializeField] private InputActionReference move;
-
     [SerializeField] private float maxSpeed = 10;
     
     [SerializeField] private float acceleration = 2;
 
-    private Vector3 _speed;
+    [SerializeField] private CharacterController characterController;
     
+    private Vector3 _speed;
 
-    // Update is called once per frame
-    void Update()
+    public void UpdateMovement(Vector3 direction)
     {
-        var direction = move.action.ReadValue<Vector2>();
+        direction.Normalize();
         
-       UpdateMovement(direction);
-    }
-
-    void UpdateMovement(Vector2 direction)
-    {
         if (direction.x != 0)
         {
             _speed.x += direction.x * acceleration * Time.deltaTime;
@@ -37,9 +26,9 @@ public class BasicCharacterController : MonoBehaviour
         {
             _speed.x = 0;
         }
-        if (direction.y != 0)
+        if (direction.z != 0)
         {
-            _speed.z += direction.y * acceleration * Time.deltaTime;
+            _speed.z += direction.z * acceleration * Time.deltaTime;
         }
         else  if(Mathf.Abs(_speed.z) > 0.3f)
         {
@@ -51,8 +40,15 @@ public class BasicCharacterController : MonoBehaviour
         }
         
         _speed = Vector3.ClampMagnitude(_speed, maxSpeed);
-
         
-        characterController.Move(_speed * Time.deltaTime);
+       characterController.SimpleMove(_speed);
+    }
+
+    public void UpdateRotation()
+    {
+        if (_speed.magnitude > 0.5f)
+        {
+            transform.rotation = Quaternion.LookRotation(_speed);
+        }
     }
 }
