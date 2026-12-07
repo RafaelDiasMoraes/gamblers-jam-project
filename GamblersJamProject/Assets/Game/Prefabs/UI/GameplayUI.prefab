@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8854033323799963585}
   - component: {fileID: 7342033618409137780}
   - component: {fileID: 2222607409045215964}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: container_content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 6462496775618823779}
   - component: {fileID: 35929666423408778}
   - component: {fileID: 9127009074415950541}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: CloseButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -210,7 +210,7 @@ GameObject:
   - component: {fileID: 4126132801075120132}
   - component: {fileID: 9076009369086237706}
   - component: {fileID: 1788994058530854952}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: GameplayUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -263,7 +263,7 @@ Canvas:
   m_GameObject: {fileID: 3391900690596927311}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -276,7 +276,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_TargetDisplay: 0
 --- !u!114 &4126132801075120132
 MonoBehaviour:
@@ -295,7 +295,7 @@ MonoBehaviour:
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -341,7 +341,7 @@ GameObject:
   - component: {fileID: 3188562463383535672}
   - component: {fileID: 7448307588158679605}
   - component: {fileID: 5657101133332945258}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: SystemWindow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -417,7 +417,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5842047604004400313}
   - component: {fileID: 6665619156272971167}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: GameWIndow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -441,7 +441,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 55.34, y: 0}
   m_SizeDelta: {x: 695.2, y: 662.1}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6665619156272971167
@@ -463,7 +463,7 @@ GameObject:
   - component: {fileID: 2660186348782158680}
   - component: {fileID: 5533780311153639819}
   - component: {fileID: 6687578239676665848}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: RawImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -533,7 +533,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5683068716919538760}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}

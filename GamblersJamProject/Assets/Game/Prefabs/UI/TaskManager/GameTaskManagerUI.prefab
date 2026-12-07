@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2314733029092516166}
   - component: {fileID: 3470518708907548180}
   - component: {fileID: 1306130057532140302}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: container_content
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87,7 +87,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8615428827722415466}
   - component: {fileID: 5774394593368910261}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: TaskManagerWindow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -111,7 +111,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -366.3, y: 0}
+  m_AnchoredPosition: {x: -593.7, y: 0}
   m_SizeDelta: {x: 520, y: 660}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5774394593368910261
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 7923806581419795728}
   - component: {fileID: 1797119193289319817}
   - component: {fileID: 3065237924051799170}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: SystemWindow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -208,13 +208,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1548031408533090088}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1548031408533090088
 RectTransform:
   m_ObjectHideFlags: 0
@@ -249,8 +249,8 @@ GameObject:
   - component: {fileID: 2929411718783651489}
   - component: {fileID: 5016503716379477715}
   - component: {fileID: 4570973132345940178}
-  m_Layer: 5
-  m_Name: GameTaskManager
+  m_Layer: 9
+  m_Name: GameTaskManagerUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -292,6 +292,9 @@ MonoBehaviour:
   root: {fileID: 3703034140112688655}
   fadeInDuration: 0.25
   fadeOutDuration: 0.25
+  canvas: {fileID: 6445736976344537679}
+  cpuDial: {fileID: 4851324099831786644}
+  memoryDial: {fileID: 3046998284118599826}
 --- !u!223 &6445736976344537679
 Canvas:
   m_ObjectHideFlags: 0
@@ -301,7 +304,7 @@ Canvas:
   m_GameObject: {fileID: 3825126344535815085}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -314,7 +317,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!114 &2929411718783651489
 MonoBehaviour:
@@ -364,7 +367,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3825126344535815085}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -380,7 +383,7 @@ GameObject:
   - component: {fileID: 8719100837332613525}
   - component: {fileID: 1501322993609050328}
   - component: {fileID: 1552349214143612823}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: CloseButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -496,6 +499,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2314733029092516166}
     m_Modifications:
+    - target: {fileID: 1942591268111595704, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2693202387777405495, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2790995676716934225, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: dialMinMaxValues.x
       value: 200
@@ -510,39 +525,63 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 130
       objectReference: {fileID: 0}
     - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -150
+      objectReference: {fileID: 0}
+    - target: {fileID: 5123611131574949609, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5569081484108039995, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5730162232446878183, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6044515823527947355, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7458418380986512780, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_Name
       value: RAMDialComponent
       objectReference: {fileID: 0}
+    - target: {fileID: 7458418380986512780, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 390
       objectReference: {fileID: 0}
     - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -150
+      objectReference: {fileID: 0}
+    - target: {fileID: 8627195898779941927, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_text
+      value: Memory Usage
       objectReference: {fileID: 0}
     - target: {fileID: 8788145234257148410, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_Pivot.x
@@ -624,11 +663,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9142752690927485259, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+--- !u!114 &3046998284118599826 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+  m_PrefabInstance: {fileID: 970223638768036676}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a320094aad74c67868b46c11fa6c77f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.TaskManager.Components.DialComponent
 --- !u!224 &8395605554646799038 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8788145234257148410, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
@@ -642,9 +696,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2314733029092516166}
     m_Modifications:
+    - target: {fileID: 1942591268111595704, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2693202387777405495, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2790995676716934225, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 130
+      objectReference: {fileID: 0}
+    - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -150
+      objectReference: {fileID: 0}
+    - target: {fileID: 5123611131574949609, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5569081484108039995, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 5730162232446878183, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6044515823527947355, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7458418380986512780, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_Name
       value: CPUDialComponent
+      objectReference: {fileID: 0}
+    - target: {fileID: 7458418380986512780, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 390
+      objectReference: {fileID: 0}
+    - target: {fileID: 8330177949627823343, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -150
       objectReference: {fileID: 0}
     - target: {fileID: 8788145234257148410, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_Pivot.x
@@ -726,6 +844,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9142752690927485259, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -736,3 +858,14 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8788145234257148410, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
   m_PrefabInstance: {fileID: 7236347925820501826}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4851324099831786644 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+  m_PrefabInstance: {fileID: 7236347925820501826}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a320094aad74c67868b46c11fa6c77f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.TaskManager.Components.DialComponent
