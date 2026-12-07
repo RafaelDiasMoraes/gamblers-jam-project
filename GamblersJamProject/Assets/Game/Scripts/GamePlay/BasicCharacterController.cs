@@ -31,7 +31,6 @@ public class BasicCharacterController : MonoBehaviour
         }
         else if(Mathf.Abs(_speed.x) > 0.3f)
         {
-            Debug.Log(-1 * _speed.x/Mathf.Abs(_speed.x));
             _speed.x += -1 * _speed.x/Mathf.Abs(_speed.x) *  acceleration * Time.deltaTime;
         }
         else
