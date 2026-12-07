@@ -1,3 +1,4 @@
+using Game.Scripts.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,9 +10,9 @@ public class CameraToUI : MonoBehaviour
 
     private void Start()
     {
-        var windowsUI = BasicUIManager.Instance.GetUI<WindowsUI>();
+        var gameplayUI = BasicUIManager.Instance.GetUI<GameplayUI>();
         
-        var rawImage = windowsUI.RawImage;
+        var rawImage = gameplayUI.RawImage;
         
         Rect r = rawImage.rectTransform.rect;
         rt = new RenderTexture((int)r.width, (int)r.height, 24);
