@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class EnemyCharacterController : MonoBehaviour
@@ -10,16 +11,26 @@ public class EnemyCharacterController : MonoBehaviour
     private Animator animator;
     
     [SerializeField]
-    private BasicCharacterController player;
-    
-    public void Initialize(BasicCharacterController player)
+    private PlayerCharacterController player;
+
+    [SerializeField]
+    private float distanceToAttack = 2;
+
+    private EnemyTemplate enemyTemplate;
+    public void Initialize(EnemyTemplate enemyTemplate, PlayerCharacterController player)
     {
+        this.enemyTemplate = enemyTemplate;
         this.player = player;
+    }
+
+    private void Start()
+    {
+        gameObject.SetActive(false);
     }
 
     public void Update()
     {
-        if (Vector3.Distance(transform.position, player.transform.position) > 5f)
+        if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
             UpdateEnemyMovement(player.transform.position);
@@ -59,5 +70,17 @@ public class EnemyCharacterController : MonoBehaviour
         }
 
         return direction;
+    }
+
+    public void Disable()
+    { 
+        EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+    }
+
+
+    public void Spawn( Vector3 spawnPoint)
+    {
+        transform.position = spawnPoint;
+        gameObject.SetActive(true);
     }
 }
