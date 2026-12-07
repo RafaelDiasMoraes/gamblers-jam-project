@@ -34,3 +34,6 @@
 *.asset merge=unityyamlmerge eol=lf
 *.meta eol=lf
 GamblersJamProject/Assets/Externals/Toon[[:space:]]Fantasy[[:space:]]Nature/Scenes/*.unity filter=lfs diff=lfs merge=lfs -text
+# Assets binarios com extensao .asset: nao converter fim de linha (corrompe o arquivo)
+GamblersJamProject/Assets/Externals/Toon[[:space:]]Fantasy[[:space:]]Nature/Terrain/*.asset filter=lfs diff=lfs merge=lfs -text
+LightingData.asset -text
