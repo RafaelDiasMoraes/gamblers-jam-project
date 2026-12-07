@@ -43,4 +43,12 @@ public class BasicCharacterController : MonoBehaviour
         
        characterController.SimpleMove(_speed);
     }
+
+    public void UpdateRotation()
+    {
+        if (_speed.magnitude > 0.5f)
+        {
+            transform.rotation = Quaternion.LookRotation(_speed);
+        }
+    }
 }

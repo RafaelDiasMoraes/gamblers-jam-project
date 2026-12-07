@@ -4,8 +4,32 @@ public class EnemyCharacterController : MonoBehaviour
 {
     [SerializeField]
     private BasicCharacterController characterController;
+    private static readonly int Attack = Animator.StringToHash("Attack");
 
+    [SerializeField]
+    private Animator animator;
+    
+    [SerializeField]
+    private BasicCharacterController player;
+    
+    public void Initialize(BasicCharacterController player)
+    {
+        this.player = player;
+    }
 
+    public void Update()
+    {
+        if (Vector3.Distance(transform.position, player.transform.position) > 5f)
+        {
+            animator.SetBool(Attack, false);
+            UpdateEnemyMovement(player.transform.position);
+        }
+        else
+        {
+            animator.SetBool(Attack, true);
+        }
+    }
+    
     
     public void UpdateEnemyMovement(Vector3 targetPosition)
     {
@@ -16,6 +40,7 @@ public class EnemyCharacterController : MonoBehaviour
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
+        characterController.UpdateRotation();
     }
 
     public Vector3 GetValidatedDirection(Vector3 direction)
