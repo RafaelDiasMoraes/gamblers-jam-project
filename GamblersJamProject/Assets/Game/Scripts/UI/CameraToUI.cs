@@ -9,6 +9,9 @@ public class CameraToUI : MonoBehaviour
 
     private void Start()
     {
+        if(!BasicUIManager.Instance)
+            return;
+        
         var windowsUI = BasicUIManager.Instance.GetUI<WindowsUI>();
         
         var rawImage = windowsUI.RawImage;
