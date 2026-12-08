@@ -29,6 +29,7 @@ public class CharacterStats : MonoBehaviour
 
    private float _currentMaxHealthWithModifiers;
    public float DamageTaken { get; private set; }
+   public float CurrentMaxHealthWithModifiers => _currentMaxHealthWithModifiers;
    public float CurrentHealth => _currentMaxHealthWithModifiers - DamageTaken;
    public float CurrentHealthRegen { get; private set; }
    public float CurrentMaxSpeed { get; private set; }

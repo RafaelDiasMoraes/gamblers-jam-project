@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
   m_Name: WeaponData_base
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
-  weaponName: base
-  iconPath: Temp/InventoryIcons/weapon_eye_orb
+  itemName: base
+  itemPath: Temp/InventoryIcons/weapon_axe
   cooldown: 0
   baseMultishot: 1
   spreadType: 0

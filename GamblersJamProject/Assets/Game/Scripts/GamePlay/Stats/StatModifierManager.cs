@@ -25,6 +25,67 @@ namespace Game.Scripts.GamePlay.Stats
             }
         }
 
+        public bool UpdateStat(long statId, StatsType type, float value, long? utcEndTimeInTicks = null)
+        {
+            lock (_lock)
+            {
+                if (!_statsModifiers.TryGetValue(type, out List<StatModifier> modifiers))
+                {
+                    return false;
+                }
+                int indexToUpdate = -1;
+                for (int i = 0; i < modifiers.Count; i++)
+                {
+                    if (modifiers[i].ID == statId)
+                    {
+                        indexToUpdate = i;
+                        break;
+                    }
+                }
+
+                if (indexToUpdate >= 0)
+                {
+                    StatModifier updatedStats = _statsModifiers[type][indexToUpdate];
+                    updatedStats.Value = value;
+                    updatedStats.EndTimeInTicks = utcEndTimeInTicks ?? 0L;
+                    _statsModifiers[type][indexToUpdate] = updatedStats;
+                    OnStatModified?.Invoke(type);
+                    return true;
+                }
+
+                return false;
+            }
+        }
+
+        public bool RemoveStat(StatsType type, long statId)
+        {
+            lock (_lock)
+            {
+                if (!_statsModifiers.TryGetValue(type, out List<StatModifier> modifiers))
+                {
+                    return false;
+                }
+
+                int toRemove = -1;
+                for (int i = 0; i < modifiers.Count; i++)
+                {
+                    if (modifiers[i].ID == statId)
+                    {
+                        toRemove = i;
+                        break;
+                    }
+                }
+
+                if (toRemove < 0)
+                {
+                    return false;
+                }
+                _statsModifiers[type].RemoveAt(toRemove);
+                OnStatModified?.Invoke(type);
+                return true;
+            }
+        }
+
         public StatModifier GetStatModifier(StatsType type, long id)
         {
             lock (_lock)
@@ -92,7 +153,7 @@ namespace Game.Scripts.GamePlay.Stats
                     }
                 }
 
-                return baseModifier * basePercentSum + flatValueSum;
+                return baseModifier + (baseModifier * basePercentSum) + flatValueSum;
             }
         }
 
@@ -103,18 +164,19 @@ namespace Game.Scripts.GamePlay.Stats
                 long timeNowInTicks = DateTime.UtcNow.Ticks;
                 foreach (KeyValuePair<StatsType, List<StatModifier>> keyValuePair in _statsModifiers)
                 {
-                    List<StatModifier> toRemove = new ();
-                    foreach (StatModifier statModifier in keyValuePair.Value)
+                    List<int> toRemove = new ();
+                    for (int index = 0; index < keyValuePair.Value.Count; index++)
                     {
+                        StatModifier statModifier = keyValuePair.Value[index];
                         if (statModifier.IsTimeEnded(timeNowInTicks))
                         {
-                            toRemove.Add(statModifier);
+                            toRemove.Add(index);
                         }
                     }
 
-                    foreach (StatModifier statModifier in toRemove)
+                    foreach (int statModifierIndex in toRemove)
                     {
-                        _statsModifiers[keyValuePair.Key].Remove(statModifier);
+                        _statsModifiers[keyValuePair.Key].RemoveAt(statModifierIndex);
                     }
                 }
             }

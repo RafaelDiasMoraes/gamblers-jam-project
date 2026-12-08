@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using Mono.Collections.Generic;
@@ -11,8 +12,6 @@ namespace Game.Scripts.GamePlay.Inventory
 {
     public class PlayerInventory : MonoBehaviour
     {
-        [SerializeField] private InputActionReference addItemInputReference;
-        [SerializeField] private InputActionReference removeItemInputReference;
         [SerializeField]
         private PlayerInventoryUI playerInventoryUI;
         [SerializeField]
@@ -21,12 +20,17 @@ namespace Game.Scripts.GamePlay.Inventory
         private readonly List<IItem> _weapons = new ();
         private readonly List<IItem> _passiveItems = new ();
         private int _maxItemCount;
+        private PlayerCharacterController _playerCharacterController;
         
         public IReadOnlyCollection<IItem> Weapons => _weapons.AsReadOnly();
         public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.AsReadOnly();
 
-        // TODO: DEBUG remove later
-        public List<WeaponData> mockWeaponDatas;
+#if UNITY_EDITOR
+        
+        private int _currentWeaponIndexCountDebug;
+        private int _currentPassiveIndexCountDebug;
+#endif
+
 
         private void Awake()
         {
@@ -36,8 +40,6 @@ namespace Game.Scripts.GamePlay.Inventory
             }
             _maxItemCount = value;
             GameTaskManager.Instance.OnMemoryClockUpdate += HandleOnMemoryClockUpdate;
-            addItemInputReference.action.performed += HandleOnAddItem;
-            removeItemInputReference.action.performed += HandleOnRemoveItem;
             playerInventoryUI.Initialize(inventoryClockMap.ItemClockToCountMap.Values.ToList()[^1]);
             playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
             playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
@@ -46,8 +48,11 @@ namespace Game.Scripts.GamePlay.Inventory
         private void OnDestroy()
         {
             GameTaskManager.Instance.OnMemoryClockUpdate -= HandleOnMemoryClockUpdate;
-            addItemInputReference.action.performed -= HandleOnAddItem;
-            removeItemInputReference.action.performed -= HandleOnRemoveItem;
+        }
+
+        public void Initialize(PlayerCharacterController playerCharacterController)
+        {
+            _playerCharacterController = playerCharacterController;
         }
 
         public void AddWeapon(WeaponData weapon)
@@ -62,34 +67,66 @@ namespace Game.Scripts.GamePlay.Inventory
             UpdateUI();
         }
 
-        private void HandleOnAddItem(InputAction.CallbackContext callbackContext)
+        public void AddPassiveItem(PassiveItemData passiveItem)
         {
-            if (_weapons.Count >= _maxItemCount)
+            if (_passiveItems.Count >= _maxItemCount)
             {
                 return;
             }
-            List<WeaponItem> mockWeapons = MockWeapons();
-            var randomWeapon = mockWeapons[UnityEngine.Random.Range(0, mockWeapons.Count)];
-            _weapons.Add(randomWeapon);
-            
-            List<IItem> mockPassiveItems = MockPassiveItems();
-            IItem randomItem = mockPassiveItems[UnityEngine.Random.Range(0, mockPassiveItems.Count)];
-            _passiveItems.Add(randomItem);
-            UpdateUI();
-        }
-        
-        private void HandleOnRemoveItem(InputAction.CallbackContext obj)
-        {
-            if (_weapons.Count == 0)
-            {
-                return;
-                
-            }
-            _weapons.RemoveAt(_weapons.Count - 1);
-            _passiveItems.RemoveAt(_passiveItems.Count - 1);
+            PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
+            _passiveItems.Add(newPassiveItem);
+            newPassiveItem.ApplyEffects(_playerCharacterController);
             UpdateUI();
         }
 
+        public void LevelUpItem(IItem item)
+        {
+            if (item is WeaponItem)
+            {
+                _weapons.Find(x => x == item)?.LevelUp();
+                return;
+            }
+
+            if (item is PassiveItem)
+            {
+                _passiveItems.Find(x => x == item)?.LevelUp();
+            }
+        }
+#if UNITY_EDITOR
+        [ContextMenu("Level Up Weapon")]
+        public void LevelUpWeaponDebug()
+        {
+            if (_currentWeaponIndexCountDebug >= _weapons.Count)
+            {
+                _currentPassiveIndexCountDebug = 0;
+                return;
+            }
+            IItem weapon = _weapons[_currentPassiveIndexCountDebug++];
+            Debug.Log($"Level Up Weapon {weapon} to {weapon.CurrentLevel + 1}");
+            LevelUpItem(weapon);
+            if (_currentWeaponIndexCountDebug >= _weapons.Count)
+            {
+                _currentPassiveIndexCountDebug = 0;
+            }
+        }
+        [ContextMenu("Level Up Passive Item")]
+        public void LevelUpPassiveItemDebug()
+        {
+            if (_currentPassiveIndexCountDebug >= _weapons.Count)
+            {
+                _currentPassiveIndexCountDebug = 0;
+                return;
+            }
+            IItem passiveItem = _passiveItems[_currentPassiveIndexCountDebug++];
+            Debug.Log($"Level Up Passive Item {passiveItem.Name} to {passiveItem.CurrentLevel + 1}");
+            LevelUpItem(passiveItem);
+            if (_currentWeaponIndexCountDebug >= _weapons.Count)
+            {
+                _currentPassiveIndexCountDebug = 0;
+            }
+        }
+        #endif
+        
         private void HandleOnMemoryClockUpdate(int newValue)
         {
             if (!inventoryClockMap.ItemClockToCountMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
@@ -111,29 +148,6 @@ namespace Game.Scripts.GamePlay.Inventory
             playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
             playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
         }
-
-        private List<WeaponItem> MockWeapons()
-        {
-            List<WeaponItem> mockWeapons = new();
-            foreach (var mockWeaponData in mockWeaponDatas)
-            {
-                mockWeapons.Add(new WeaponItem(mockWeaponData));
-            }
-            return mockWeapons;
-        }
         
-        private static List<IItem> MockPassiveItems()
-        {
-            List<IItem> mockWeapons = new()
-            {
-                new MockItem("Temp/InventoryIcons/item_bracelet", "Item Bracelet"),
-                new MockItem("Temp/InventoryIcons/item_crystal", "Item Crystal"),
-                new MockItem("Temp/InventoryIcons/item_dragon_tooth", "Item Dragon Tooth"),
-                new MockItem("Temp/InventoryIcons/item_hard_tooth", "Item Hard Tooth"),
-                new MockItem("Temp/InventoryIcons/item_leaf", "Item Leaf"),
-                new MockItem("Temp/InventoryIcons/item_red_gem", "Item Red Gem")
-            };
-            return mockWeapons;
-        }
     }
 }

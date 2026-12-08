@@ -51,6 +51,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterController
   camera: {fileID: 0}
+  gameplayHUD: {fileID: 0}
   characterController: {fileID: 4842893407149170512}
   stats: {fileID: 4907250831672783076}
   inventory: {fileID: 4955878633976862505}
@@ -60,7 +61,7 @@ MonoBehaviour:
   animator: {fileID: 7051646575320593826}
   projectileSpawnPoint: {fileID: 7051646575310905866}
   startingWeapon: {fileID: 11400000, guid: bcb29565be2a41d43ab7c3bbdd28ab90, type: 2}
-  testWeaponLevel: 0
+  startingPassiveItem: {fileID: 11400000, guid: 3a15bd8d88111954f877e0a2eeccb016, type: 2}
 --- !u!114 &4907250831672783076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,13 +108,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9103630ec5644828a9b5447703f851ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Inventory.PlayerInventory
-  addItemInputReference: {fileID: 9052205978422753788, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  removeItemInputReference: {fileID: 2491999724878733955, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerInventoryUI: {fileID: 0}
   inventoryClockMap: {fileID: 11400000, guid: a7892c3ac97bb5343bf42a0aced6d346, type: 2}
-  mockWeaponDatas:
-  - {fileID: 11400000, guid: 073cbbb99addce8499ceedca65d16fbd, type: 2}
-  - {fileID: 11400000, guid: 0addb9492fa53e2448462f31a89bcfae, type: 2}
 --- !u!136 &3949220031117781788
 CapsuleCollider:
   m_ObjectHideFlags: 0
