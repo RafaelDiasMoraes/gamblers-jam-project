@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.GamePlay.TaskManager;
+using Game.Scripts.GamePlay.Weapons;
 using Mono.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,6 +24,9 @@ namespace Game.Scripts.GamePlay.Inventory
         
         public IReadOnlyCollection<IItem> Weapons => _weapons.AsReadOnly();
         public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.AsReadOnly();
+
+        // TODO: DEBUG remove later
+        public List<WeaponData> mockWeaponDatas;
 
         private void Awake()
         {
@@ -46,15 +50,26 @@ namespace Game.Scripts.GamePlay.Inventory
             removeItemInputReference.action.performed -= HandleOnRemoveItem;
         }
 
-
-        private void HandleOnAddItem(InputAction.CallbackContext callbackContext)
+        public void AddWeapon(WeaponData weapon)
         {
-            if (_weapons.Count + 1 > _maxItemCount)
+            if (_weapons.Count >= _maxItemCount)
             {
                 return;
             }
-            List<IItem> mockWeapons = MockWeapons();
-            IItem randomWeapon = mockWeapons[UnityEngine.Random.Range(0, mockWeapons.Count)];
+
+            var newWeapon = new WeaponItem(weapon);
+            _weapons.Add(newWeapon);
+            UpdateUI();
+        }
+
+        private void HandleOnAddItem(InputAction.CallbackContext callbackContext)
+        {
+            if (_weapons.Count >= _maxItemCount)
+            {
+                return;
+            }
+            List<WeaponItem> mockWeapons = MockWeapons();
+            var randomWeapon = mockWeapons[UnityEngine.Random.Range(0, mockWeapons.Count)];
             _weapons.Add(randomWeapon);
             
             List<IItem> mockPassiveItems = MockPassiveItems();
@@ -96,20 +111,14 @@ namespace Game.Scripts.GamePlay.Inventory
             playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
             playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
         }
-        
-        
 
-        private static List<IItem> MockWeapons()
+        private List<WeaponItem> MockWeapons()
         {
-            List<IItem> mockWeapons = new()
+            List<WeaponItem> mockWeapons = new();
+            foreach (var mockWeaponData in mockWeaponDatas)
             {
-                new MockItem("Temp/InventoryIcons/weapon_axe", "Weapon Axe"),
-                new MockItem("Temp/InventoryIcons/weapon_axe_2", "Weapon Axe 2"),
-                new MockItem("Temp/InventoryIcons/weapon_axe_green", "Weapon Axe Green"),
-                new MockItem("Temp/InventoryIcons/weapon_eye_orb", "Weapon Eye Orb"),
-                new MockItem("Temp/InventoryIcons/weapon_magical_fish", "Weapon Magical Fish"),
-                new MockItem("Temp/InventoryIcons/weapon_venom_fangs", "Weapon Venom Fangs")
-            };
+                mockWeapons.Add(new WeaponItem(mockWeaponData));
+            }
             return mockWeapons;
         }
         

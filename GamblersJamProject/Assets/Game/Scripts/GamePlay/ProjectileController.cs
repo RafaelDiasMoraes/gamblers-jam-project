@@ -7,8 +7,7 @@ namespace Game.Scripts.GamePlay
     public class ProjectileController : MonoBehaviour
     {
         private const int ProjectileMaxSimultaneousCollision = 5;
-        
-        [SerializeField] private Collider collider;
+        private const int ProjectileAoeMaxSimultaneousCollision = 24;
         
         private ProjectileData _projectileData;
         private Vector3 _trajectory;
@@ -16,6 +15,7 @@ namespace Game.Scripts.GamePlay
         private int _currentRicochetIndex;
         
         private readonly Collider[] _hitColliders = new Collider[ProjectileMaxSimultaneousCollision];
+        private readonly Collider[] _aoeHitColliders = new Collider[ProjectileAoeMaxSimultaneousCollision];
         private readonly Collider[] _ricochetColliders = new Collider[ProjectileMaxSimultaneousCollision];
         private readonly List<string> _collisionIgnoreList = new List<string>();
         
@@ -51,7 +51,7 @@ namespace Game.Scripts.GamePlay
                 return;
             }
             _collisionIgnoreList.Add(hitObjectId);
-            Debug.Log("Hit");
+            Instantiate(_projectileData.onHitVfxPrefab, hitObject.transform.position, Quaternion.identity);
             foreach (var effect in _projectileData.projectileEffects)
             {
                 switch (effect)
@@ -64,7 +64,25 @@ namespace Game.Scripts.GamePlay
                             continue;
                         }
                         healthComponent.TakeDamage((int)dealDamageEffect.damage);
-                        Debug.Log($"Hit for {dealDamageEffect.damage} damage");
+                        break;
+                    }
+                    case AoeDamageProjectileEffectData aoeDamage:
+                    {
+                        int aoeTargets =
+                            Physics.OverlapSphereNonAlloc(transform.position, aoeDamage.radius, _aoeHitColliders);
+                        for (int i = 0; i < aoeTargets; i++)
+                        {
+                            var aoeHitCollider = _aoeHitColliders[i];
+                            if (aoeHitCollider.CompareTag("Enemy"))
+                            {
+                                var healthComponent = aoeHitCollider.GetComponent<CharacterStats>();
+                                if (!healthComponent)
+                                {
+                                    continue;
+                                }
+                                healthComponent.TakeDamage(aoeDamage.damage);
+                            }
+                        }
                         break;
                     }
                     case RicochetProjectileEffectData ricochet:

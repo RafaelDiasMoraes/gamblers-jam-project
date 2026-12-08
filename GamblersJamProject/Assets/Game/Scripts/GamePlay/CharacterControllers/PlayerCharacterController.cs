@@ -1,6 +1,7 @@
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
-using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.Inventory;
+using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.GamePlay.Stats;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,14 +21,24 @@ public class PlayerCharacterController : MonoBehaviour
     private CharacterStats stats;
     
     [SerializeField]
+    private PlayerInventory inventory;
+    
+    [SerializeField] 
+    private InputActionReference move;
+    
+    [SerializeField]
+    private InputActionReference attack;
+    
+    [SerializeField]
     private AnimatorEvents animatorEvents;
     
     [SerializeField]
     private Animator animator;
     
-    [SerializeField] private ProjectileData projectileData;
-    
     [SerializeField] private Transform projectileSpawnPoint;
+
+    [SerializeField] private WeaponData startingWeapon;
+    [SerializeField] private int testWeaponLevel;
     
     private PlayerInputActions _playerInputActions;
     public CharacterStats CharacterStats => stats;
@@ -45,7 +56,8 @@ public class PlayerCharacterController : MonoBehaviour
         stats.OnHealthChange += OnHealthChange;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         animatorEvents.OnAttack += OnAttack;
-        _playerInputActions.Player.Attack.started += OnAttackButton;
+        inventory.AddWeapon(startingWeapon);
+        animator.SetBool(CastSpell, true);
         //test events
         _playerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         _playerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
@@ -61,7 +73,6 @@ public class PlayerCharacterController : MonoBehaviour
             stats = null;
         }
         _playerInputActions.Disable();
-        _playerInputActions.Player.Attack.started -= OnAttackButton;
         
     }
     
@@ -95,18 +106,41 @@ public class PlayerCharacterController : MonoBehaviour
     }
     private void OnAttack()
     {
-        var projectile = Instantiate(Resources.Load<ProjectileController>("BaseProjectile"), projectileSpawnPoint.position,
-            Quaternion.identity);
- 
         if(GameplayInputManager.Instance.MouseRaycastPosition(out var hitPoint, LayerMask.GetMask("GroundCollider")))
         {
-            projectile.InitializeProjectile(hitPoint, projectileData);
-        }
-    }
+            foreach (var weapon in inventory.Weapons)
+            {
+                if (weapon is not WeaponItem weaponItem)
+                {
+                    continue;
+                }
 
-    private void OnAttackButton(InputAction.CallbackContext obj)
-    {
-        animator.SetTrigger(CastSpell);
+                if (weaponItem.CurrentCooldown > 0)
+                {
+                    weaponItem.ReduceCooldown();
+                    continue;
+                }
+                weaponItem.ResetCooldown();
+                var weaponData = weaponItem.WeaponData;
+                var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
+                var weaponProjectileData = weaponCurrentLevelData.projectileData;
+                for (int i = 0; i < weaponData.baseMultishot; i++)
+                {
+                    switch (weaponData.spreadType)
+                    {
+                        // TODO: implement multishot types
+                        default:
+                        {
+                            var projectile = Instantiate(weaponProjectileData.projectilePrefab,
+                                projectileSpawnPoint.position,
+                                Quaternion.identity);
+                            projectile.InitializeProjectile(hitPoint, weaponProjectileData);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
     }
     
     private void TestDecreaseMaxHealth(InputAction.CallbackContext callbackContext)

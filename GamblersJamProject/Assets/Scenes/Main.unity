@@ -1513,6 +1513,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameplayUI
       objectReference: {fileID: 0}
+    - target: {fileID: 5842047604004400313, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5842047604004400313, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 900
+      objectReference: {fileID: 0}
+    - target: {fileID: 5842047604004400313, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5842047604004400313, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 6023001756540586183, guid: 04a0eef0dc2c2084b958705b4e5bce51, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1694,6 +1710,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1497093541}
+    - target: {fileID: 8615428827722415466, guid: af53476388d148444a45d2c9ef55d04a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 650
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
