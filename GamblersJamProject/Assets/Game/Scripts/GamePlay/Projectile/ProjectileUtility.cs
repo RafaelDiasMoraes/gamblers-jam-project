@@ -8,11 +8,13 @@ namespace Game.Scripts.GamePlay.Projectile
     {
         private const float SideBySideSpreadMaxHorizontalDistance = 5f;
         private const float SideBySideSpreadDefaultHorizontalDistance = 1.5f;
+        private const float ConeSpreadMaxAngle = 100f;
+        private const float ConeSpreadDefaultAngle = 15f;
         
-        public static (Vector3 originPoint, Vector3 targetPoint)[] CalculateProjectileSpread(SpreadType spreadType,
-            int projectileCount, Vector3 originalOriginPoint, Vector3 originalTargetPoint)
+        public static (Vector3 originPoint, Vector3 targetDirection)[] CalculateProjectileSpread(SpreadType spreadType,
+            int projectileCount, Vector3 originalOriginPoint, Vector3 originalDirection)
         {
-            var projectileTrajectories = new (Vector3 originPoint, Vector3 targetPoint)[projectileCount];
+            var projectileTrajectories = new (Vector3 originPoint, Vector3 targetDirection)[projectileCount];
             switch (spreadType)
             {
                 case SpreadType.SideBySide:
@@ -20,28 +22,40 @@ namespace Game.Scripts.GamePlay.Projectile
                     var horizontalDistance = Mathf.Min(SideBySideSpreadDefaultHorizontalDistance,
                         SideBySideSpreadMaxHorizontalDistance / projectileCount);
                     float furthestLeftPosition = -horizontalDistance * projectileCount / 2;
-                    var targetDirection = (originalTargetPoint - originalOriginPoint).normalized;
                     var perpendicularDirection = new Vector3()
                     {
-                        x = -targetDirection.z,
-                        y = targetDirection.y,
-                        z = targetDirection.x
+                        x = -originalDirection.z,
+                        y = originalDirection.y,
+                        z = originalDirection.x
                     };
                     for (int i = 0; i < projectileTrajectories.Length; i++)
                     {
                         var offset = perpendicularDirection * (i * horizontalDistance + furthestLeftPosition);
                         var newOriginPoint = originalOriginPoint + offset;
-                        var newDirection = originalTargetPoint + offset;
-                        projectileTrajectories[i] = (newOriginPoint, newDirection);
+                        projectileTrajectories[i] = (newOriginPoint, originalDirection);
                     }
                     break;
                 }
                 case SpreadType.Cone:
                 {
+                    var coneAngle = Mathf.Min(ConeSpreadDefaultAngle, ConeSpreadMaxAngle / projectileCount);
+                    float furthestAngle = -coneAngle * projectileCount / 2;
+                    for (int i = 0; i < projectileTrajectories.Length; i++)
+                    {
+                        var newDirection = Quaternion.AngleAxis(i * coneAngle + furthestAngle, Vector3.up) *
+                                              originalDirection;
+                        projectileTrajectories[i] = (originalOriginPoint, newDirection);
+                    }
                     break;
                 }
                 case SpreadType.Circular:
                 {
+                    var angle = 360 / projectileCount;
+                    for (int i = 0; i < projectileTrajectories.Length; i++)
+                    {
+                        var newDirection = Quaternion.AngleAxis(i * angle, Vector3.up) * originalDirection;
+                        projectileTrajectories[i] = (originalOriginPoint, newDirection);
+                    }
                     break;
                 }
                 default:

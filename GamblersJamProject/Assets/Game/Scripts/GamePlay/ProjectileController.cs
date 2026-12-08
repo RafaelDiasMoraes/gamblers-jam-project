@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
 using UnityEngine;
 
@@ -21,7 +23,7 @@ namespace Game.Scripts.GamePlay
         
         private void Update()
         {
-            transform.position += _trajectory;
+            transform.position += _trajectory * Time.deltaTime;
 
             int collisions = Physics.OverlapSphereNonAlloc(transform.position, 0.5f, _hitColliders);
             if (collisions <= 0) return;
@@ -35,12 +37,31 @@ namespace Game.Scripts.GamePlay
             }
         }
 
-        public void InitializeProjectile(Vector3 targetPosition, ProjectileData projectileData)
+        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData)
         {
             _projectileData = projectileData;
             _remainingCollisions = projectileData.pierceValue;
-            var direction = (targetPosition - transform.position).normalized;
-            _trajectory = new Vector3(direction.x, 0, direction.z) * (projectileData.speed * Time.deltaTime);
+            _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
+            
+            ProjectileAutoDestroyTask().Forget();
+        }
+
+        private async UniTaskVoid ProjectileAutoDestroyTask()
+        {
+            try
+            {
+                await UniTask.WaitForSeconds(10, cancellationToken: destroyCancellationToken);
+                Destroy(gameObject);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine(e);
+                throw;
+            }
         }
 
         private void OnHit(GameObject hitObject)
@@ -101,7 +122,9 @@ namespace Game.Scripts.GamePlay
                             var ricochetCollider = _ricochetColliders[i];
                             if (ricochetCollider.CompareTag("Enemy"))
                             {
-                                InitializeProjectile(ricochetCollider.transform.position, _projectileData);
+                                var ricochetDirection = (ricochetCollider.transform.position - transform.position)
+                                    .normalized;
+                                InitializeProjectile(ricochetDirection, _projectileData);
                                 _remainingCollisions++;
                                 break;
                             }
