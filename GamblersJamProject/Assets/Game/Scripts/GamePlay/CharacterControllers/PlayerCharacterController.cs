@@ -133,12 +133,12 @@ public class PlayerCharacterController : MonoBehaviour
                 var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
                 var weaponProjectileData = weaponCurrentLevelData.projectileData;
                 
-                switch (weaponData.spreadType)
+                switch (weaponCurrentLevelData.spreadType)
                 {
                     case SpreadType.SideBySide:
                     {
-                        var projectileSpreadData = ProjectileUtility.CalculateProjectileSpread(weaponData.spreadType,
-                            weaponData.baseMultishot, projectileSpawnPoint.position, hitPoint);
+                        var projectileSpreadData = ProjectileUtility.CalculateProjectileSpread(weaponCurrentLevelData.spreadType,
+                            weaponCurrentLevelData.baseMultishot, projectileSpawnPoint.position, hitPoint);
                         foreach (var (originPoint, targetPoint) in projectileSpreadData)
                         {
                             var projectile = Instantiate(weaponProjectileData.projectilePrefab, originPoint,
@@ -150,7 +150,7 @@ public class PlayerCharacterController : MonoBehaviour
                     // TODO: implement multishot types
                     default:
                     {
-                        for (int i = 0; i < weaponData.baseMultishot; i++)
+                        for (int i = 0; i < weaponCurrentLevelData.baseMultishot; i++)
                         {
                             var projectile = Instantiate(weaponProjectileData.projectilePrefab,
                                 projectileSpawnPoint.position,

@@ -14,8 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   weaponName: Red
   iconPath: Temp/InventoryIcons/weapon_magical_fish
-  cooldown: 1
-  baseMultishot: 2
-  spreadType: 2
   weaponLevels:
   - {fileID: 11400000, guid: fda1ef51899b5a0489322a69c3a3f603, type: 2}

@@ -8,17 +8,6 @@ namespace Game.Scripts.GamePlay.Weapons
     {
         public string weaponName;
         public string iconPath;
-        public int cooldown;
-        public int baseMultishot;
-        public SpreadType spreadType;
         public WeaponLevelData[] weaponLevels;
-    }
-
-    public enum SpreadType
-    {
-        Linear,
-        SideBySide,
-        Cone,
-        Circular,
     }
 }

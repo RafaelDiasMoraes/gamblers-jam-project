@@ -14,9 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   weaponName: base
   iconPath: Temp/InventoryIcons/weapon_eye_orb
-  cooldown: 0
-  baseMultishot: 1
-  spreadType: 0
   weaponLevels:
   - {fileID: 11400000, guid: 0d0b7ffd57bf29243a12c733be18ad9d, type: 2}
   - {fileID: 11400000, guid: b87238784de4b694fa503751b28f615e, type: 2}
