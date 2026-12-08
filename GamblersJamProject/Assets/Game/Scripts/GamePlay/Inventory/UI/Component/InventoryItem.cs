@@ -8,8 +8,8 @@ namespace Game.Scripts.GamePlay.Inventory.Component
     public class InventoryItem : MonoBehaviour
     {
         [SerializeField] private Image image;
-        [SerializeField] private TextMeshProUGUI itemNameText;
         [SerializeField] private Button button;
+        [SerializeField] private GameObject disabledImage;
         private Action _onClick;
 
         private void Awake()
@@ -30,20 +30,19 @@ namespace Game.Scripts.GamePlay.Inventory.Component
         public void SetEmptyItem()
         {
             image.sprite = null;
-            itemNameText.text = "";
             _onClick = null;
         }
 
         public void SetDisabledItem()
         {
-            
+            disabledImage.SetActive(true);
         }
 
         public void SetItem(Sprite sprite, string itemName, Action onClick = null)
         {
             image.sprite = sprite;
-            itemNameText.text = itemName;
             _onClick = onClick;
+            disabledImage.SetActive(false);
         }
     }
 }
