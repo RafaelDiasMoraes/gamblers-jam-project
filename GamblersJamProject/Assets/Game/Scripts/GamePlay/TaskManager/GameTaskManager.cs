@@ -46,5 +46,20 @@ namespace Game.Scripts.GamePlay.TaskManager
             OnMemoryClockUpdate?.Invoke(CurrentMemoryClockValue);
             
         }
+
+#if UNITY_EDITOR
+
+        [ContextMenu("Increase Memory Clock in One")]
+        public void IncreaseMemoryClock()
+        {
+            SetNewMemoryClockValue(CurrentMemoryClockValue + 1);
+        }
+        
+        [ContextMenu("Decrease Memory Clock in One")]
+        public void DecreaseMemoryClock()
+        {
+            SetNewMemoryClockValue(CurrentMemoryClockValue - 1);
+        }
+#endif
     }
 }
