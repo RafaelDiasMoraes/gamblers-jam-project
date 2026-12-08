@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerCharacterController : MonoBehaviour
 {
     private static readonly int Run = Animator.StringToHash("Run");
+    private static readonly int CastSpell = Animator.StringToHash("CastSpell");
 
     [SerializeField] private Camera camera;
     
@@ -61,6 +62,7 @@ public class PlayerCharacterController : MonoBehaviour
 
         if (testAction.action.triggered)
         {
+            animator.SetTrigger(CastSpell);
             var enemies = FindObjectsByType<EnemyCharacterController>();
             foreach (var enemyCharacterController in enemies)
             {
