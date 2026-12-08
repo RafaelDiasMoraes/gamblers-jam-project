@@ -287458,6 +287458,10 @@ PrefabInstance:
       propertyPath: camera
       value: 
       objectReference: {fileID: 479260284}
+    - target: {fileID: 575938098716438364, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      propertyPath: gameplayHUD
+      value: 
+      objectReference: {fileID: 5512315259046124831}
     - target: {fileID: 1767110244330419078, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
       propertyPath: m_Name
       value: Player
@@ -317545,6 +317549,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
+--- !u!114 &5512315259046124831 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1914468391896052233, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
+  m_PrefabInstance: {fileID: 5512315259046124830}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4ba0a8863643bc4ca5e229387dd0ed4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameplayHUD
 --- !u!1001 &7708596094363443395
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -317599,7 +317614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9134914264809660683, guid: 2a83ec1d82eb57e4db06da7c13c884b8, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -317631,9 +317646,9 @@ SceneRoots:
   - {fileID: 77131491}
   - {fileID: 1743961057}
   - {fileID: 105690489}
+  - {fileID: 5512315259046124830}
   - {fileID: 1930960814}
   - {fileID: 454195667}
   - {fileID: 1349760158}
-  - {fileID: 5512315259046124830}
   - {fileID: 7708596094363443395}
   - {fileID: 529435094}

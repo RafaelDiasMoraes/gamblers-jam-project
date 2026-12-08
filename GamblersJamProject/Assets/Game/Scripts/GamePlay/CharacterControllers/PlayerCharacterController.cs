@@ -13,7 +13,7 @@ public class PlayerCharacterController : MonoBehaviour
     private static readonly int CastAnimationSpeed = Animator.StringToHash("CastSpellAnimationSpeed");
 
     [SerializeField] private Camera camera;
-    
+    [SerializeField] private GameplayHUD gameplayHUD;
     [SerializeField]
     private BasicCharacterController characterController;
 
@@ -78,9 +78,7 @@ public class PlayerCharacterController : MonoBehaviour
     
     private void OnHealthChange(float current, float maxHealth)
     {
-        if(!BasicUIManager.Instance)
-            return;
-        BasicUIManager.Instance.GetUI<GameplayHUD>().UpdateHealthSlider(current, maxHealth);
+        gameplayHUD.UpdateHealthSlider(current, maxHealth);
     }
 
     private void OnAttackSpeedChange(float current)
