@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using Game.Scripts.GamePlay.Projectile;
 using UnityEngine;
 
@@ -12,34 +12,45 @@ namespace Game.Scripts.GamePlay
         
         private ProjectileData _projectileData;
         private Vector3 _trajectory;
+        private int _remainingCollisions;
+        private int _currentRicochetIndex;
+        
         private readonly Collider[] _hitColliders = new Collider[ProjectileMaxSimultaneousCollision];
+        private readonly Collider[] _ricochetColliders = new Collider[ProjectileMaxSimultaneousCollision];
+        private readonly List<string> _collisionIgnoreList = new List<string>();
         
         private void Update()
         {
             transform.position += _trajectory;
 
-            var collisions = Physics.OverlapSphereNonAlloc(transform.position, 0.5f, _hitColliders);
-            if (collisions > 0)
+            int collisions = Physics.OverlapSphereNonAlloc(transform.position, 0.5f, _hitColliders);
+            if (collisions <= 0) return;
+            for (int i = 0; i < collisions; i++)
             {
-                for (int i = 0; i < collisions; i++)
+                var hitCollider = _hitColliders[i];
+                if (!hitCollider.CompareTag("Player"))
                 {
-                    var hitCollider = _hitColliders[i];
-                    if (!hitCollider.CompareTag("Player"))
-                    {
-                        OnHit(hitCollider.gameObject);
-                    }
+                    OnHit(hitCollider.gameObject);
                 }
             }
         }
 
-        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData)
+        public void InitializeProjectile(Vector3 targetPosition, ProjectileData projectileData)
         {
             _projectileData = projectileData;
-            _trajectory = direction * projectileData.speed * Time.deltaTime;
+            _remainingCollisions = projectileData.pierceValue;
+            var direction = (targetPosition - transform.position).normalized;
+            _trajectory = new Vector3(direction.x, 0, direction.z) * (projectileData.speed * Time.deltaTime);
         }
 
-        public void OnHit(GameObject hitObject)
+        private void OnHit(GameObject hitObject)
         {
+            string hitObjectId = hitObject.GetEntityId().ToString();
+            if (_collisionIgnoreList.Contains(hitObjectId))
+            {
+                return;
+            }
+            _collisionIgnoreList.Add(hitObjectId);
             Debug.Log("Hit");
             foreach (var effect in _projectileData.projectileEffects)
             {
@@ -56,7 +67,35 @@ namespace Game.Scripts.GamePlay
                         Debug.Log($"Hit for {dealDamageEffect.damage} damage");
                         break;
                     }
+                    case RicochetProjectileEffectData ricochet:
+                    {
+                        if (ricochet.bounces <= _currentRicochetIndex)
+                        {
+                            break;
+                        }
+
+                        _currentRicochetIndex++;
+                        int ricochetTargets =
+                            Physics.OverlapSphereNonAlloc(transform.position, ricochet.range, _ricochetColliders);
+                        if (ricochetTargets <= 0) break;
+                        for (int i = 0; i < ricochetTargets; i++)
+                        {
+                            var ricochetCollider = _ricochetColliders[i];
+                            if (ricochetCollider.CompareTag("Enemy"))
+                            {
+                                InitializeProjectile(ricochetCollider.transform.position, _projectileData);
+                                _remainingCollisions++;
+                                break;
+                            }
+                        }
+                        break;
+                    }
                 }
+            }
+
+            if (--_remainingCollisions == 0)
+            {
+                Destroy(gameObject);
             }
         }
     }

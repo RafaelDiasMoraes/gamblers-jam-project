@@ -22,19 +22,19 @@ public class GameplayInputManager : MonoBehaviour
         rawImages = FindAnyObjectByType<RawImage>(findObjectsInactive: FindObjectsInactive.Include);
     }
 
-    public bool MouseRaycastPosition(out Vector3 hitPoint)
+    public bool MouseRaycastPosition(out Vector3 hitPoint, LayerMask layerMask)
     {
         if (rawImages)
         {
-            return MouseRenderCameraRaycastPosition(out hitPoint);
+            return MouseRenderCameraRaycastPosition(out hitPoint, layerMask);
         }
         else
         {
-            return MouseCameraRaycastPosition(out hitPoint);
+            return MouseCameraRaycastPosition(out hitPoint, layerMask);
         }
     }
 
-    public bool MouseRenderCameraRaycastPosition(out Vector3 hitPoint)
+    public bool MouseRenderCameraRaycastPosition(out Vector3 hitPoint, LayerMask layerMask)
     {
         Debug.Log("MouseRenderCameraRaycastPosition");
         
@@ -46,7 +46,7 @@ public class GameplayInputManager : MonoBehaviour
         
         Ray ray = gameplayCamera.ViewportPointToRay(viewport);
         
-        if(Physics.Raycast(ray, out RaycastHit hit))
+        if(Physics.Raycast(ray, out RaycastHit hit, layerMask))
         {
             hitPoint = hit.point;
             return true;
@@ -55,12 +55,12 @@ public class GameplayInputManager : MonoBehaviour
         return false;
     }
 
-    public bool MouseCameraRaycastPosition(out Vector3 hitPoint)
+    public bool MouseCameraRaycastPosition(out Vector3 hitPoint, LayerMask layerMask)
     {
         var ray = gameplayCamera.ScreenPointToRay(Mouse.current.position.value);
         hitPoint = Vector3.zero;
         
-        if(Physics.Raycast(ray, out RaycastHit hit))
+        if(Physics.Raycast(ray, out RaycastHit hit, layerMask))
         {
             hitPoint = hit.point;
             return true;
