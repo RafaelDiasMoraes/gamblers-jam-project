@@ -10,5 +10,6 @@ namespace Game.Scripts.GamePlay.Projectile
         public int pierceValue;
         public List<ProjectileEffectData> projectileEffects;
         public ProjectileController projectilePrefab;
+        public GameObject onHitVfxPrefab;
     }
 }

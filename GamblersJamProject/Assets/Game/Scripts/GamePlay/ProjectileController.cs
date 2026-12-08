@@ -51,7 +51,7 @@ namespace Game.Scripts.GamePlay
                 return;
             }
             _collisionIgnoreList.Add(hitObjectId);
-            Debug.Log("Hit");
+            Instantiate(_projectileData.onHitVfxPrefab, hitObject.transform.position, Quaternion.identity);
             foreach (var effect in _projectileData.projectileEffects)
             {
                 switch (effect)
