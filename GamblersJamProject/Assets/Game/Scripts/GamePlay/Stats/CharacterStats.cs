@@ -1,0 +1,180 @@
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Stats;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class CharacterStats : MonoBehaviour
+{
+   public event Action OnDeath;
+   
+   public event Action<float, float> OnHealthChange;
+   public event Action<float> OnAttackSpeedChange;
+   
+   [SerializeField]
+   private float baseHealth = 100;
+   [SerializeField]
+   private float baseHealthRegen = 0;
+   [SerializeField] 
+   private float baseSpeed = 10f;
+   [SerializeField]
+   private float basePercentDamageModifier;
+   [SerializeField]
+   private float baseCritChance = 0.1f;
+   [SerializeField] 
+   private float baseCritDamage = 1.1f;
+   [SerializeField] 
+   private float baseAttackSpeed;
+
+   private float _currentMaxHealthWithModifiers;
+   public float DamageTaken { get; private set; }
+   public float CurrentHealth => _currentMaxHealthWithModifiers - DamageTaken;
+   public float CurrentHealthRegen { get; private set; }
+   public float CurrentMaxSpeed { get; private set; }
+   public float CurrentPercentDamageModifier { get;  private set; }
+   public float CurrentPercentCritChance { get; private set; }
+   public float CurrentCritDamageMultiplier { get; private set; }
+   public float CurrentAttackSpeed {get; private set; }
+   
+   private StatModifierManager _statModifierManager;
+   private CancellationTokenSource _cancellationTokenSource = new ();
+   public StatModifierManager StatModifierManager => _statModifierManager;
+
+   public bool isDead;
+
+   public void Initialize()
+   {
+      _statModifierManager = new StatModifierManager();
+      _statModifierManager.OnStatModified += HandleOnStatModified;
+
+      DamageTaken = 0;
+      _currentMaxHealthWithModifiers = baseHealth;
+      CurrentHealthRegen = baseHealthRegen;
+      CurrentMaxSpeed = baseSpeed;
+      CurrentPercentDamageModifier = basePercentDamageModifier;
+      CurrentPercentCritChance = baseCritChance;
+      CurrentCritDamageMultiplier = baseCritDamage;
+      CurrentAttackSpeed = baseAttackSpeed;
+      UpdateHealthChangeEvent();
+      isDead = false;
+      _cancellationTokenSource.Cancel();
+      _cancellationTokenSource = new CancellationTokenSource();
+      HealthRegenTask(_cancellationTokenSource.Token).Forget();
+      CheckEffectToRemove(_cancellationTokenSource.Token).Forget();
+   }
+
+   private void OnDestroy()
+   {
+      _cancellationTokenSource?.Cancel();
+      _cancellationTokenSource = null;
+   }
+
+   private void HandleOnStatModified(StatsType statusType)
+   {
+      switch (statusType)
+      {
+         case StatsType.Health:
+         {
+            float oldLife = _currentMaxHealthWithModifiers;
+            _currentMaxHealthWithModifiers = _statModifierManager.GetStatWithModifiers(StatsType.Health, baseHealth);
+            if (_currentMaxHealthWithModifiers <= 0)
+            {
+               Debug.LogWarning("MaxHealth is 0 or below");
+               isDead = true;
+               OnDeath?.Invoke();
+               break;
+            }
+            if (oldLife > _currentMaxHealthWithModifiers && DamageTaken > 0)
+            {
+               float maxLifeLost = _currentMaxHealthWithModifiers - oldLife;
+               DamageTaken = Mathf.Max(DamageTaken - maxLifeLost, 0);
+            }
+            UpdateHealthChangeEvent();
+            break;
+         }
+         case StatsType.HealthRegen:
+         {
+            CurrentHealthRegen = _statModifierManager.GetStatWithModifiers(StatsType.HealthRegen, baseHealthRegen);
+            break;
+         }
+         case StatsType.Speed:
+         {
+            CurrentMaxSpeed = _statModifierManager.GetStatWithModifiers(StatsType.Speed, baseSpeed);
+            break;
+         }
+         case StatsType.PercentDamage:
+         {
+            CurrentPercentDamageModifier = _statModifierManager.GetStatWithModifiers(StatsType.PercentDamage, basePercentDamageModifier);
+            break;
+         }
+         case StatsType.CriticalChance:
+         {
+            CurrentPercentCritChance = _statModifierManager.GetStatWithModifiers(StatsType.CriticalChance, baseCritChance);
+            break;
+         }
+         case StatsType.CriticalDamage:
+         {
+            CurrentCritDamageMultiplier = _statModifierManager.GetStatWithModifiers(StatsType.CriticalDamage, baseCritDamage);
+            break;
+         }
+         case StatsType.AttackSpeed:
+         {
+            CurrentAttackSpeed = _statModifierManager.GetStatWithModifiers(StatsType.AttackSpeed, baseAttackSpeed);
+            OnAttackSpeedChange?.Invoke(CurrentAttackSpeed);
+            break;
+         }
+         
+      }
+   }
+
+   public void TakeDamage(int damage)
+   {
+      if (isDead)
+      {
+         return;
+      }
+      DamageTaken += damage;
+      if (CurrentHealth <= 0)
+      {
+         OnDeath?.Invoke();
+         isDead = true;
+      }
+      UpdateHealthChangeEvent();
+   }
+
+   public void OnHeal(float heal)
+   {
+      if (isDead || DamageTaken == 0)
+      {
+         return;
+      }
+      
+      DamageTaken = Mathf.Max(DamageTaken - heal, 0);
+      UpdateHealthChangeEvent();
+   }
+
+   private void UpdateHealthChangeEvent()
+   {
+      OnHealthChange?.Invoke(CurrentHealth, _currentMaxHealthWithModifiers);
+   }
+
+   private async UniTask HealthRegenTask(CancellationToken token)
+   {
+      while (!token.IsCancellationRequested)
+      {
+         OnHeal(CurrentHealthRegen * Time.deltaTime);
+         await UniTask.Yield(token);
+      }
+   }
+
+   private async UniTask CheckEffectToRemove(CancellationToken token)
+   {
+      while (!token.IsCancellationRequested)
+      {
+         _statModifierManager.RemoveTimeEndedEffects();
+         await UniTask.DelayFrame(30, cancellationToken: token);
+      }
+   }
+   
+}

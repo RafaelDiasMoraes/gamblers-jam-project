@@ -52,7 +52,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterController
   camera: {fileID: 0}
   characterController: {fileID: 4842893407149170512}
-  health: {fileID: 4907250831672783076}
+  stats: {fileID: 4907250831672783076}
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   attack: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   animatorEvents: {fileID: 5574377751302007739}
@@ -72,7 +72,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f903f2469c24a4fa0b36ac57271d71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
-  maxHealth: 100
+  baseHealth: 100
+  baseHealthRegen: 1
+  baseSpeed: 10
+  basePercentDamageModifier: 0
+  baseCritChance: 0.1
+  baseCritDamage: 1.1
+  baseAttackSpeed: 1
   isDead: 0
 --- !u!114 &4842893407149170512
 MonoBehaviour:
@@ -86,7 +92,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a04d53f17a1bfb848a8bcc3b7cbbe8a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicCharacterController
-  maxSpeed: 10
   acceleration: 30
   characterController: {fileID: 3365253713378053493}
 --- !u!136 &3949220031117781788

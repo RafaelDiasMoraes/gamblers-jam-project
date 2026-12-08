@@ -8,6 +8,7 @@ public class EnemyCharacterController : MonoBehaviour
     private BasicCharacterController characterController;
     private static readonly int Attack = Animator.StringToHash("Attack");
     private static readonly int Death = Animator.StringToHash("Death");
+    private static readonly int AttackSpeed = Animator.StringToHash("AttackSpeed");
 
     [SerializeField]
     private Animator animator;
@@ -16,7 +17,7 @@ public class EnemyCharacterController : MonoBehaviour
     private PlayerCharacterController player;
     
     [SerializeField]
-    private CharacterHealth health;
+    private CharacterStats stats;
 
     [SerializeField]
     private AnimatorEvents animatorEvents;
@@ -36,7 +37,8 @@ public class EnemyCharacterController : MonoBehaviour
     {
         this.enemyTemplate = enemyTemplate;
         this.player = player;
-        health.OnDeath += OnDeath;
+        stats.OnDeath += OnDeath;
+        stats.OnAttackSpeedChange += OnAttackSpeedChange;
         animatorEvents.OnAttack += OnAttack;
     }
 
@@ -48,7 +50,7 @@ public class EnemyCharacterController : MonoBehaviour
 
     public void Update()
     {
-        if (health.isDead)
+        if (stats.isDead)
         {
             return;
         }
@@ -114,16 +116,23 @@ public class EnemyCharacterController : MonoBehaviour
         {
             if (hits[i].collider.GetComponent<PlayerCharacterController>())
             {
-                hits[i].collider.GetComponent<CharacterHealth>().TakeDamage(Demage);
+                hits[i].collider.GetComponent<CharacterStats>().TakeDamage(Demage);
             }
         }
+    }
+    
+    private void OnAttackSpeedChange(float current)
+    {
+        animator.SetFloat(AttackSpeed, current);
     }
 
     public void Spawn( Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
         
-        health.Initialize();
+        stats.Initialize();
+        characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
+        OnAttackSpeedChange(stats.CurrentMaxSpeed);
         gameObject.SetActive(true);
     }
 }

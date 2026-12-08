@@ -58,7 +58,7 @@ namespace Game.Scripts.GamePlay
                 {
                     case DealDamageProjectileEffectData dealDamageEffect:
                     {
-                        var healthComponent = hitObject.GetComponent<CharacterHealth>();
+                        var healthComponent = hitObject.GetComponent<CharacterStats>();
                         if (!healthComponent)
                         {
                             continue;

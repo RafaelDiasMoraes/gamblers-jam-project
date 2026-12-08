@@ -6,8 +6,9 @@ public class GameplayHUD : MonoBaseUI
   [SerializeField]
   private Slider HealthSlider;
 
-  public void UpdateHealthSlider(int health)
+  public void UpdateHealthSlider(float current, float maxHealth)
   {
-    HealthSlider.value = health;
+    HealthSlider.maxValue = maxHealth;
+    HealthSlider.value = current;
   }
 }

@@ -1034,6 +1034,26 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "TestIncreaseMaxHealth",
+                    "type": "Button",
+                    "id": "9c34bc0b-e7ae-4a64-83fc-badea3e690f2",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "TestDecreaseMaxHealth",
+                    "type": "Button",
+                    "id": "d382dca2-5d9d-4704-8dca-a7b5e41558c3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -1058,6 +1078,72 @@
                     "action": "RemoveLastTestItem",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "Ctrl + L",
+                    "id": "ab7a8a31-7a70-4432-8bce-5dd8522b4e89",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TestIncreaseMaxHealth",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "f883b228-e7ac-47fa-80de-053d147f1946",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "TestIncreaseMaxHealth",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "b4fc144a-acda-41a0-9a84-3d66164bb602",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "TestIncreaseMaxHealth",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "Ctrl + D",
+                    "id": "a9e5a7e0-7f91-4520-b14a-8a510d7a5f53",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TestDecreaseMaxHealth",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "d526c1f4-2f83-4e1f-b4dd-5e5c0946dbef",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "TestDecreaseMaxHealth",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "9d6449ba-150f-48c0-8305-a7b9b2dd22c3",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "TestDecreaseMaxHealth",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         }

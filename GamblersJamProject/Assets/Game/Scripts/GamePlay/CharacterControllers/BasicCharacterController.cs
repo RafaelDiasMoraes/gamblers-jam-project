@@ -2,13 +2,17 @@ using UnityEngine;
 
 public class BasicCharacterController : MonoBehaviour
 {
-    [SerializeField] private float maxSpeed = 10;
-    
     [SerializeField] private float acceleration = 2;
 
     [SerializeField] private CharacterController characterController;
     
     private Vector3 _speed;
+    private float _maxSpeed;
+
+    public void SetMaxSpeed(float maxSpeed)
+    {
+        _maxSpeed = maxSpeed;
+    }
 
     public void UpdateMovement(Vector3 direction)
     {
@@ -39,7 +43,7 @@ public class BasicCharacterController : MonoBehaviour
             _speed.z = 0;
         }
         
-        _speed = Vector3.ClampMagnitude(_speed, maxSpeed);
+        _speed = Vector3.ClampMagnitude(_speed, _maxSpeed);
         
        characterController.SimpleMove(_speed);
     }

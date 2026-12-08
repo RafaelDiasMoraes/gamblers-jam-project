@@ -1,5 +1,7 @@
+using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
 using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.Stats;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,6 +9,7 @@ public class PlayerCharacterController : MonoBehaviour
 {
     private static readonly int Run = Animator.StringToHash("Run");
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
+    private static readonly int CastAnimationSpeed = Animator.StringToHash("CastSpellAnimationSpeed");
 
     [SerializeField] private Camera camera;
     
@@ -14,18 +17,10 @@ public class PlayerCharacterController : MonoBehaviour
     private BasicCharacterController characterController;
 
     [SerializeField]
-    private CharacterHealth health;
-    
-    [SerializeField] 
-    private InputActionReference move;
-    
-    [SerializeField]
-    private InputActionReference attack;
+    private CharacterStats stats;
     
     [SerializeField]
     private AnimatorEvents animatorEvents;
-
-    [SerializeField] private InputActionReference testAction;
     
     [SerializeField]
     private Animator animator;
@@ -33,24 +28,53 @@ public class PlayerCharacterController : MonoBehaviour
     [SerializeField] private ProjectileData projectileData;
     
     [SerializeField] private Transform projectileSpawnPoint;
+    
+    private PlayerInputActions _playerInputActions;
+    public CharacterStats CharacterStats => stats;
 
     private void Start()
     {
-        health.Initialize();
-        health.OnDeath += OnDeath;
-        health.OnHealthChange += OnHealthChange;
+        _playerInputActions = new PlayerInputActions();
+        _playerInputActions.Enable();
+        stats.Initialize();
+        characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
+        float currentHealth = stats.CurrentHealth;
+        OnHealthChange(currentHealth, currentHealth);
+        OnAttackSpeedChange(stats.CurrentAttackSpeed);
+        stats.OnDeath += OnDeath;
+        stats.OnHealthChange += OnHealthChange;
+        stats.OnAttackSpeedChange += OnAttackSpeedChange;
         animatorEvents.OnAttack += OnAttack;
-        attack.action.started += OnAttackButton;
+        _playerInputActions.Player.Attack.started += OnAttackButton;
+        //test events
+        _playerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
+        _playerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
     }
-
-
-
-
-    private void OnHealthChange(int health)
+    
+    private void OnDestroy()
+    {
+        if (stats != null)
+        {
+            stats.OnDeath -= OnDeath;
+            stats.OnHealthChange -= OnHealthChange;
+            stats.OnAttackSpeedChange -= OnAttackSpeedChange;
+            stats = null;
+        }
+        _playerInputActions.Disable();
+        _playerInputActions.Player.Attack.started -= OnAttackButton;
+        
+    }
+    
+    private void OnHealthChange(float current, float maxHealth)
     {
         if(!BasicUIManager.Instance)
             return;
-        BasicUIManager.Instance.GetUI<GameplayHUD>().UpdateHealthSlider(health);
+        BasicUIManager.Instance.GetUI<GameplayHUD>().UpdateHealthSlider(current, maxHealth);
+    }
+
+    private void OnAttackSpeedChange(float current)
+    {
+        animator.SetFloat(CastAnimationSpeed, current);
     }
 
     private void OnDeath()
@@ -61,18 +85,13 @@ public class PlayerCharacterController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        var direction = move.action.ReadValue<Vector2>();
+        var direction = _playerInputActions.Player.Move.ReadValue<Vector2>();
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
         characterController.UpdateRotation();
         
         animator.SetBool(Run, direction.magnitude > 0);
-
-        if (testAction.action.triggered)
-        {
- 
-           
-        }
+        
     }
     private void OnAttack()
     {
@@ -89,9 +108,25 @@ public class PlayerCharacterController : MonoBehaviour
     {
         animator.SetTrigger(CastSpell);
     }
-
-    private void OnDestroy()
+    
+    private void TestDecreaseMaxHealth(InputAction.CallbackContext callbackContext)
     {
-        attack.action.started -= OnAttackButton;
+        if (stats == null)
+        {
+            return;
+        }
+
+        stats.StatModifierManager.AddStat(StatsType.Health, -10, ModifierType.Flat);
     }
+
+    private void TestIncreaseMaxHealth(InputAction.CallbackContext callbackContext)
+    {
+        if (stats == null)
+        {
+            return;
+        }
+
+        stats.StatModifierManager.AddStat(StatsType.Health, 10, ModifierType.Flat);
+    }
+    
 }

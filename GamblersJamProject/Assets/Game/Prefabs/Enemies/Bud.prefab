@@ -54,7 +54,7 @@ MonoBehaviour:
   characterController: {fileID: 5020946191053891531}
   animator: {fileID: 2715391928775882267}
   player: {fileID: 0}
-  health: {fileID: -897403774770102237}
+  stats: {fileID: -897403774770102237}
   animatorEvents: {fileID: 854560293406156086}
   Demage: 5
   distanceToAttack: 2
@@ -71,7 +71,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f903f2469c24a4fa0b36ac57271d71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
-  maxHealth: 100
+  baseHealth: 20
+  baseHealthRegen: 0
+  baseSpeed: 8
+  basePercentDamageModifier: 0
+  baseCritChance: 0
+  baseCritDamage: 1
+  baseAttackSpeed: 1
   isDead: 0
 --- !u!114 &5020946191053891531
 MonoBehaviour:
@@ -85,7 +91,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a04d53f17a1bfb848a8bcc3b7cbbe8a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicCharacterController
-  maxSpeed: 5
   acceleration: 25
   characterController: {fileID: 5900364782935431416}
 --- !u!33 &7392067361711437571
