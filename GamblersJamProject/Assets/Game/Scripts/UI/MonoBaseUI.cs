@@ -18,7 +18,8 @@ public abstract class MonoBaseUI : MonoBehaviour, IBaseUI
     protected virtual void Start()
     {
         Disable();
-        BasicUIManager.Instance.RegisterUI(this);
+        if(BasicUIManager.Instance)
+            BasicUIManager.Instance.RegisterUI(this);
     }
     
     
