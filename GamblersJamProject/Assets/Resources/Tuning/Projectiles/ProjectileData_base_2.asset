@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: ProjectileData_base_2
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
   speed: 15
-  pierceValue: 1
+  pierceValue: 0
+  duration: 2
   projectileEffects:
   - {fileID: 11400000, guid: 40fde31107e31d247afe69e6857a7973, type: 2}
   - {fileID: 11400000, guid: ff4221e85b9ea714fbca5f7dca519f29, type: 2}

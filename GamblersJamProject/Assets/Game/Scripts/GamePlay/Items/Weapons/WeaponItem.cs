@@ -32,7 +32,7 @@ namespace Game.Scripts.GamePlay.Weapons
 
         public void ResetCooldown()
         {
-            currentCooldown = WeaponData.cooldown;
+            currentCooldown = WeaponData.weaponLevels[currentLevel].cooldown;
         }
     }
 }

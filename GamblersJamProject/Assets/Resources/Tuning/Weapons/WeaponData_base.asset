@@ -13,10 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData_base
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: base
-  itemPath: Temp/InventoryIcons/weapon_axe
-  cooldown: 0
-  baseMultishot: 1
-  spreadType: 0
+  itemPath: Temp/InventoryIcons/weapon_eye_orb
   weaponLevels:
   - {fileID: 11400000, guid: 0d0b7ffd57bf29243a12c733be18ad9d, type: 2}
   - {fileID: 11400000, guid: b87238784de4b694fa503751b28f615e, type: 2}

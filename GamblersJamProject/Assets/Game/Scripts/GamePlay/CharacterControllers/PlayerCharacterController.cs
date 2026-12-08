@@ -1,6 +1,8 @@
+using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
 using Game.Scripts.GamePlay.Inventory;
+using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.GamePlay.Stats;
@@ -12,6 +14,8 @@ public class PlayerCharacterController : MonoBehaviour
     private static readonly int Run = Animator.StringToHash("Run");
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
     private static readonly int CastAnimationSpeed = Animator.StringToHash("CastSpellAnimationSpeed");
+
+    private const int MultipleProjectileFireIntervalMs = 150;
 
     [SerializeField] private Camera camera;
     [SerializeField] private GameplayHUD gameplayHUD;
@@ -106,10 +110,17 @@ public class PlayerCharacterController : MonoBehaviour
         animator.SetBool(Run, direction.magnitude > 0);
         
     }
+
     private void OnAttack()
+    {
+        OnAttackAsync().Forget();
+    }
+    
+    private async UniTaskVoid OnAttackAsync()
     {
         if(GameplayInputManager.Instance.MouseRaycastPosition(out var hitPoint, LayerMask.GetMask("GroundCollider")))
         {
+            var hitDirection = (hitPoint - projectileSpawnPoint.position).normalized;
             foreach (var weapon in inventory.Weapons)
             {
                 if (weapon is not WeaponItem weaponItem)
@@ -126,21 +137,33 @@ public class PlayerCharacterController : MonoBehaviour
                 var weaponData = weaponItem.WeaponData;
                 var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
                 var weaponProjectileData = weaponCurrentLevelData.projectileData;
-                for (int i = 0; i < weaponData.baseMultishot; i++)
+
+                if (weaponCurrentLevelData.spreadType is SpreadType.Linear)
                 {
-                    switch (weaponData.spreadType)
+                    for (int i = 0; i < weaponCurrentLevelData.baseMultishot; i++)
                     {
-                        // TODO: implement multishot types
-                        default:
-                        {
-                            var projectile = Instantiate(weaponProjectileData.projectilePrefab,
-                                projectileSpawnPoint.position,
-                                Quaternion.identity);
-                            projectile.InitializeProjectile(hitPoint, weaponProjectileData);
-                            break;
-                        }
+                        var projectile = Instantiate(weaponProjectileData.projectilePrefab,
+                            projectileSpawnPoint.position,
+                            Quaternion.identity);
+                        projectile.InitializeProjectile(hitDirection, weaponProjectileData);
+                        await UniTask.Delay(MultipleProjectileFireIntervalMs,
+                            cancellationToken: destroyCancellationToken);
                     }
                 }
+                else
+                {
+                    var projectileSpreadData = ProjectileUtility.CalculateProjectileSpread(weaponCurrentLevelData.spreadType,
+                        weaponCurrentLevelData.baseMultishot, projectileSpawnPoint.position, hitDirection);
+                    foreach (var (originPoint, targetDirection) in projectileSpreadData)
+                    {
+                        var projectile = Instantiate(weaponProjectileData.projectilePrefab, originPoint,
+                            Quaternion.identity);
+                        projectile.InitializeProjectile(targetDirection, weaponProjectileData);
+                    }
+                }
+                
+                await UniTask.Delay(MultipleProjectileFireIntervalMs,
+                    cancellationToken: destroyCancellationToken);
             }
         }
     }

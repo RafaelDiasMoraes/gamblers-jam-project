@@ -6,6 +6,17 @@ namespace Game.Scripts.GamePlay.Weapons
     [CreateAssetMenu(fileName = "WeaponLevelData", menuName = "Weapons/WeaponLevelData")]
     public class WeaponLevelData : ScriptableObject
     {
+        public int cooldown;
+        public int baseMultishot;
+        public SpreadType spreadType;
         public ProjectileData projectileData;
+    }
+    
+    public enum SpreadType
+    {
+        Linear,
+        SideBySide,
+        Cone,
+        Circular,
     }
 }

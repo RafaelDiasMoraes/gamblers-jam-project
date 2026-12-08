@@ -8,6 +8,7 @@ namespace Game.Scripts.GamePlay.Projectile
     {
         public float speed;
         public int pierceValue;
+        public float duration;
         public List<ProjectileEffectData> projectileEffects;
         public ProjectileController projectilePrefab;
         public GameObject onHitVfxPrefab;
