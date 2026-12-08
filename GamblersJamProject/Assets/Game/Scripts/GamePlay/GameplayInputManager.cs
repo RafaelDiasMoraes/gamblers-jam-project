@@ -1,0 +1,92 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+public class GameplayInputManager : MonoBehaviour
+{
+    public static GameplayInputManager Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    [SerializeField]
+    private Camera gameplayCamera;
+    
+    private RawImage rawImages;
+
+    public void Start()
+    {
+        rawImages = FindAnyObjectByType<RawImage>(findObjectsInactive: FindObjectsInactive.Include);
+    }
+
+    public bool MouseRaycastPosition(out Vector3 hitPoint)
+    {
+        if (rawImages)
+        {
+            return MouseRenderCameraRaycastPosition(out hitPoint);
+        }
+        else
+        {
+            return MouseCameraRaycastPosition(out hitPoint);
+        }
+    }
+
+    public bool MouseRenderCameraRaycastPosition(out Vector3 hitPoint)
+    {
+        Debug.Log("MouseRenderCameraRaycastPosition");
+        
+        Vector2 mouseScreen = Mouse.current.position.value;
+        
+        hitPoint = Vector3.zero;
+        
+        if (!TryGetViewportPoint(mouseScreen, out Vector2 viewport)) return false;
+        
+        Ray ray = gameplayCamera.ViewportPointToRay(viewport);
+        
+        if(Physics.Raycast(ray, out RaycastHit hit))
+        {
+            hitPoint = hit.point;
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool MouseCameraRaycastPosition(out Vector3 hitPoint)
+    {
+        var ray = gameplayCamera.ScreenPointToRay(Mouse.current.position.value);
+        hitPoint = Vector3.zero;
+        
+        if(Physics.Raycast(ray, out RaycastHit hit))
+        {
+            hitPoint = hit.point;
+            return true;
+        }
+
+        return false;
+    }
+    bool TryGetViewportPoint(Vector2 screenPos, out Vector2 viewport)
+    {
+        viewport = default;
+        RectTransform rt = rawImages.rectTransform;
+        
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, screenPos, rawImages.canvas.worldCamera, out Vector2 local))
+            return false;
+        
+        Rect r = rt.rect;
+        Vector2 normalized = new Vector2(
+            (local.x - r.x) / r.width,
+            (local.y - r.y) / r.height);
+
+  
+        Rect uv = rawImages.uvRect;
+        viewport = new Vector2(
+            uv.x + normalized.x * uv.width,
+            uv.y + normalized.y * uv.height);
+
+        return true;
+    }
+}
