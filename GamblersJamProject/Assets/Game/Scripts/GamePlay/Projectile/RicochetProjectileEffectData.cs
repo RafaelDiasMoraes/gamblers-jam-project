@@ -6,5 +6,6 @@ namespace Game.Scripts.GamePlay.Projectile
     public class RicochetProjectileEffectData : ProjectileEffectData
     {
         public int bounces;
+        public float range;
     }
 }
