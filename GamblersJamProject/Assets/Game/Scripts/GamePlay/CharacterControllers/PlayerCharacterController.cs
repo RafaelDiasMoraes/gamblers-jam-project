@@ -21,6 +21,9 @@ public class PlayerCharacterController : MonoBehaviour
     
     [SerializeField]
     private InputActionReference attack;
+    
+    [SerializeField]
+    private AnimatorEvents animatorEvents;
 
     [SerializeField] private InputActionReference testAction;
     
@@ -28,15 +31,20 @@ public class PlayerCharacterController : MonoBehaviour
     private Animator animator;
     
     [SerializeField] private ProjectileData projectileData;
+    
+    [SerializeField] private Transform projectileSpawnPoint;
 
     private void Start()
     {
         health.Initialize();
         health.OnDeath += OnDeath;
         health.OnHealthChange += OnHealthChange;
-        
+        animatorEvents.OnAttack += OnAttack;
         attack.action.started += OnAttackButton;
     }
+
+
+
 
     private void OnHealthChange(int health)
     {
@@ -62,18 +70,13 @@ public class PlayerCharacterController : MonoBehaviour
 
         if (testAction.action.triggered)
         {
-            animator.SetTrigger(CastSpell);
-            var enemies = FindObjectsByType<EnemyCharacterController>();
-            foreach (var enemyCharacterController in enemies)
-            {
-                enemyCharacterController.GetComponent<CharacterHealth>().TakeDamage(10);
-            }
+ 
+           
         }
     }
-
-    private void OnAttackButton(InputAction.CallbackContext _)
+    private void OnAttack()
     {
-        var projectile = Instantiate(Resources.Load<ProjectileController>("BaseProjectile"), transform.position,
+        var projectile = Instantiate(Resources.Load<ProjectileController>("BaseProjectile"), projectileSpawnPoint.position,
             Quaternion.identity);
         var ray = camera.ScreenPointToRay(Mouse.current.position.value);
         if(Physics.Raycast(ray, out RaycastHit hit))
@@ -82,6 +85,11 @@ public class PlayerCharacterController : MonoBehaviour
             projectile.InitializeProjectile(new Vector3(targetPosition.x, 0, targetPosition.z).normalized,
                 projectileData);
         }
+    }
+
+    private void OnAttackButton(InputAction.CallbackContext obj)
+    {
+        animator.SetTrigger(CastSpell);
     }
 
     private void OnDestroy()
