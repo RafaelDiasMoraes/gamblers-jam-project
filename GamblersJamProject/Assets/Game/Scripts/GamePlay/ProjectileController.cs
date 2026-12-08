@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 
 namespace Game.Scripts.GamePlay
@@ -19,7 +20,9 @@ namespace Game.Scripts.GamePlay
         private readonly Collider[] _hitColliders = new Collider[ProjectileMaxSimultaneousCollision];
         private readonly Collider[] _aoeHitColliders = new Collider[ProjectileAoeMaxSimultaneousCollision];
         private readonly Collider[] _ricochetColliders = new Collider[ProjectileMaxSimultaneousCollision];
-        private readonly List<string> _collisionIgnoreList = new List<string>();
+
+        private const float SameTargetHitProtectionTimeSeconds = 0.2f;
+        private readonly Dictionary<string, float> _collisionIgnoreList = new();
         
         private void Update()
         {
@@ -43,14 +46,29 @@ namespace Game.Scripts.GamePlay
             _remainingCollisions = projectileData.pierceValue;
             _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
             
-            ProjectileAutoDestroyTask().Forget();
+            ProjectileAutoDestroyTask(projectileData.duration).Forget();
         }
 
-        private async UniTaskVoid ProjectileAutoDestroyTask()
+        public void AddIgnoreCollision(string objectId, float timeSeconds = float.MaxValue)
+        {
+            _collisionIgnoreList.Add(objectId, timeSeconds);
+        }
+
+        private async UniTaskVoid ProjectileAutoDestroyTask(float duration)
         {
             try
             {
-                await UniTask.WaitForSeconds(10, cancellationToken: destroyCancellationToken);
+                bool triggerOnHit = true;
+                if (duration <= 0)
+                {
+                    triggerOnHit = false;
+                    duration = 10f;
+                }
+                await UniTask.WaitForSeconds(duration, cancellationToken: destroyCancellationToken);
+                if (triggerOnHit)
+                {
+                    OnHit(gameObject);
+                }
                 Destroy(gameObject);
             }
             catch (OperationCanceledException)
@@ -67,11 +85,14 @@ namespace Game.Scripts.GamePlay
         private void OnHit(GameObject hitObject)
         {
             string hitObjectId = hitObject.GetEntityId().ToString();
-            if (_collisionIgnoreList.Contains(hitObjectId))
+            if (!_collisionIgnoreList.TryAdd(hitObjectId, Time.time))
             {
-                return;
+                if (Time.time - _collisionIgnoreList[hitObjectId] < SameTargetHitProtectionTimeSeconds)
+                {
+                    return;
+                }
+                _collisionIgnoreList[hitObjectId] = Time.time;
             }
-            _collisionIgnoreList.Add(hitObjectId);
             Instantiate(_projectileData.onHitVfxPrefab, hitObject.transform.position, Quaternion.identity);
             foreach (var effect in _projectileData.projectileEffects)
             {
@@ -131,10 +152,24 @@ namespace Game.Scripts.GamePlay
                         }
                         break;
                     }
+                    case SplitProjectileEffectData splitEffect:
+                    {
+                        var splitDirection = -_trajectory.normalized;
+                        var splitSpreadData = ProjectileUtility.CalculateProjectileSpread(SpreadType.Circular,
+                            splitEffect.quantity, transform.position, splitDirection);
+                        foreach (var (originPoint, targetDirection) in splitSpreadData)
+                        {
+                            var newProjectile = Instantiate(splitEffect.splitProjectile.projectilePrefab, originPoint,
+                                Quaternion.identity);
+                            newProjectile.InitializeProjectile(targetDirection, splitEffect.splitProjectile);
+                            newProjectile.AddIgnoreCollision(hitObject.GetEntityId().ToString());
+                        }
+                        break;
+                    }
                 }
             }
 
-            if (--_remainingCollisions == 0)
+            if (_remainingCollisions-- == 0)
             {
                 Destroy(gameObject);
             }

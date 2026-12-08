@@ -6,5 +6,6 @@ namespace Game.Scripts.GamePlay.Projectile
     public class SplitProjectileEffectData : ProjectileEffectData
     {
         public int quantity;
+        public ProjectileData splitProjectile;
     }
 }
