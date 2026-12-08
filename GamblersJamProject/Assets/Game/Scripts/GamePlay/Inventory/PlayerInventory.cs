@@ -25,6 +25,9 @@ namespace Game.Scripts.GamePlay.Inventory
         public IReadOnlyCollection<IItem> Weapons => _weapons.AsReadOnly();
         public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.AsReadOnly();
 
+        // TODO: DEBUG remove later
+        public List<WeaponData> mockWeaponDatas;
+
         private void Awake()
         {
             if (!inventoryClockMap.ItemClockToCountMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
@@ -53,7 +56,9 @@ namespace Game.Scripts.GamePlay.Inventory
             {
                 return;
             }
-            _weapons.Add(weapon);
+
+            var newWeapon = new WeaponItem(weapon);
+            _weapons.Add(newWeapon);
             UpdateUI();
         }
 
@@ -63,8 +68,8 @@ namespace Game.Scripts.GamePlay.Inventory
             {
                 return;
             }
-            List<IItem> mockWeapons = MockWeapons();
-            IItem randomWeapon = mockWeapons[UnityEngine.Random.Range(0, mockWeapons.Count)];
+            List<WeaponItem> mockWeapons = MockWeapons();
+            var randomWeapon = mockWeapons[UnityEngine.Random.Range(0, mockWeapons.Count)];
             _weapons.Add(randomWeapon);
             
             List<IItem> mockPassiveItems = MockPassiveItems();
@@ -106,20 +111,14 @@ namespace Game.Scripts.GamePlay.Inventory
             playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
             playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
         }
-        
-        
 
-        private static List<IItem> MockWeapons()
+        private List<WeaponItem> MockWeapons()
         {
-            List<IItem> mockWeapons = new()
+            List<WeaponItem> mockWeapons = new();
+            foreach (var mockWeaponData in mockWeaponDatas)
             {
-                new MockItem("Temp/InventoryIcons/weapon_axe", "Weapon Axe"),
-                new MockItem("Temp/InventoryIcons/weapon_axe_2", "Weapon Axe 2"),
-                new MockItem("Temp/InventoryIcons/weapon_axe_green", "Weapon Axe Green"),
-                new MockItem("Temp/InventoryIcons/weapon_eye_orb", "Weapon Eye Orb"),
-                new MockItem("Temp/InventoryIcons/weapon_magical_fish", "Weapon Magical Fish"),
-                new MockItem("Temp/InventoryIcons/weapon_venom_fangs", "Weapon Venom Fangs")
-            };
+                mockWeapons.Add(new WeaponItem(mockWeaponData));
+            }
             return mockWeapons;
         }
         

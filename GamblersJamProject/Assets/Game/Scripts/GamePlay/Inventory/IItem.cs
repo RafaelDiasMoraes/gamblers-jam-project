@@ -4,5 +4,6 @@
     {
         public string Name { get; } 
         public string IconPath { get; }
+        public int CurrentLevel { get; }
     }
 }

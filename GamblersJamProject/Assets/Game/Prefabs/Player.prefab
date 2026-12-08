@@ -108,6 +108,9 @@ MonoBehaviour:
   removeItemInputReference: {fileID: 2491999724878733955, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playerInventoryUI: {fileID: 0}
   inventoryClockMap: {fileID: 11400000, guid: a7892c3ac97bb5343bf42a0aced6d346, type: 2}
+  mockWeaponDatas:
+  - {fileID: 11400000, guid: 073cbbb99addce8499ceedca65d16fbd, type: 2}
+  - {fileID: 11400000, guid: 0addb9492fa53e2448462f31a89bcfae, type: 2}
 --- !u!136 &3949220031117781788
 CapsuleCollider:
   m_ObjectHideFlags: 0

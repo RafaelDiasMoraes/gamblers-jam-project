@@ -8,8 +8,6 @@ namespace Game.Scripts.GamePlay
     {
         private const int ProjectileMaxSimultaneousCollision = 5;
         
-        [SerializeField] private Collider collider;
-        
         private ProjectileData _projectileData;
         private Vector3 _trajectory;
         private int _remainingCollisions;

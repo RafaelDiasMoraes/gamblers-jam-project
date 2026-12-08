@@ -9,5 +9,6 @@ namespace Game.Scripts.GamePlay.Projectile
         public float speed;
         public int pierceValue;
         public List<ProjectileEffectData> projectileEffects;
+        public ProjectileController projectilePrefab;
     }
 }

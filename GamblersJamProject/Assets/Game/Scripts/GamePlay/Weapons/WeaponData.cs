@@ -4,11 +4,8 @@ using UnityEngine;
 namespace Game.Scripts.GamePlay.Weapons
 {
     [CreateAssetMenu(fileName = "WeaponData", menuName = "Weapons/WeaponData")]
-    public class WeaponData : ScriptableObject, IItem
+    public class WeaponData : ScriptableObject
     {
-        public string Name => weaponName;
-        public string IconPath => iconPath;
-
         public string weaponName;
         public string iconPath;
         public int cooldown;

@@ -89,18 +89,23 @@ public class PlayerCharacterController : MonoBehaviour
     }
     private void OnAttack()
     {
-        var projectile = Instantiate(Resources.Load<ProjectileController>("BaseProjectile"), projectileSpawnPoint.position,
-            Quaternion.identity);
- 
         if(GameplayInputManager.Instance.MouseRaycastPosition(out var hitPoint, LayerMask.GetMask("GroundCollider")))
         {
             foreach (var weapon in inventory.Weapons)
             {
-                if (weapon is not WeaponData weaponData)
+                if (weapon is not WeaponItem weaponItem)
                 {
                     continue;
                 }
-                var weaponCurrentLevelData = weaponData.weaponLevels[testWeaponLevel]; // TODO: Implement weapon current level
+
+                if (weaponItem.CurrentCooldown > 0)
+                {
+                    weaponItem.ReduceCooldown();
+                    continue;
+                }
+                weaponItem.ResetCooldown();
+                var weaponData = weaponItem.WeaponData;
+                var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
                 var weaponProjectileData = weaponCurrentLevelData.projectileData;
                 for (int i = 0; i < weaponData.baseMultishot; i++)
                 {
@@ -109,6 +114,9 @@ public class PlayerCharacterController : MonoBehaviour
                         // TODO: implement multishot types
                         default:
                         {
+                            var projectile = Instantiate(weaponProjectileData.projectilePrefab,
+                                projectileSpawnPoint.position,
+                                Quaternion.identity);
                             projectile.InitializeProjectile(hitPoint, weaponProjectileData);
                             break;
                         }
