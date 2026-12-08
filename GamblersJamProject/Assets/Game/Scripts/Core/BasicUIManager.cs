@@ -23,6 +23,8 @@ public class BasicUIManager : MonoBehaviour
 
     public T GetUI<T>() where T : class, IBaseUI
     {
-        return _uisMap[typeof(T)] as T;
+        if(_uisMap.TryGetValue(typeof(T), out IBaseUI ui))
+            return ui as T;
+        return null;
     }
 }

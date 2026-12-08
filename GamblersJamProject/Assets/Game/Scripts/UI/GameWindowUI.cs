@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI
 {
-    public class GameplayUI : MonoBaseUI
+    public class GameWindowUI : MonoBaseUI
     {
         [SerializeField] private RawImage rawImage;
     

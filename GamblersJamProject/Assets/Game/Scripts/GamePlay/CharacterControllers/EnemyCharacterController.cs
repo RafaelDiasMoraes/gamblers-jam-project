@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class EnemyCharacterController : MonoBehaviour
@@ -6,22 +7,39 @@ public class EnemyCharacterController : MonoBehaviour
     [SerializeField]
     private BasicCharacterController characterController;
     private static readonly int Attack = Animator.StringToHash("Attack");
+    private static readonly int Death = Animator.StringToHash("Death");
 
     [SerializeField]
     private Animator animator;
     
     [SerializeField]
     private PlayerCharacterController player;
+    
+    [SerializeField]
+    private CharacterHealth health;
 
     [SerializeField]
+    private AnimatorEvents animatorEvents;
+    
+    [SerializeField] 
+    private int Demage = 5;
+    
+    [SerializeField]
     private float distanceToAttack = 2;
+    
+    [SerializeField]
+    private float DeathAnimationTime = 2;
 
     private EnemyTemplate enemyTemplate;
+
     public void Initialize(EnemyTemplate enemyTemplate, PlayerCharacterController player)
     {
         this.enemyTemplate = enemyTemplate;
         this.player = player;
+        health.OnDeath += OnDeath;
+        animatorEvents.OnAttack += OnAttack;
     }
+
 
     private void Start()
     {
@@ -30,6 +48,10 @@ public class EnemyCharacterController : MonoBehaviour
 
     public void Update()
     {
+        if (health.isDead)
+        {
+            return;
+        }
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
@@ -41,6 +63,18 @@ public class EnemyCharacterController : MonoBehaviour
         }
     }
     
+    private void OnDeath()
+    {
+        StartCoroutine(DeathRoutine());
+
+    }
+
+    private IEnumerator DeathRoutine()
+    {
+        animator.SetTrigger(Death);
+        yield return new WaitForSeconds(DeathAnimationTime);
+        EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+    }
     
     public void UpdateEnemyMovement(Vector3 targetPosition)
     {
@@ -72,15 +106,24 @@ public class EnemyCharacterController : MonoBehaviour
         return direction;
     }
 
-    public void Disable()
-    { 
-        EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+    public void OnAttack()
+    {
+        RaycastHit[] hits = new RaycastHit[5];
+        var size = Physics.RaycastNonAlloc(transform.position, player.transform.position - transform.position, hits, 2.5f);
+        for (int i = 0; i < size; i++)
+        {
+            if (hits[i].collider.GetComponent<PlayerCharacterController>())
+            {
+                hits[i].collider.GetComponent<CharacterHealth>().TakeDamage(Demage);
+            }
+        }
     }
-
 
     public void Spawn( Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
+        
+        health.Initialize();
         gameObject.SetActive(true);
     }
 }

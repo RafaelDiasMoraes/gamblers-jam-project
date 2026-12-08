@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8074800810084159683}
   - component: {fileID: 7267995448316347813}
+  - component: {fileID: -897403774770102237}
   - component: {fileID: 5020946191053891531}
   - component: {fileID: 7392067361711437571}
   - component: {fileID: 7550723443708316762}
@@ -53,7 +54,25 @@ MonoBehaviour:
   characterController: {fileID: 5020946191053891531}
   animator: {fileID: 2715391928775882267}
   player: {fileID: 0}
+  health: {fileID: -897403774770102237}
+  animatorEvents: {fileID: 854560293406156086}
+  Demage: 5
   distanceToAttack: 2
+  DeathAnimationTime: 2
+--- !u!114 &-897403774770102237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7282191064679368908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7f903f2469c24a4fa0b36ac57271d71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
+  maxHealth: 100
+  isDead: 0
 --- !u!114 &5020946191053891531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,13 +264,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8995718604172022285, guid: 740a91c480336b74387762edd492cb3d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 854560293406156086}
   m_SourcePrefab: {fileID: 100100000, guid: 740a91c480336b74387762edd492cb3d, type: 3}
 --- !u!4 &2715391928768190971 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8995718604172054061, guid: 740a91c480336b74387762edd492cb3d, type: 3}
   m_PrefabInstance: {fileID: 6446961115753387990}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2715391928768611803 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8995718604172022285, guid: 740a91c480336b74387762edd492cb3d, type: 3}
+  m_PrefabInstance: {fileID: 6446961115753387990}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &854560293406156086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2715391928768611803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 658176a20bdb3b34c9e6bf26a042bbdb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorEvents
 --- !u!95 &2715391928775882267 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 8995718604181381581, guid: 740a91c480336b74387762edd492cb3d, type: 3}
