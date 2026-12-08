@@ -32,6 +32,10 @@ public class BasicSceneManager : MonoBehaviour
       var windowsUI = BasicUIManager.Instance.GetUI<WindowsUI>();
 
       yield return windowsUI.Open();
+      
+      var gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
+
+      yield return gameplayHUD.Open();
 
       yield return windowsBootingUI.Close();
 

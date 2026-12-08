@@ -13,7 +13,10 @@ public class CameraToUI : MonoBehaviour
         if(!BasicUIManager.Instance)
             return;
         
-        var gameplayUI = BasicUIManager.Instance.GetUI<GameplayUI>();
+        var gameplayUI = BasicUIManager.Instance.GetUI<GameWindowUI>();
+        
+        if(!gameplayUI)
+            return;
         
         var rawImage = gameplayUI.RawImage;
         
