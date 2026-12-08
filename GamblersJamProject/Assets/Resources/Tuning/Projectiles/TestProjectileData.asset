@@ -16,4 +16,3 @@ MonoBehaviour:
   pierceValue: 0
   projectileEffects:
   - {fileID: 11400000, guid: 40fde31107e31d247afe69e6857a7973, type: 2}
-  - {fileID: 11400000, guid: e2d82bcf6eaee7d44a16f7264527602e, type: 2}

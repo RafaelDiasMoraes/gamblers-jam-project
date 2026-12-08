@@ -26,7 +26,7 @@ namespace Game.Scripts.GamePlay
                     var hitCollider = _hitColliders[i];
                     if (!hitCollider.CompareTag("Player"))
                     {
-                        OnHit();
+                        OnHit(hitCollider.gameObject);
                     }
                 }
             }
@@ -38,7 +38,7 @@ namespace Game.Scripts.GamePlay
             _trajectory = direction * projectileData.speed * Time.deltaTime;
         }
 
-        public void OnHit()
+        public void OnHit(GameObject hitObject)
         {
             Debug.Log("Hit");
             foreach (var effect in _projectileData.projectileEffects)
@@ -47,6 +47,12 @@ namespace Game.Scripts.GamePlay
                 {
                     case DealDamageProjectileEffectData dealDamageEffect:
                     {
+                        var healthComponent = hitObject.GetComponent<CharacterHealth>();
+                        if (!healthComponent)
+                        {
+                            continue;
+                        }
+                        healthComponent.TakeDamage((int)dealDamageEffect.damage);
                         Debug.Log($"Hit for {dealDamageEffect.damage} damage");
                         break;
                     }
