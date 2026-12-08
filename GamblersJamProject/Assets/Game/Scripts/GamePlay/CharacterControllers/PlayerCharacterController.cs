@@ -1,13 +1,15 @@
-using System;
+using Game.Scripts.GamePlay;
+using Game.Scripts.GamePlay.Projectile;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 
 public class PlayerCharacterController : MonoBehaviour
 {
     private static readonly int Run = Animator.StringToHash("Run");
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
 
+    [SerializeField] private Camera camera;
+    
     [SerializeField]
     private BasicCharacterController characterController;
 
@@ -16,11 +18,16 @@ public class PlayerCharacterController : MonoBehaviour
     
     [SerializeField] 
     private InputActionReference move;
+    
+    [SerializeField]
+    private InputActionReference attack;
 
     [SerializeField] private InputActionReference testAction;
     
     [SerializeField]
     private Animator animator;
+    
+    [SerializeField] private ProjectileData projectileData;
 
     private void Start()
     {
@@ -28,6 +35,7 @@ public class PlayerCharacterController : MonoBehaviour
         health.OnDeath += OnDeath;
         health.OnHealthChange += OnHealthChange;
         
+        attack.action.started += OnAttackButton;
     }
 
     private void OnHealthChange(int health)
@@ -61,5 +69,23 @@ public class PlayerCharacterController : MonoBehaviour
                 enemyCharacterController.GetComponent<CharacterHealth>().TakeDamage(10);
             }
         }
+    }
+
+    private void OnAttackButton(InputAction.CallbackContext _)
+    {
+        var projectile = Instantiate(Resources.Load<ProjectileController>("BaseProjectile"), transform.position,
+            Quaternion.identity);
+        var ray = camera.ScreenPointToRay(Mouse.current.position.value);
+        if(Physics.Raycast(ray, out RaycastHit hit))
+        {
+            var targetPosition = hit.point - transform.position;
+            projectile.InitializeProjectile(new Vector3(targetPosition.x, 0, targetPosition.z).normalized,
+                projectileData);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        attack.action.started -= OnAttackButton;
     }
 }

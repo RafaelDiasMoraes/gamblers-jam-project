@@ -8,8 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: PixelAlignment_Example2
-  m_Shader: {fileID: -6465566751694194690, guid: 877d2d61e529c384b8cb9cadb0f115e8,
-    type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 877d2d61e529c384b8cb9cadb0f115e8, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
@@ -109,7 +108,7 @@ Material:
     - _LightingRampRange: 1
     - _Metallic: 0
     - _OcclusionStrength: 1
-    - _PixelSize: 5
+    - _PixelSize: 2
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
@@ -136,6 +135,7 @@ Material:
     - _ShadowTintColor: {r: 0, g: 0, b: 0, a: 0}
     - _SpecColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!114 &5626819841079234618
 MonoBehaviour:
   m_ObjectHideFlags: 11
