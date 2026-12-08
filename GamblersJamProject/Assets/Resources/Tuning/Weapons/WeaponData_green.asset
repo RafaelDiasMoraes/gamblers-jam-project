@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
   m_Name: WeaponData_green
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
-  weaponName: 
-  iconPath: 
-  cooldown: 0
-  baseMultishot: 0
-  spreadType: 0
-  weaponLevels: []
+  weaponName: Green
+  iconPath: Temp/InventoryIcons/weapon_venom_fangs
+  cooldown: 2
+  baseMultishot: 1
+  spreadType: 1
+  weaponLevels:
+  - {fileID: 11400000, guid: 9bc16b1a101faae409ee8a302910736e, type: 2}
