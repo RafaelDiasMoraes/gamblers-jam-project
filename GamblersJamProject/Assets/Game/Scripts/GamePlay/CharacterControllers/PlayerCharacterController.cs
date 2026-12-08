@@ -79,11 +79,9 @@ public class PlayerCharacterController : MonoBehaviour
         var projectile = Instantiate(Resources.Load<ProjectileController>("BaseProjectile"), projectileSpawnPoint.position,
             Quaternion.identity);
         var ray = camera.ScreenPointToRay(Mouse.current.position.value);
-        if(Physics.Raycast(ray, out RaycastHit hit))
+        if(Physics.Raycast(ray, out var hit, Mathf.Infinity, LayerMask.GetMask("GroundCollider")))
         {
-            var targetPosition = hit.point - transform.position;
-            projectile.InitializeProjectile(new Vector3(targetPosition.x, 0, targetPosition.z).normalized,
-                projectileData);
+            projectile.InitializeProjectile(hit.point, projectileData);
         }
     }
 
