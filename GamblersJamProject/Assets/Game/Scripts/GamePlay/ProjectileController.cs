@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using Game.Scripts.GamePlay.Projectile;
 using UnityEngine;
 
@@ -12,7 +12,10 @@ namespace Game.Scripts.GamePlay
         
         private ProjectileData _projectileData;
         private Vector3 _trajectory;
+        private int _remainingCollisions;
+        
         private readonly Collider[] _hitColliders = new Collider[ProjectileMaxSimultaneousCollision];
+        private readonly List<string> _collisionIgnoreList = new List<string>();
         
         private void Update()
         {
@@ -32,14 +35,22 @@ namespace Game.Scripts.GamePlay
             }
         }
 
-        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData)
+        public void InitializeProjectile(Vector3 targetPosition, ProjectileData projectileData)
         {
             _projectileData = projectileData;
-            _trajectory = direction * projectileData.speed * Time.deltaTime;
+            _remainingCollisions = projectileData.pierceValue;
+            var direction = (targetPosition - transform.position).normalized;
+            _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed * Time.deltaTime;
         }
 
-        public void OnHit(GameObject hitObject)
+        private void OnHit(GameObject hitObject)
         {
+            string hitObjectId = hitObject.GetEntityId().ToString();
+            if (_collisionIgnoreList.Contains(hitObjectId))
+            {
+                return;
+            }
+            _collisionIgnoreList.Add(hitObjectId);
             Debug.Log("Hit");
             foreach (var effect in _projectileData.projectileEffects)
             {
@@ -57,6 +68,11 @@ namespace Game.Scripts.GamePlay
                         break;
                     }
                 }
+            }
+
+            if (--_remainingCollisions == 0)
+            {
+                Destroy(gameObject);
             }
         }
     }

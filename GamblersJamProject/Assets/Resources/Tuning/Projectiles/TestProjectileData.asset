@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: TestProjectileData
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
   speed: 10
-  pierceValue: 0
+  pierceValue: 1
   projectileEffects:
   - {fileID: 11400000, guid: 40fde31107e31d247afe69e6857a7973, type: 2}
