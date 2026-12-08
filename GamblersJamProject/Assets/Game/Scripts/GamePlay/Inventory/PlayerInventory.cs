@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.GamePlay.TaskManager;
+using Game.Scripts.GamePlay.Weapons;
 using Mono.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -46,10 +47,19 @@ namespace Game.Scripts.GamePlay.Inventory
             removeItemInputReference.action.performed -= HandleOnRemoveItem;
         }
 
+        public void AddWeapon(WeaponData weapon)
+        {
+            if (_weapons.Count >= _maxItemCount)
+            {
+                return;
+            }
+            _weapons.Add(weapon);
+            UpdateUI();
+        }
 
         private void HandleOnAddItem(InputAction.CallbackContext callbackContext)
         {
-            if (_weapons.Count + 1 > _maxItemCount)
+            if (_weapons.Count >= _maxItemCount)
             {
                 return;
             }

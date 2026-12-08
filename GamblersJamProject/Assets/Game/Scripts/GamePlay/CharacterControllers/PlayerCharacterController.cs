@@ -1,5 +1,6 @@
 using Game.Scripts.GamePlay;
-using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.Inventory;
+using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +17,9 @@ public class PlayerCharacterController : MonoBehaviour
     [SerializeField]
     private CharacterHealth health;
     
+    [SerializeField]
+    private PlayerInventory inventory;
+    
     [SerializeField] 
     private InputActionReference move;
     
@@ -30,9 +34,14 @@ public class PlayerCharacterController : MonoBehaviour
     [SerializeField]
     private Animator animator;
     
-    [SerializeField] private ProjectileData projectileData;
-    
     [SerializeField] private Transform projectileSpawnPoint;
+
+    [SerializeField] private WeaponData startingWeapon;
+    [SerializeField] private int testWeaponLevel;
+    
+    // TODO: Make part of stats @rafa
+    [SerializeField] private float attackCooldown;
+    private float _timeForNextAttack;
 
     private void Start()
     {
@@ -40,11 +49,8 @@ public class PlayerCharacterController : MonoBehaviour
         health.OnDeath += OnDeath;
         health.OnHealthChange += OnHealthChange;
         animatorEvents.OnAttack += OnAttack;
-        attack.action.started += OnAttackButton;
+        inventory.AddWeapon(startingWeapon);
     }
-
-
-
 
     private void OnHealthChange(int health)
     {
@@ -73,6 +79,13 @@ public class PlayerCharacterController : MonoBehaviour
  
            
         }
+
+        _timeForNextAttack -= Time.deltaTime;
+        if (_timeForNextAttack <= 0)
+        {
+            OnAttackTriggered();
+            _timeForNextAttack = attackCooldown;
+        }
     }
     private void OnAttack()
     {
@@ -81,17 +94,32 @@ public class PlayerCharacterController : MonoBehaviour
  
         if(GameplayInputManager.Instance.MouseRaycastPosition(out var hitPoint, LayerMask.GetMask("GroundCollider")))
         {
-            projectile.InitializeProjectile(hitPoint, projectileData);
+            foreach (var weapon in inventory.Weapons)
+            {
+                if (weapon is not WeaponData weaponData)
+                {
+                    continue;
+                }
+                var weaponCurrentLevelData = weaponData.weaponLevels[testWeaponLevel]; // TODO: Implement weapon current level
+                var weaponProjectileData = weaponCurrentLevelData.projectileData;
+                for (int i = 0; i < weaponData.baseMultishot; i++)
+                {
+                    switch (weaponData.spreadType)
+                    {
+                        // TODO: implement multishot types
+                        default:
+                        {
+                            projectile.InitializeProjectile(hitPoint, weaponProjectileData);
+                            break;
+                        }
+                    }
+                }
+            }
         }
     }
 
-    private void OnAttackButton(InputAction.CallbackContext obj)
+    private void OnAttackTriggered()
     {
         animator.SetTrigger(CastSpell);
-    }
-
-    private void OnDestroy()
-    {
-        attack.action.started -= OnAttackButton;
     }
 }
