@@ -202476,6 +202476,7 @@ GameObject:
   - component: {fileID: 1349760160}
   - component: {fileID: 1349760162}
   - component: {fileID: 1349760161}
+  - component: {fileID: 1349760163}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -202604,6 +202605,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd0dc7a83773451186fbfe651d999305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.CharacterControllers.CustomPlayerInputManager
+--- !u!114 &1349760163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349760155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb38079a29a446fbf252390ab25d6bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Core.SoundManager
+  music: {fileID: 8300000, guid: bfb94c9cdb6ad7c40893352f67f65646, type: 3}
+  playOnAwake: 1
 --- !u!1001 &1349974975
 PrefabInstance:
   m_ObjectHideFlags: 0
