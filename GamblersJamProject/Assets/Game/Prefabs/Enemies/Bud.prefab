@@ -92,6 +92,8 @@ MonoBehaviour:
   weaponData: {fileID: 0}
   attackOriginPoint: {fileID: 7568303294108553726}
   distanceToAttack: 2
+  ChestDropChance: 0.01
+  chestDropPrefab: {fileID: 2252418841925893049, guid: c604660c6d36f31498f474cc13779d48, type: 3}
   DeathAnimationTime: 2
 --- !u!114 &-897403774770102237
 MonoBehaviour:
@@ -127,6 +129,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicCharacterController
   acceleration: 25
   characterController: {fileID: 5900364782935431416}
+  _cpuSpeedCharacterSpeedModifier:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
 --- !u!33 &7392067361711437571
 MeshFilter:
   m_ObjectHideFlags: 0

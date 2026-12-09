@@ -70,6 +70,7 @@ namespace Game.Scripts.GamePlay
 
         public void InitializeProjectile(Vector3 direction, ProjectileData projectileData, bool isEnemyProjectile)
         {
+            transform.position = new Vector3(transform.position.x, 1, transform.position.z);
             _projectileData = projectileData;
             _isEnemyProjectile = isEnemyProjectile;
             _remainingCollisions = projectileData.pierceValue;
