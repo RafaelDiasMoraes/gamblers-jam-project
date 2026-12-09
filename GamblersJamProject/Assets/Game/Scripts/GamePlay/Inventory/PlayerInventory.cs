@@ -4,9 +4,7 @@ using System.Linq;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
-using Mono.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Game.Scripts.GamePlay.Inventory
 {

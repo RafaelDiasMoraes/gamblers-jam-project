@@ -1,14 +1,10 @@
-using System;
 using System.Collections;
 using Unity.Loading;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Task = System.Threading.Tasks.Task;
 
 public class BasicSceneManager : MonoBehaviour
 {
-   [SerializeField] private LoadableSceneId GamePlayScene;   
    
    public void Start()
    {
@@ -19,7 +15,7 @@ public class BasicSceneManager : MonoBehaviour
    {
       var windowsBootingUI = BasicUIManager.Instance.GetUI<WindowsBootingUI>();
 
-      var gamePlaySceneLoading = SceneManager.LoadSceneAsync(GamePlayScene, new LoadSceneParameters(LoadSceneMode.Additive));
+      var gamePlaySceneLoading = SceneManager.LoadSceneAsync("GamePlay", new LoadSceneParameters(LoadSceneMode.Additive));
       
       while (!gamePlaySceneLoading.isDone)
       {
