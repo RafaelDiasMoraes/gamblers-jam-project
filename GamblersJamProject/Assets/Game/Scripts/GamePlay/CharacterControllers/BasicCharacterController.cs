@@ -7,13 +7,22 @@ public class BasicCharacterController : MonoBehaviour
 
     [SerializeField] private CharacterController characterController;
     
+    [SerializeField]
+    private float[] _cpuSpeedCharacterSpeedModifier = new float[12]
+    {
+        1,1,1,1,1,1,1,1,1,1,1,1
+    };
+    
+    private float frameRate = 3;
+
+    private float frameIncrement = 0;
+    
     private Vector3 _speed;
     private float _maxSpeed;
     
     private float _fakeUpdateDelayTime;
     private float _slowCpuSpeedUpdateModifier = 1f;
-    private float _cpuSpeedCharacterSpeedModifier = 1f;
-
+    
     public void SetMaxSpeed(float maxSpeed)
     {
         _maxSpeed = maxSpeed;
@@ -23,23 +32,6 @@ public class BasicCharacterController : MonoBehaviour
     public void UpdateMovement(Vector3 direction)
     {
         direction.Normalize();
-        
-        if (GameTaskManager.Instance.CurrentCPUClockValue < 4)
-        {
-            _fakeUpdateDelayTime -= Time.deltaTime;
-            if (_fakeUpdateDelayTime > 0)
-            {
-                return;
-            }
-
-            float coefficient = GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient;
-            _fakeUpdateDelayTime = coefficient / 60;
-            _cpuSpeedCharacterSpeedModifier = coefficient;
-            _speed = direction * (_maxSpeed * _cpuSpeedCharacterSpeedModifier);
-            characterController.SimpleMove(_speed);
-            return;
-        }
-        
         if (direction.x != 0)
         {
             _speed.x += direction.x * acceleration * Time.deltaTime;
@@ -67,7 +59,36 @@ public class BasicCharacterController : MonoBehaviour
         
         _speed = Vector3.ClampMagnitude(_speed, _maxSpeed);
         
-       characterController.SimpleMove(_speed);
+        if (GameTaskManager.Instance.CurrentCPUClockValue < 4)
+        {
+            // _fakeUpdateDelayTime -= Time.deltaTime;
+            // if (_fakeUpdateDelayTime > 0)
+            // {
+            //     return;
+            // }
+            //
+            // float coefficient = GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient;
+            // _fakeUpdateDelayTime = coefficient / 60;
+            // _cpuSpeedCharacterSpeedModifier = coefficient;
+            // _speed = direction * (_maxSpeed * _cpuSpeedCharacterSpeedModifier);
+            // characterController.SimpleMove(_speed);
+            
+            frameIncrement += Time.fixedDeltaTime;
+            
+            if (frameIncrement >= GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient / 60)
+            {
+                _speed.y = -9.98f * frameIncrement;
+                
+                characterController.Move(_speed * (frameIncrement * _cpuSpeedCharacterSpeedModifier[GameTaskManager.Instance.CurrentCPUClockValue]) );
+                frameIncrement = 0;
+            }
+        
+            return;
+        }
+        
+    
+        
+        characterController.SimpleMove(_speed);
     }
 
     public void UpdateRotation()
