@@ -43,12 +43,7 @@ public class EnemiesManager : MonoBehaviour
       Instance = this;
    }
 
-   public void Start()
-   {
-      InitializeEnemies();
-   }
-
-   public void InitializeEnemies()
+   public void Initialize()
    {
       playerCharacterController = FindAnyObjectByType<PlayerCharacterController>();
       

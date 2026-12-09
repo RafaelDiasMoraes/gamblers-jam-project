@@ -188,8 +188,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Choose
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 943740ed2ff034fc48ce7c5125f00570, type: 2}
-  m_sharedMaterial: {fileID: -4171563015097924827, guid: 943740ed2ff034fc48ce7c5125f00570, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 23616b1d3aa4e449dae482e465a926a6, type: 2}
+  m_sharedMaterial: {fileID: -4171563015097924827, guid: 23616b1d3aa4e449dae482e465a926a6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -213,7 +213,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36.2
+  m_fontSize: 35.8
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -342,10 +342,14 @@ MonoBehaviour:
   - {fileID: 4470956167289742272}
   - {fileID: 6352575720328589256}
   - {fileID: 6930274246768166855}
-  textElements: []
+  textElements:
+  - {fileID: 9027360710555361986}
+  - {fileID: 6223448312197262109}
+  - {fileID: 2442826649743844992}
   glitchMaterial: {fileID: 2100000, guid: b887547d510260249a848a423a73453c, type: 2}
+  textMeshProMaterial: {fileID: 2100000, guid: 547f7448ee671d543982865fd793662f, type: 2}
   glitchDriftImageAmount: 0.2
-  glitchDriftTextAmount: 0.05
+  glitchDriftTextAmount: 0.01
 --- !u!114 &4470956167289742272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -697,8 +701,8 @@ MonoBehaviour:
 
     description'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 943740ed2ff034fc48ce7c5125f00570, type: 2}
-  m_sharedMaterial: {fileID: -4171563015097924827, guid: 943740ed2ff034fc48ce7c5125f00570, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 23616b1d3aa4e449dae482e465a926a6, type: 2}
+  m_sharedMaterial: {fileID: -4171563015097924827, guid: 23616b1d3aa4e449dae482e465a926a6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -15,13 +15,25 @@ public class GameplayManager : MonoBehaviour
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
 
     private float StageTimerCount = 0;
+    private bool _isInitialized = false;
     private void Awake()
     {
         Instance = this;
     }
 
+    public void Initialize()
+    {
+        SoundManager.Instance.PlayMusic();
+        _isInitialized = true;
+    }
+
     void Update()
     {
+        if (!_isInitialized)
+        {
+            return;
+        }
+        
         StageTimerCount += Time.deltaTime;
         if (StageTimerCount >= DelayToIncrementStage)
         {
