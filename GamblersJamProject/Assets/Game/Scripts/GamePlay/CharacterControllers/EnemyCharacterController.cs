@@ -1,15 +1,23 @@
 using System;
 using System.Collections;
+using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 
 public class EnemyCharacterController : MonoBehaviour
 {
-    [SerializeField]
-    private BasicCharacterController characterController;
+    private const int EnemyAttackMaxSimultaneousCollision = 5;
+    
     private static readonly int Attack = Animator.StringToHash("Attack");
     private static readonly int Death = Animator.StringToHash("Death");
     private static readonly int AttackSpeed = Animator.StringToHash("AttackSpeed");
+    
+    private readonly Collider[] _hitColliders = new Collider[EnemyAttackMaxSimultaneousCollision];
 
+    [SerializeField]
+    private BasicCharacterController characterController;
+    
     [SerializeField]
     private Animator animator;
     
@@ -23,7 +31,10 @@ public class EnemyCharacterController : MonoBehaviour
     private AnimatorEvents animatorEvents;
     
     [SerializeField] 
-    private int Demage = 5;
+    private int Damage = 5;
+
+    [SerializeField] private WeaponData weaponData;
+    [SerializeField] private Transform attackOriginPoint;
     
     [SerializeField]
     private float distanceToAttack = 2;
@@ -110,13 +121,19 @@ public class EnemyCharacterController : MonoBehaviour
 
     public void OnAttack()
     {
-        RaycastHit[] hits = new RaycastHit[5];
-        var size = Physics.RaycastNonAlloc(transform.position, player.transform.position - transform.position, hits, 2.5f);
+        if (weaponData)
+        {
+            ProjectileUtility.AttackWithProjectile(true, attackOriginPoint.position, player.transform.position,
+                weaponData.weaponLevels[0], destroyCancellationToken).Forget();
+            return;
+        }
+        
+        var size = Physics.OverlapSphereNonAlloc(attackOriginPoint.position, 1, _hitColliders);
         for (int i = 0; i < size; i++)
         {
-            if (hits[i].collider.GetComponent<PlayerCharacterController>())
+            if (_hitColliders[i].GetComponent<PlayerCharacterController>())
             {
-                hits[i].collider.GetComponent<CharacterStats>().TakeDamage(Demage);
+                _hitColliders[i].GetComponent<CharacterStats>().TakeDamage(Damage);
             }
         }
     }

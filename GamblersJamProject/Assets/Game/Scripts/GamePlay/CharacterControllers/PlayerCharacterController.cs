@@ -14,8 +14,6 @@ public class PlayerCharacterController : MonoBehaviour
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
     private static readonly int CastAnimationSpeed = Animator.StringToHash("CastSpellAnimationSpeed");
 
-    private const int MultipleProjectileFireIntervalMs = 150;
-
     [SerializeField] private Camera camera;
     [SerializeField] private GameplayHUD gameplayHUD;
     [SerializeField]
@@ -132,33 +130,10 @@ public class PlayerCharacterController : MonoBehaviour
                 weaponItem.ResetCooldown();
                 var weaponData = weaponItem.WeaponData;
                 var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
-                var weaponProjectileData = weaponCurrentLevelData.projectileData;
-
-                if (weaponCurrentLevelData.spreadType is SpreadType.Linear)
-                {
-                    for (int i = 0; i < weaponCurrentLevelData.baseMultishot; i++)
-                    {
-                        var projectile = Instantiate(weaponProjectileData.projectilePrefab,
-                            projectileSpawnPoint.position,
-                            Quaternion.identity);
-                        projectile.InitializeProjectile(hitDirection, weaponProjectileData);
-                        await UniTask.Delay(MultipleProjectileFireIntervalMs,
-                            cancellationToken: destroyCancellationToken);
-                    }
-                }
-                else
-                {
-                    var projectileSpreadData = ProjectileUtility.CalculateProjectileSpread(weaponCurrentLevelData.spreadType,
-                        weaponCurrentLevelData.baseMultishot, projectileSpawnPoint.position, hitDirection);
-                    foreach (var (originPoint, targetDirection) in projectileSpreadData)
-                    {
-                        var projectile = Instantiate(weaponProjectileData.projectilePrefab, originPoint,
-                            Quaternion.identity);
-                        projectile.InitializeProjectile(targetDirection, weaponProjectileData);
-                    }
-                }
+                await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint.position, hitPoint,
+                    weaponCurrentLevelData, destroyCancellationToken);
                 
-                await UniTask.Delay(MultipleProjectileFireIntervalMs,
+                await UniTask.Delay(ProjectileUtility.MultipleProjectileFireIntervalMs,
                     cancellationToken: destroyCancellationToken);
             }
         }

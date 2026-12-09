@@ -12,7 +12,11 @@ namespace Game.Scripts.GamePlay
         private const int ProjectileMaxSimultaneousCollision = 5;
         private const int ProjectileAoeMaxSimultaneousCollision = 24;
         
+        private const string PlayerTag = "Player";
+        private const string EnemyTag = "Enemy";
+        
         private ProjectileData _projectileData;
+        private bool _isEnemyProjectile;
         private Vector3 _trajectory;
         private int _remainingCollisions;
         private int _currentRicochetIndex;
@@ -33,16 +37,17 @@ namespace Game.Scripts.GamePlay
             for (int i = 0; i < collisions; i++)
             {
                 var hitCollider = _hitColliders[i];
-                if (!hitCollider.CompareTag("Player"))
+                if (!hitCollider.CompareTag(_isEnemyProjectile ? EnemyTag : PlayerTag))
                 {
                     OnHit(hitCollider.gameObject);
                 }
             }
         }
 
-        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData)
+        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData, bool isEnemyProjectile)
         {
             _projectileData = projectileData;
+            _isEnemyProjectile = isEnemyProjectile;
             _remainingCollisions = projectileData.pierceValue;
             _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
             
@@ -115,7 +120,7 @@ namespace Game.Scripts.GamePlay
                         for (int i = 0; i < aoeTargets; i++)
                         {
                             var aoeHitCollider = _aoeHitColliders[i];
-                            if (aoeHitCollider.CompareTag("Enemy"))
+                            if (aoeHitCollider.CompareTag(_isEnemyProjectile ? PlayerTag : EnemyTag))
                             {
                                 var healthComponent = aoeHitCollider.GetComponent<CharacterStats>();
                                 if (!healthComponent)
@@ -141,11 +146,11 @@ namespace Game.Scripts.GamePlay
                         for (int i = 0; i < ricochetTargets; i++)
                         {
                             var ricochetCollider = _ricochetColliders[i];
-                            if (ricochetCollider.CompareTag("Enemy"))
+                            if (ricochetCollider.CompareTag(_isEnemyProjectile ? PlayerTag : EnemyTag))
                             {
                                 var ricochetDirection = (ricochetCollider.transform.position - transform.position)
                                     .normalized;
-                                InitializeProjectile(ricochetDirection, _projectileData);
+                                InitializeProjectile(ricochetDirection, _projectileData, _isEnemyProjectile);
                                 _remainingCollisions++;
                                 break;
                             }
@@ -161,7 +166,8 @@ namespace Game.Scripts.GamePlay
                         {
                             var newProjectile = Instantiate(splitEffect.splitProjectile.projectilePrefab, originPoint,
                                 Quaternion.identity);
-                            newProjectile.InitializeProjectile(targetDirection, splitEffect.splitProjectile);
+                            newProjectile.InitializeProjectile(targetDirection, splitEffect.splitProjectile,
+                                _isEnemyProjectile);
                             newProjectile.AddIgnoreCollision(hitObject.GetEntityId().ToString());
                         }
                         break;
