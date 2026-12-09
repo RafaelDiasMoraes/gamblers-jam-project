@@ -26,10 +26,6 @@ namespace Game.Scripts.GamePlay
 
         private void OnDestroy()
         {
-            foreach (Sprite sprite in _sprites.Values)
-            {
-                Destroy(sprite);
-            }
             _sprites.Clear();
         }
 

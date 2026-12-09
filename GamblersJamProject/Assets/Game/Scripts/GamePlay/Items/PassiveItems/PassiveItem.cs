@@ -1,5 +1,6 @@
 ﻿using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels;
+using NUnit.Framework;
 
 namespace Game.Scripts.GamePlay.Items.PassiveItems
 {
@@ -22,6 +23,7 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
         public string Name => Data.itemName;
         public string IconPath => Data.itemPath;
         public int CurrentLevel { get; private set; }
+        public bool IsMaxLevel => CurrentLevel == EffectTriggers.Length - 1;
         public void LevelUp()
         {
             int previousLevel = CurrentLevel;
@@ -30,7 +32,7 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
                 EffectTriggers[previousLevel].RemoveEffects(_playerCharacterController);
                 
             }
-            if (EffectTriggers.Length == CurrentLevel)
+            if (IsMaxLevel)
             {
                 return;
             }

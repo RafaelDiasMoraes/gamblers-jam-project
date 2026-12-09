@@ -1,6 +1,8 @@
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
+using Game.Scripts.GamePlay.CharacterControllers;
+using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Items.PassiveItems;
@@ -16,6 +18,7 @@ public class PlayerCharacterController : MonoBehaviour
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
     private static readonly int CastAnimationSpeed = Animator.StringToHash("CastSpellAnimationSpeed");
 
+    [SerializeField] private CustomPlayerInputManager _playerInputManager;
     [SerializeField] private Camera camera;
     [SerializeField] private GameplayHUD gameplayHUD;
     [SerializeField]
@@ -47,11 +50,11 @@ public class PlayerCharacterController : MonoBehaviour
     
     private PlayerInputActions _playerInputActions;
     public CharacterStats CharacterStats => stats;
+    public PlayerInventory Inventory => inventory;
 
     private void Start()
     {
-        _playerInputActions = new PlayerInputActions();
-        _playerInputActions.Enable();
+        _playerInputActions = _playerInputManager.PlayerInputActions;
         stats.Initialize();
         characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
         float currentHealth = stats.CurrentHealth;
@@ -69,6 +72,7 @@ public class PlayerCharacterController : MonoBehaviour
         //test events
         _playerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         _playerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
+        _playerInputActions.Test.TestDrop.performed += HandleTestDrop;
     }
     
     private void OnDestroy()
@@ -81,7 +85,13 @@ public class PlayerCharacterController : MonoBehaviour
             stats.OnSpeedChange -= OnSpeedChange;
             stats = null;
         }
-        _playerInputActions.Disable();
+
+        if (_playerInputActions != null)
+        {
+            _playerInputActions.Test.TestIncreaseMaxHealth.performed -= TestIncreaseMaxHealth;
+            _playerInputActions.Test.TestDecreaseMaxHealth.performed -= TestDecreaseMaxHealth;
+            _playerInputActions.Test.TestDrop.performed -= HandleTestDrop;
+        }
         
     }
     
@@ -108,7 +118,7 @@ public class PlayerCharacterController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        var direction = _playerInputActions.Player.Move.ReadValue<Vector2>();
+        var direction = _playerInputManager.PlayerInputActions.Player.Move.ReadValue<Vector2>();
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
         characterController.UpdateRotation();
@@ -169,6 +179,11 @@ public class PlayerCharacterController : MonoBehaviour
         }
 
         stats.StatModifierManager.AddStat(StatsType.Health, 10, ModifierType.Flat);
+    }
+    
+    private void HandleTestDrop(InputAction.CallbackContext callbackContext)
+    {
+        ItemDropManager.Instance.RequestDrop();
     }
     
 }

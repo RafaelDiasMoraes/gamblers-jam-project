@@ -20,7 +20,7 @@ namespace Game.Scripts.GamePlay.TaskManager
         {
             if (Instance != null)
             {
-                Destroy(transform);
+                Destroy(gameObject);
                 throw new Exception("GameOverclockManager has already been initialized!");
             }
 

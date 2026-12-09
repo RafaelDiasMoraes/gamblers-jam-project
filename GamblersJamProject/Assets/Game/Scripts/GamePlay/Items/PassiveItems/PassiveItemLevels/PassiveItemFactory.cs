@@ -28,7 +28,7 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels
                     {
                         throw new Exception("Condition type out of range: " + conditionTypeEnumInt);
                     }
-                    ConditionType triggerConditionType = (ConditionType)levelData.triggerParams[1];
+                    ConditionType triggerConditionType = (ConditionType)conditionTypeEnumInt;
                     return new OnLifeThresholdEffectTrigger(levelData.effects, levelData.triggerParams[0], triggerConditionType);
                 }
                 default:
