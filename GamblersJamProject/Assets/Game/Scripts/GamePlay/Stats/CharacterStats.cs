@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Stats;
+using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,6 +12,7 @@ public class CharacterStats : MonoBehaviour
    
    public event Action<float, float> OnHealthChange;
    public event Action<float> OnAttackSpeedChange;
+   public event Action<float> OnSpeedChange;
    public event Action<int> OnDamageTaken;
    
    [SerializeField]
@@ -43,6 +45,9 @@ public class CharacterStats : MonoBehaviour
    private CancellationTokenSource _cancellationTokenSource = new ();
    public StatModifierManager StatModifierManager => _statModifierManager;
 
+   private float _originalBaseSpeed;
+   private float _originalAttackSpeed;
+
    public bool isDead;
 
    public void Initialize()
@@ -53,21 +58,32 @@ public class CharacterStats : MonoBehaviour
       DamageTaken = 0;
       _currentMaxHealthWithModifiers = baseHealth;
       CurrentHealthRegen = baseHealthRegen;
-      CurrentMaxSpeed = baseSpeed;
+      CurrentMaxSpeed = _originalBaseSpeed = baseSpeed;
       CurrentPercentDamageModifier = basePercentDamageModifier;
       CurrentPercentCritChance = baseCritChance;
       CurrentCritDamageMultiplier = baseCritDamage;
-      CurrentAttackSpeed = baseAttackSpeed;
+      CurrentAttackSpeed = _originalAttackSpeed = baseAttackSpeed;
       UpdateHealthChangeEvent();
       isDead = false;
       _cancellationTokenSource.Cancel();
       _cancellationTokenSource = new CancellationTokenSource();
       HealthRegenTask(_cancellationTokenSource.Token).Forget();
       CheckEffectToRemove(_cancellationTokenSource.Token).Forget();
+
+      GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
+   }
+
+   private void OnCpuClockUpdate(int value)
+   {
+      baseSpeed = _originalBaseSpeed * (1 + (value - 5) / 10f);
+      baseAttackSpeed = _originalAttackSpeed * (1 + (value - 5) / 10f);
+      HandleOnStatModified(StatsType.Speed);
+      HandleOnStatModified(StatsType.AttackSpeed);
    }
 
    private void OnDestroy()
    {
+      GameTaskManager.Instance.OnCPUClockUpdate -= OnCpuClockUpdate;
       _cancellationTokenSource?.Cancel();
       _cancellationTokenSource = null;
    }
@@ -103,6 +119,7 @@ public class CharacterStats : MonoBehaviour
          case StatsType.Speed:
          {
             CurrentMaxSpeed = _statModifierManager.GetStatWithModifiers(StatsType.Speed, baseSpeed);
+            OnSpeedChange?.Invoke(CurrentMaxSpeed);
             break;
          }
          case StatsType.PercentDamage:
@@ -179,5 +196,4 @@ public class CharacterStats : MonoBehaviour
          await UniTask.DelayFrame(30, cancellationToken: token);
       }
    }
-   
 }
