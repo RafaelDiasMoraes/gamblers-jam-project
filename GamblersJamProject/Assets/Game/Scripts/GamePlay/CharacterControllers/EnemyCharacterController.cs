@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.UI;
 using UnityEngine;
@@ -54,6 +55,7 @@ public class EnemyCharacterController : MonoBehaviour
         stats.OnDamageTaken += OnDamageTaken;
         stats.OnDeath += OnDeath;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
+        stats.OnSpeedChange += OnSpeedChange;
         animatorEvents.OnAttack += OnAttack;
     }
 
@@ -62,6 +64,7 @@ public class EnemyCharacterController : MonoBehaviour
         stats.OnDamageTaken -= OnDamageTaken;
         stats.OnDeath -= OnDeath;
         stats.OnAttackSpeedChange -= OnAttackSpeedChange;
+        stats.OnSpeedChange -= OnSpeedChange;
         animatorEvents.OnAttack -= OnAttack;
     }
 
@@ -159,12 +162,17 @@ public class EnemyCharacterController : MonoBehaviour
         animator.SetFloat(AttackSpeed, current);
     }
 
+    private void OnSpeedChange(float current)
+    {
+        characterController.SetMaxSpeed(current);
+    }
+
     public void Spawn( Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
         
         stats.Initialize();
-        characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
+        OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
         gameObject.SetActive(true);
     }

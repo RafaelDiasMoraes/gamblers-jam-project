@@ -6,6 +6,7 @@ using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.GamePlay.Stats;
+using Game.Scripts.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -59,6 +60,7 @@ public class PlayerCharacterController : MonoBehaviour
         stats.OnDeath += OnDeath;
         stats.OnHealthChange += OnHealthChange;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
+        stats.OnSpeedChange += OnSpeedChange;
         animatorEvents.OnAttack += OnAttack;
         inventory.Initialize(this);
         inventory.AddWeapon(startingWeapon);
@@ -76,6 +78,7 @@ public class PlayerCharacterController : MonoBehaviour
             stats.OnDeath -= OnDeath;
             stats.OnHealthChange -= OnHealthChange;
             stats.OnAttackSpeedChange -= OnAttackSpeedChange;
+            stats.OnSpeedChange -= OnSpeedChange;
             stats = null;
         }
         _playerInputActions.Disable();
@@ -90,6 +93,11 @@ public class PlayerCharacterController : MonoBehaviour
     private void OnAttackSpeedChange(float current)
     {
         animator.SetFloat(CastAnimationSpeed, current);
+    }
+    
+    private void OnSpeedChange(float current)
+    {
+        characterController.SetMaxSpeed(current);
     }
 
     private void OnDeath()

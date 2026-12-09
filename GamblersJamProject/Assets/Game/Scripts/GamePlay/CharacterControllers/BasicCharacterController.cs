@@ -1,3 +1,4 @@
+using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
 
 public class BasicCharacterController : MonoBehaviour
@@ -8,15 +9,36 @@ public class BasicCharacterController : MonoBehaviour
     
     private Vector3 _speed;
     private float _maxSpeed;
+    
+    private float _fakeUpdateDelayTime;
+    private float _slowCpuSpeedUpdateModifier = 1f;
+    private float _cpuSpeedCharacterSpeedModifier = 1f;
 
     public void SetMaxSpeed(float maxSpeed)
     {
         _maxSpeed = maxSpeed;
+        acceleration = maxSpeed * 5f;
     }
 
     public void UpdateMovement(Vector3 direction)
     {
         direction.Normalize();
+        
+        if (GameTaskManager.Instance.CurrentCPUClockValue < 4)
+        {
+            _fakeUpdateDelayTime -= Time.deltaTime;
+            if (_fakeUpdateDelayTime > 0)
+            {
+                return;
+            }
+
+            float coefficient = GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient;
+            _fakeUpdateDelayTime = coefficient / 60;
+            _cpuSpeedCharacterSpeedModifier = coefficient;
+            _speed = direction * (_maxSpeed * _cpuSpeedCharacterSpeedModifier);
+            characterController.SimpleMove(_speed);
+            return;
+        }
         
         if (direction.x != 0)
         {
