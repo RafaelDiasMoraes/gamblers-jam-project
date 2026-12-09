@@ -202252,7 +202252,13 @@ MonoBehaviour:
   - enemyCharacterController: {fileID: 6291473547555836839, guid: 4f5afa90bfb7fa74398d00062c23a71d, type: 3}
     spawnChange: 80
     poolSize: 20
-    spawnSize: 5
+    spawnSize: 1
+    delayToSpawn: 10
+    stageToSpawn: 5
+  - enemyCharacterController: {fileID: 5955322590180685419, guid: 5b272f9069117df41aecaf7abf256bd0, type: 3}
+    spawnChange: 80
+    poolSize: 20
+    spawnSize: 3
     delayToSpawn: 10
     stageToSpawn: 3
   spawnDistance: 30
@@ -317591,10 +317597,26 @@ PrefabInstance:
       propertyPath: gameCamera
       value: 
       objectReference: {fileID: 479260284}
+    - target: {fileID: 1073271177490895746, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073271177490895746, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -80
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073271177490895746, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -64
+      objectReference: {fileID: 0}
     - target: {fileID: 1731475107562238806, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 479260284}
+    - target: {fileID: 1751392900962040009, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 72
+      objectReference: {fileID: 0}
     - target: {fileID: 4459541364058317225, guid: 457ab5d1e5f3e3342a3debba81ad3ac0, type: 3}
       propertyPath: m_UiScaleMode
       value: 1
