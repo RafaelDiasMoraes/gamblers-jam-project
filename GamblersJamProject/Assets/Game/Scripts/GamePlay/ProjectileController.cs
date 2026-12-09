@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 
@@ -27,10 +28,33 @@ namespace Game.Scripts.GamePlay
 
         private const float SameTargetHitProtectionTimeSeconds = 0.2f;
         private readonly Dictionary<string, float> _collisionIgnoreList = new();
+
+        private float _fakeUpdateDelayTime;
+        private float _slowCpuSpeedUpdateModifier = 1f;
+        private float _cpuSpeedProjectileSpeedModifier = 1f;
+
+        private void Start()
+        {
+            GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
+        }
         
+        private void OnDestroy()
+        {
+            GameTaskManager.Instance.OnCPUClockUpdate -= OnCpuClockUpdate;
+        }
+
         private void Update()
         {
-            transform.position += _trajectory * Time.deltaTime;
+            if (GameTaskManager.Instance.CurrentCPUClockValue < 5)
+            {
+                _fakeUpdateDelayTime -= Time.deltaTime;
+                if (_fakeUpdateDelayTime > 0)
+                {
+                    return;
+                }
+                _fakeUpdateDelayTime = _slowCpuSpeedUpdateModifier;
+            }
+            transform.position += Time.deltaTime * _cpuSpeedProjectileSpeedModifier * _trajectory;
 
             int collisions = Physics.OverlapSphereNonAlloc(transform.position, 0.5f, _hitColliders);
             if (collisions <= 0) return;
@@ -50,7 +74,7 @@ namespace Game.Scripts.GamePlay
             _isEnemyProjectile = isEnemyProjectile;
             _remainingCollisions = projectileData.pierceValue;
             _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
-            
+            OnCpuClockUpdate(GameTaskManager.Instance.CurrentCPUClockValue);
             ProjectileAutoDestroyTask(projectileData.duration).Forget();
         }
 
@@ -178,6 +202,29 @@ namespace Game.Scripts.GamePlay
             if (_remainingCollisions-- == 0)
             {
                 Destroy(gameObject);
+            }
+        }
+
+        private void OnCpuClockUpdate(int value)
+        {
+            if (value < 5)
+            {
+                float coeficient = Mathf.Pow(2, 6 - value);
+                _slowCpuSpeedUpdateModifier = coeficient / 100;
+                _cpuSpeedProjectileSpeedModifier = 1 + coeficient / 10;
+            }
+            else
+            {
+                _slowCpuSpeedUpdateModifier = 1;
+                if (value > 5)
+                {
+                    float coeficent = Mathf.Pow(2, value - 5);
+                    _cpuSpeedProjectileSpeedModifier = 1 + coeficent / 20;
+                }
+                else
+                {
+                    _cpuSpeedProjectileSpeedModifier = 1;
+                }
             }
         }
     }
