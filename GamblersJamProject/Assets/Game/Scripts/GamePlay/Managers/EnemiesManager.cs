@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Game.Scripts.UI;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -22,6 +23,8 @@ public class EnemyTemplate
 public class EnemiesManager : MonoBehaviour
 {
    public static EnemiesManager Instance;
+
+   [SerializeField] private DamageNumbersUI damageNumbersUI;
 
    [SerializeField]
    private List<EnemyTemplate> enemiesTemplate = new List<EnemyTemplate>();
@@ -55,7 +58,7 @@ public class EnemiesManager : MonoBehaviour
          for (int j = 0; j < enemiesTemplate[i].poolSize; j++)
          {
             var enemyCharacterController = Instantiate(enemiesTemplate[i].enemyCharacterController);
-            enemyCharacterController.Initialize(enemiesTemplate[i], playerCharacterController);
+            enemyCharacterController.Initialize(enemiesTemplate[i], playerCharacterController, damageNumbersUI);
             
             characterControllers.Push(enemyCharacterController);
          }

@@ -11,6 +11,7 @@ public class CharacterStats : MonoBehaviour
    
    public event Action<float, float> OnHealthChange;
    public event Action<float> OnAttackSpeedChange;
+   public event Action<int> OnDamageTaken;
    
    [SerializeField]
    private float baseHealth = 100;
@@ -136,6 +137,7 @@ public class CharacterStats : MonoBehaviour
          return;
       }
       DamageTaken += damage;
+      OnDamageTaken?.Invoke(damage);
       if (CurrentHealth <= 0)
       {
          OnDeath?.Invoke();

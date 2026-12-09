@@ -3,6 +3,7 @@ using System.Collections;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Weapons;
+using Game.Scripts.UI;
 using UnityEngine;
 
 public class EnemyCharacterController : MonoBehaviour
@@ -43,16 +44,26 @@ public class EnemyCharacterController : MonoBehaviour
     private float DeathAnimationTime = 2;
 
     private EnemyTemplate enemyTemplate;
+    private DamageNumbersUI _damageNumbersUI;
 
-    public void Initialize(EnemyTemplate enemyTemplate, PlayerCharacterController player)
+    public void Initialize(EnemyTemplate enemyTemplate, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
     {
         this.enemyTemplate = enemyTemplate;
         this.player = player;
+        _damageNumbersUI = damageNumbersUI;
+        stats.OnDamageTaken += OnDamageTaken;
         stats.OnDeath += OnDeath;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         animatorEvents.OnAttack += OnAttack;
     }
 
+    private void OnDestroy()
+    {
+        stats.OnDamageTaken -= OnDamageTaken;
+        stats.OnDeath -= OnDeath;
+        stats.OnAttackSpeedChange -= OnAttackSpeedChange;
+        animatorEvents.OnAttack -= OnAttack;
+    }
 
     private void Start()
     {
@@ -74,6 +85,11 @@ public class EnemyCharacterController : MonoBehaviour
         {
             animator.SetBool(Attack, true);
         }
+    }
+
+    private void OnDamageTaken(int damage)
+    {
+        _damageNumbersUI.SpawnDamageNumber(transform.position, damage);
     }
     
     private void OnDeath()
