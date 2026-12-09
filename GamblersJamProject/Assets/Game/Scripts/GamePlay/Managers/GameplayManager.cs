@@ -23,7 +23,6 @@ public class GameplayManager : MonoBehaviour
 
     public void Initialize()
     {
-        SoundManager.Instance.PlayMusic();
         _isInitialized = true;
     }
 
