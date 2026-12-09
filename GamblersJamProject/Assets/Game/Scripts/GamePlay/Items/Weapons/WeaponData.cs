@@ -1,13 +1,11 @@
-﻿using Game.Scripts.GamePlay.Inventory;
+﻿using Game.Scripts.GamePlay.Items;
 using UnityEngine;
 
 namespace Game.Scripts.GamePlay.Weapons
 {
     [CreateAssetMenu(fileName = "WeaponData", menuName = "Weapons/WeaponData")]
-    public class WeaponData : ScriptableObject
+    public class WeaponData : BaseItemData
     {
-        public string weaponName;
-        public string iconPath;
         public WeaponLevelData[] weaponLevels;
     }
 }

@@ -45,7 +45,7 @@ namespace Game.Scripts.GamePlay
                 Debug.LogError(address + " is not a sprite!");
                 return null;
             }
-            _sprites.Add(address, spriteResult);
+            _sprites.TryAdd(address, spriteResult);
             return spriteResult;
         }
 

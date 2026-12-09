@@ -3,6 +3,7 @@ using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
 using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Projectile;
+using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.GamePlay.Stats;
 using UnityEngine;
@@ -40,7 +41,8 @@ public class PlayerCharacterController : MonoBehaviour
     [SerializeField] private Transform projectileSpawnPoint;
 
     [SerializeField] private WeaponData startingWeapon;
-    [SerializeField] private int testWeaponLevel;
+    
+    [SerializeField] private PassiveItemData startingPassiveItem;
     
     private PlayerInputActions _playerInputActions;
     public CharacterStats CharacterStats => stats;
@@ -58,7 +60,9 @@ public class PlayerCharacterController : MonoBehaviour
         stats.OnHealthChange += OnHealthChange;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         animatorEvents.OnAttack += OnAttack;
+        inventory.Initialize(this);
         inventory.AddWeapon(startingWeapon);
+        inventory.AddPassiveItem(startingPassiveItem);
         animator.SetBool(CastSpell, true);
         //test events
         _playerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;

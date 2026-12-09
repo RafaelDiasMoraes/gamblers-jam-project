@@ -12,8 +12,8 @@ namespace Game.Scripts.GamePlay.Weapons
         
         public WeaponData WeaponData { get; }
 
-        public string Name => WeaponData.weaponName;
-        public string IconPath => WeaponData.iconPath;
+        public string Name => WeaponData.itemName;
+        public string IconPath => WeaponData.itemPath;
         public int CurrentLevel => currentLevel;
         public int CurrentCooldown => currentCooldown;
 

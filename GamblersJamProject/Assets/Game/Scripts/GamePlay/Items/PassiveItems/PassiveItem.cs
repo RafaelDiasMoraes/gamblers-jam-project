@@ -1,0 +1,47 @@
+﻿using Game.Scripts.GamePlay.Inventory;
+using Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels;
+
+namespace Game.Scripts.GamePlay.Items.PassiveItems
+{
+    public class PassiveItem : IItem
+    {
+        private readonly PlayerCharacterController _playerCharacterController;
+        public PassiveItem(PassiveItemData data,  PlayerCharacterController playerCharacterController)
+        {
+            Data = data;
+            EffectTriggers = new IPassiveItemEffectTrigger[data.effectTriggersPerLevel.Length];
+            _playerCharacterController = playerCharacterController;
+            for (int index = 0; index < Data.effectTriggersPerLevel.Length; index++)
+            {
+                PassiveItemEffectTriggerData levelData = Data.effectTriggersPerLevel[index];
+                EffectTriggers[index] = PassiveItemFactory.CreateEffectTrigger(levelData);
+            }
+        }
+        public PassiveItemData Data { get; private set; }
+        public readonly IPassiveItemEffectTrigger[] EffectTriggers;
+        public string Name => Data.itemName;
+        public string IconPath => Data.itemPath;
+        public int CurrentLevel { get; private set; }
+        public void LevelUp()
+        {
+            int previousLevel = CurrentLevel;
+            if (previousLevel >= 0)
+            {
+                EffectTriggers[previousLevel].RemoveEffects(_playerCharacterController);
+                
+            }
+            if (EffectTriggers.Length == CurrentLevel)
+            {
+                return;
+            }
+            CurrentLevel++;
+            ApplyEffects(_playerCharacterController);
+        }
+        
+
+        public void ApplyEffects(PlayerCharacterController playerCharacterController)
+        {
+            EffectTriggers[CurrentLevel].ApplyEffects(playerCharacterController);
+        }
+    }
+}
