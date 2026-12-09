@@ -1054,6 +1054,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "TestDrop",
+                    "type": "Button",
+                    "id": "97acc73b-059e-4037-8b83-1445a2fcbc42",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -1142,6 +1152,39 @@
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "TestDecreaseMaxHealth",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "One Modifier",
+                    "id": "e7bcef10-9c1e-4927-8e5d-4f9828d1c716",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TestDrop",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "dce7ebc5-59ef-4492-bfa9-27ab6b4e717d",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "TestDrop",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "fef6e85b-c835-4d95-ac40-4e5da264cef0",
+                    "path": "<Keyboard>/a",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "TestDrop",
                     "isComposite": false,
                     "isPartOfComposite": true
                 }

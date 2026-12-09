@@ -11,10 +11,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1521bb9355e045c79b1cde7ceadba610, type: 3}
   m_Name: InventoryClockMap
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Inventory.InventoryClockMap
-  _itemClockToCountMap:
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Inventory.IntClockMap
+  _clockIntMap:
   - key: 0
-    value: 2
+    value: 1
   - key: 1
     value: 2
   - key: 2

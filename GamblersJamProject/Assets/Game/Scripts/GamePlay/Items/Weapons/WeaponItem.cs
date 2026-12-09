@@ -14,25 +14,27 @@ namespace Game.Scripts.GamePlay.Weapons
 
         public string Name => WeaponData.itemName;
         public string IconPath => WeaponData.itemPath;
-        public int CurrentLevel => currentLevel;
-        public int CurrentCooldown => currentCooldown;
-
-        [SerializeField] private int currentLevel;
-        [SerializeField] private int currentCooldown;
+        public int CurrentLevel { get; private set; }
+        public bool IsMaxLevel => CurrentLevel == WeaponData.weaponLevels.Length - 1;
+        public int CurrentCooldown { get; private set; }
         
         public void LevelUp()
         {
-            currentLevel++;
+            if (IsMaxLevel)
+            {
+                return;
+            }
+            CurrentLevel++;
         }
 
         public void ReduceCooldown()
         {
-            currentCooldown--;
+            CurrentCooldown--;
         }
 
         public void ResetCooldown()
         {
-            currentCooldown = WeaponData.weaponLevels[currentLevel].cooldown;
+            CurrentCooldown = WeaponData.weaponLevels[CurrentLevel].cooldown;
         }
     }
 }

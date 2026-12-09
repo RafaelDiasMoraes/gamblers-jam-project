@@ -24,49 +24,52 @@ public class GameplayInputManager : MonoBehaviour
 
     public bool MouseRaycastPosition(out Vector3 hitPoint, LayerMask layerMask)
     {
-        if (rawImages)
+        hitPoint = default;
+        if (!MouseRaycastHit(out RaycastHit raycastHit, layerMask))
         {
-            return MouseRenderCameraRaycastPosition(out hitPoint, layerMask);
+            return false;
         }
-        else
-        {
-            return MouseCameraRaycastPosition(out hitPoint, layerMask);
-        }
+        hitPoint = raycastHit.point;
+        return true;
     }
 
-    public bool MouseRenderCameraRaycastPosition(out Vector3 hitPoint, LayerMask layerMask)
+    public bool MouseRaycastHit(out RaycastHit hitPoint, LayerMask layerMask)
+    {
+        hitPoint = default;
+        return rawImages ? MouseRenderCameraRaycastHit(out hitPoint, layerMask) : MouseCameraRaycastHit(out hitPoint, layerMask);
+    }
+
+    public Vector2 GetMousePosition()
+    {
+        Vector2 mouseScreen = Mouse.current.position.value;
+        if (rawImages != null && TryGetViewportPoint(mouseScreen, out Vector2 viewport))
+        {
+            return gameplayCamera.ViewportToScreenPoint(viewport);
+        }
+        return mouseScreen;
+    }
+
+    public bool MouseRenderCameraRaycastHit(out RaycastHit hitPoint, LayerMask layerMask)
     {
         Debug.Log("MouseRenderCameraRaycastPosition");
         
         Vector2 mouseScreen = Mouse.current.position.value;
         
-        hitPoint = Vector3.zero;
+        hitPoint = default;
         
         if (!TryGetViewportPoint(mouseScreen, out Vector2 viewport)) return false;
         
         Ray ray = gameplayCamera.ViewportPointToRay(viewport);
-        
-        if(Physics.Raycast(ray, out RaycastHit hit, layerMask))
-        {
-            hitPoint = hit.point;
-            return true;
-        }
 
-        return false;
+        return Physics.Raycast(ray, out hitPoint, layerMask);
     }
 
-    public bool MouseCameraRaycastPosition(out Vector3 hitPoint, LayerMask layerMask)
+    public bool MouseCameraRaycastHit(out RaycastHit hitPoint, LayerMask layerMask)
     {
         var ray = gameplayCamera.ScreenPointToRay(Mouse.current.position.value);
-        hitPoint = Vector3.zero;
+        hitPoint = default;
         
-        if(Physics.Raycast(ray, out RaycastHit hit, layerMask))
-        {
-            hitPoint = hit.point;
-            return true;
-        }
-
-        return false;
+        return Physics.Raycast(ray, out hitPoint, layerMask);
     }
     bool TryGetViewportPoint(Vector2 screenPos, out Vector2 viewport)
     {

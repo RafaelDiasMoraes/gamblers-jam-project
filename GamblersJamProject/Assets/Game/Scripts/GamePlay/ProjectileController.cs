@@ -209,17 +209,17 @@ namespace Game.Scripts.GamePlay
         {
             if (value < 5)
             {
-                float coeficient = Mathf.Pow(2, 6 - value);
-                _slowCpuSpeedUpdateModifier = coeficient / 100;
-                _cpuSpeedProjectileSpeedModifier = 1 + coeficient / 10;
+                float coefficient = GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
+                _slowCpuSpeedUpdateModifier = coefficient / 60;
+                _cpuSpeedProjectileSpeedModifier = coefficient / 2;
             }
             else
             {
                 _slowCpuSpeedUpdateModifier = 1;
                 if (value > 5)
                 {
-                    float coeficent = Mathf.Pow(2, value - 5);
-                    _cpuSpeedProjectileSpeedModifier = 1 + coeficent / 20;
+                    float speedCoefficient = GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient;
+                    _cpuSpeedProjectileSpeedModifier = 1 + speedCoefficient / 20;
                 }
                 else
                 {
