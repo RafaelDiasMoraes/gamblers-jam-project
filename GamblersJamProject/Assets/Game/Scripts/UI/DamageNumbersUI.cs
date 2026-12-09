@@ -41,6 +41,8 @@ namespace Game.Scripts.UI
             text.gameObject.SetActive(true);
             text.alpha = 1f;
             text.rectTransform.localPosition = localPoint;
+            float distanceFromCamera = Vector3.Distance(worldPosition, gameCamera.transform.position);
+            text.transform.localScale = Vector3.one * Mathf.Clamp(15 / distanceFromCamera, 0.5f, 1);
             text.SetText(damage.ToString());
             CreateDamageNumbersSequence(text).Play();
         }
@@ -56,9 +58,9 @@ namespace Game.Scripts.UI
             var textRectTransform = text.rectTransform;
             float moveYPosition = textRectTransform.anchoredPosition.y + 80;
             var animationSequence = DOTween.Sequence(textRectTransform);
-            animationSequence.Append(textRectTransform.DOAnchorPosY(moveYPosition, 0.25f).SetEase(Ease.OutCirc));
-            animationSequence.Join(text.DOFade(0, 0.35f).SetEase(Ease.InExpo));
-            animationSequence.Join(textRectTransform.DOAnchorPosY(moveYPosition - 20, 0.15f).SetEase(Ease.InCirc).SetDelay(0.25f));
+            animationSequence.Append(textRectTransform.DOAnchorPosY(moveYPosition, 0.35f).SetEase(Ease.OutCirc));
+            animationSequence.Join(text.DOFade(0, 0.5f).SetEase(Ease.InExpo));
+            animationSequence.Join(textRectTransform.DOAnchorPosY(moveYPosition - 20, 0.15f).SetEase(Ease.InCirc).SetDelay(0.35f));
 
             animationSequence.OnComplete(() => DespawnDamageNumber(text));
             return animationSequence;

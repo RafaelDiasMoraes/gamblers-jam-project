@@ -1,3 +1,4 @@
+using System;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
@@ -113,6 +114,15 @@ public class PlayerCharacterController : MonoBehaviour
     private void OnDeath()
     {
         Debug.Log("Player Death");
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Chest"))
+        {
+            ItemDropManager.Instance.RequestDrop();
+            Destroy(other.gameObject);
+        }
     }
 
     // Update is called once per frame

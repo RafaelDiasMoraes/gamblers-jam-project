@@ -50,6 +50,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da8be9901fed2a94a8ca9c6f1b2332c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterController
+  _playerInputManager: {fileID: 0}
   camera: {fileID: 0}
   gameplayHUD: {fileID: 0}
   characterController: {fileID: 4842893407149170512}
@@ -96,6 +97,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicCharacterController
   acceleration: 30
   characterController: {fileID: 3365253713378053493}
+  _cpuSpeedCharacterSpeedModifier:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
 --- !u!114 &4955878633976862505
 MonoBehaviour:
   m_ObjectHideFlags: 0
