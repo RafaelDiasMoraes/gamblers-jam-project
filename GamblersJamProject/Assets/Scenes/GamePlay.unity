@@ -202139,6 +202139,7 @@ GameObject:
   - component: {fileID: 1349760157}
   - component: {fileID: 1349760156}
   - component: {fileID: 1349760159}
+  - component: {fileID: 1349760160}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -202220,6 +202221,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManagement
   gameplayCamera: {fileID: 479260284}
+--- !u!114 &1349760160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1349760155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb38079a29a446fbf252390ab25d6bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Core.SoundManager
+  music: {fileID: 8300000, guid: bfb94c9cdb6ad7c40893352f67f65646, type: 3}
+  playOnAwake: 1
 --- !u!1001 &1349974975
 PrefabInstance:
   m_ObjectHideFlags: 0
