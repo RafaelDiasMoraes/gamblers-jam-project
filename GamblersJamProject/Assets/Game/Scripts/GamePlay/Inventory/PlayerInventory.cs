@@ -15,7 +15,7 @@ namespace Game.Scripts.GamePlay.Inventory
         [SerializeField]
         private PlayerInventoryUI playerInventoryUI;
         [SerializeField]
-        private InventoryClockMap inventoryClockMap;
+        private IntClockMap intClockMap;
         
         private readonly List<IItem> _weapons = new ();
         private readonly List<IItem> _passiveItems = new ();
@@ -24,6 +24,7 @@ namespace Game.Scripts.GamePlay.Inventory
         
         public IReadOnlyCollection<IItem> Weapons => _weapons.AsReadOnly();
         public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.AsReadOnly();
+        public int MaxItemCount => _maxItemCount;
 
 #if UNITY_EDITOR
         
@@ -34,13 +35,13 @@ namespace Game.Scripts.GamePlay.Inventory
 
         private void Awake()
         {
-            if (!inventoryClockMap.ItemClockToCountMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
+            if (!intClockMap.ClockIntMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
             {
                 throw new ArgumentOutOfRangeException("Inventory Clock Value: " + GameTaskManager.Instance.CurrentMemoryClockValue);
             }
             _maxItemCount = value;
             GameTaskManager.Instance.OnMemoryClockUpdate += HandleOnMemoryClockUpdate;
-            playerInventoryUI.Initialize(inventoryClockMap.ItemClockToCountMap.Values.ToList()[^1]);
+            playerInventoryUI.Initialize(intClockMap.ClockIntMap.Values.ToList()[^1]);
             playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
             playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
         }
@@ -129,7 +130,7 @@ namespace Game.Scripts.GamePlay.Inventory
         
         private void HandleOnMemoryClockUpdate(int newValue)
         {
-            if (!inventoryClockMap.ItemClockToCountMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
+            if (!intClockMap.ClockIntMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
             {
                 throw new ArgumentOutOfRangeException("Inventory Clock Value: " + GameTaskManager.Instance.CurrentMemoryClockValue);
             }

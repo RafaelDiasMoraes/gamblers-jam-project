@@ -109,7 +109,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Inventory.PlayerInventory
   playerInventoryUI: {fileID: 0}
-  inventoryClockMap: {fileID: 11400000, guid: a7892c3ac97bb5343bf42a0aced6d346, type: 2}
+  intClockMap: {fileID: 11400000, guid: a7892c3ac97bb5343bf42a0aced6d346, type: 2}
 --- !u!136 &3949220031117781788
 CapsuleCollider:
   m_ObjectHideFlags: 0

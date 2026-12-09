@@ -1142,6 +1142,16 @@ namespace Game.Scripts.Core
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""TestDrop"",
+                    ""type"": ""Button"",
+                    ""id"": ""97acc73b-059e-4037-8b83-1445a2fcbc42"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -1230,6 +1240,39 @@ namespace Game.Scripts.Core
                     ""processors"": """",
                     ""groups"": "";Keyboard&Mouse"",
                     ""action"": ""TestDecreaseMaxHealth"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""One Modifier"",
+                    ""id"": ""e7bcef10-9c1e-4927-8e5d-4f9828d1c716"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestDrop"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""dce7ebc5-59ef-4492-bfa9-27ab6b4e717d"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""TestDrop"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""fef6e85b-c835-4d95-ac40-4e5da264cef0"",
+                    ""path"": ""<Keyboard>/a"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard&Mouse"",
+                    ""action"": ""TestDrop"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 }
@@ -1328,6 +1371,7 @@ namespace Game.Scripts.Core
             m_Test_RemoveLastTestItem = m_Test.FindAction("RemoveLastTestItem", throwIfNotFound: true);
             m_Test_TestIncreaseMaxHealth = m_Test.FindAction("TestIncreaseMaxHealth", throwIfNotFound: true);
             m_Test_TestDecreaseMaxHealth = m_Test.FindAction("TestDecreaseMaxHealth", throwIfNotFound: true);
+            m_Test_TestDrop = m_Test.FindAction("TestDrop", throwIfNotFound: true);
         }
 
         ~@PlayerInputActions()
@@ -1793,6 +1837,7 @@ namespace Game.Scripts.Core
         private readonly InputAction m_Test_RemoveLastTestItem;
         private readonly InputAction m_Test_TestIncreaseMaxHealth;
         private readonly InputAction m_Test_TestDecreaseMaxHealth;
+        private readonly InputAction m_Test_TestDrop;
         /// <summary>
         /// Provides access to input actions defined in input action map "Test".
         /// </summary>
@@ -1820,6 +1865,10 @@ namespace Game.Scripts.Core
             /// Provides access to the underlying input action "Test/TestDecreaseMaxHealth".
             /// </summary>
             public InputAction @TestDecreaseMaxHealth => m_Wrapper.m_Test_TestDecreaseMaxHealth;
+            /// <summary>
+            /// Provides access to the underlying input action "Test/TestDrop".
+            /// </summary>
+            public InputAction @TestDrop => m_Wrapper.m_Test_TestDrop;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1858,6 +1907,9 @@ namespace Game.Scripts.Core
                 @TestDecreaseMaxHealth.started += instance.OnTestDecreaseMaxHealth;
                 @TestDecreaseMaxHealth.performed += instance.OnTestDecreaseMaxHealth;
                 @TestDecreaseMaxHealth.canceled += instance.OnTestDecreaseMaxHealth;
+                @TestDrop.started += instance.OnTestDrop;
+                @TestDrop.performed += instance.OnTestDrop;
+                @TestDrop.canceled += instance.OnTestDrop;
             }
 
             /// <summary>
@@ -1881,6 +1933,9 @@ namespace Game.Scripts.Core
                 @TestDecreaseMaxHealth.started -= instance.OnTestDecreaseMaxHealth;
                 @TestDecreaseMaxHealth.performed -= instance.OnTestDecreaseMaxHealth;
                 @TestDecreaseMaxHealth.canceled -= instance.OnTestDecreaseMaxHealth;
+                @TestDrop.started -= instance.OnTestDrop;
+                @TestDrop.performed -= instance.OnTestDrop;
+                @TestDrop.canceled -= instance.OnTestDrop;
             }
 
             /// <summary>
@@ -2163,6 +2218,13 @@ namespace Game.Scripts.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnTestDecreaseMaxHealth(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "TestDrop" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnTestDrop(InputAction.CallbackContext context);
         }
     }
 }
