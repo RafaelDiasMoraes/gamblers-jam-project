@@ -33,7 +33,7 @@ namespace Game.Scripts.GamePlay.Drop
         [SerializeField]
         private IntClockMap memoryClockMap;
 
-        private int _dropRequests;
+        private Queue<bool> _dropRequests;
         private bool _isDropping;
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
@@ -52,9 +52,9 @@ namespace Game.Scripts.GamePlay.Drop
         
         
 
-        public void RequestDrop()
+        public void RequestDrop(bool isGlitchedChest = false)
         {
-            _dropRequests++;
+            _dropRequests.Enqueue(isGlitchedChest);
         }
 
         private async UniTask CheckDropRequest(CancellationToken token = default)
@@ -62,16 +62,15 @@ namespace Game.Scripts.GamePlay.Drop
             while (!token.IsCancellationRequested)
             {
                 await UniTask.Yield(PlayerLoopTiming.Update);
-                if (_dropRequests <= 0 || _isDropping)
+                if (_dropRequests.Count <= 0 || _isDropping)
                 {
                     continue;
                 }
-                _dropRequests--;
-                DoDrop(destroyCancellationToken).Forget();
+                DoDrop(_dropRequests.Dequeue(), destroyCancellationToken).Forget();
             }
         }
 
-        private async UniTask DoDrop(CancellationToken token = default)
+        private async UniTask DoDrop(bool isGlitchedChest, CancellationToken token = default)
         {
             _isDropping = true;
             BaseItemData[] allItems = ItemDataBase.Instance.Items;
