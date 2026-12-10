@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using Game.Scripts.GamePlay.TaskManager;
 using TMPro;
 using UnityEngine;
@@ -13,6 +15,8 @@ namespace Game.Scripts.UI
     private Slider HealthSlider;
   
     [SerializeField] private TextMeshProUGUI fakeFpsText;
+    [SerializeField] private TextMeshProUGUI gameTimerText;
+    [SerializeField] private TextMeshProUGUI glitchedGameTimerText;
     
     private int _currentFakeFps = 60;
 
@@ -49,6 +53,21 @@ namespace Game.Scripts.UI
         }
         fakeFpsText.text = _currentFakeFps.ToString();
       }
+
+      float timeUntilBoss = GameplayManager.Instance.TimeUntilBossStage;
+      if (timeUntilBoss > 0)
+      {
+        var time = TimeSpan.FromSeconds(timeUntilBoss);
+        gameTimerText.text = time.ToString(@"mm\:ss");
+      }
+      else
+      {
+        glitchedGameTimerText.text = $"-00:{(GameplayManager.Instance.GlitchedTime < 10 ? "0" : "")}{GameplayManager.Instance.GlitchedTime.ToString(CultureInfo.InvariantCulture)}";
+      }
+
+      bool showGlitchTimer = timeUntilBoss <= 0 && GameplayManager.Instance.GlitchedBossStage;
+      gameTimerText.gameObject.SetActive(timeUntilBoss > 0 && !showGlitchTimer);
+      glitchedGameTimerText.gameObject.SetActive(showGlitchTimer);
     }
 
     private int GetFakeFps(int cpuValue)

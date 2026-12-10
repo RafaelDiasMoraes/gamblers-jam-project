@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70be898a90c44d40a955b8f5d5a6d7a3, type: 3}
+  m_Name: GameWavesData_easy_1
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.GameWavesData
+  waves:
+  - {fileID: 11400000, guid: 88cb1b4302b9dac458fc2f16e5095738, type: 2}
+  - {fileID: 11400000, guid: 450bd525c33756249a3bb423fd734e4a, type: 2}
+  - {fileID: 11400000, guid: 1c8871573a1770044a6c4c9bf64d5e68, type: 2}
+  - {fileID: 11400000, guid: 431432dbfa92a0348b7c7d39eaefdb2e, type: 2}
+  - {fileID: 11400000, guid: b771d77f4e11b1f4e8f30c0596c63bca, type: 2}
+  - {fileID: 11400000, guid: e679ba7cf5f2ae149a5e38c626d70425, type: 2}
+  - {fileID: 11400000, guid: 491ceeb279f31e1418c4dbc0c4127710, type: 2}
+  - {fileID: 11400000, guid: b82c479b3b5f1404f8c83c37fe32a382, type: 2}

@@ -202519,32 +202519,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemiesManager
   damageNumbersUI: {fileID: 1965337674}
-  enemiesTemplate:
-  - enemyCharacterController: {fileID: 7267995448316347813, guid: 92704b6b90bd67b4981bfe4d99d9f7c7, type: 3}
-    spawnChange: 80
-    poolSize: 20
-    spawnSize: 5
-    delayToSpawn: 10
-    stageToSpawn: 1
-  - enemyCharacterController: {fileID: 7302247710716623204, guid: dc89295a6dad9974a89478b9caa0487c, type: 3}
-    spawnChange: 80
-    poolSize: 20
-    spawnSize: 5
-    delayToSpawn: 10
-    stageToSpawn: 2
-  - enemyCharacterController: {fileID: 6291473547555836839, guid: 4f5afa90bfb7fa74398d00062c23a71d, type: 3}
-    spawnChange: 80
-    poolSize: 20
-    spawnSize: 1
-    delayToSpawn: 10
-    stageToSpawn: 5
-  - enemyCharacterController: {fileID: 5955322590180685419, guid: 5b272f9069117df41aecaf7abf256bd0, type: 3}
-    spawnChange: 80
-    poolSize: 20
-    spawnSize: 3
-    delayToSpawn: 10
-    stageToSpawn: 3
-  spawnDistance: 30
+  gameWavesPool:
+  - {fileID: 11400000, guid: 34a4aa64f1414fa4da896630ea29a639, type: 2}
+  enemySpawnDistance: 30
+  bossSpawnDistance: 40.2
 --- !u!114 &1349760157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -202558,6 +202536,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
   DelayToIncrementStage: 10
+  BossStageGameTimeMinutes: 60
 --- !u!4 &1349760158
 Transform:
   m_ObjectHideFlags: 0
