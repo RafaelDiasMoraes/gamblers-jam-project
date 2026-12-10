@@ -17,7 +17,7 @@ public class GameplayManager : MonoBehaviour
     
     public int Stage { get; private set; }
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
-    public bool IsPaused { get; private set; } = true;
+    public bool IsPaused { get; private set; } = false;
 
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
@@ -29,11 +29,13 @@ public class GameplayManager : MonoBehaviour
     public void Initialize()
     {
         SoundManager.Instance.PlayMusic();
-        StartCoroutine(InitializationRoutine());
+        Reset();
     }
 
     private IEnumerator InitializationRoutine()
     {
+        yield return null;
+        
         IsPaused = true;
 
         yield return new WaitForSeconds(3);
@@ -74,7 +76,8 @@ public class GameplayManager : MonoBehaviour
 
     public void OnPlayerDeath()
     {
-   
+        IsPaused = true;
+        StartCoroutine(BasicUIManager.Instance.GetUI<DeathUI>().Open());
     }
 
     public void TriggerOnEnemyTakeDamage(EnemyCharacterController enemyCharacterController)
