@@ -59,7 +59,8 @@ public class GameplayManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
         
-        IsPaused = false;
+        _pauseCount = 0;
+        
         _isInitialized = true;
     }
 
