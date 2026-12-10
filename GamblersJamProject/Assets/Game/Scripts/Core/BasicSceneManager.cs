@@ -16,6 +16,8 @@ public class BasicSceneManager : MonoBehaviour
 
    private IEnumerator LoadScene()
    {
+      yield return new WaitForEndOfFrame();
+      
       var initialTime = Time.time;
       
       var windowsBootingUI = BasicUIManager.Instance.GetUI<WindowsBootingUI>();

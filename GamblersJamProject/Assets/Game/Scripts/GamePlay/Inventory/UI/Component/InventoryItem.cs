@@ -9,6 +9,7 @@ namespace Game.Scripts.GamePlay.Inventory.Component
     {
         [SerializeField] private Image image;
         [SerializeField] private Button button;
+        [SerializeField] private TextMeshProUGUI levelText;
         [SerializeField] private GameObject disabledImage;
         private Action _onClick;
 
@@ -30,19 +31,23 @@ namespace Game.Scripts.GamePlay.Inventory.Component
         public void SetEmptyItem()
         {
             image.sprite = null;
+            levelText.gameObject.SetActive(false);
             _onClick = null;
         }
 
         public void SetDisabledItem()
         {
             disabledImage.SetActive(true);
+            levelText.gameObject.SetActive(false);
         }
 
-        public void SetItem(Sprite sprite, string itemName, Action onClick = null)
+        public void SetItem(Sprite sprite, int itemLevel, Action onClick = null)
         {
             image.sprite = sprite;
-            _onClick = onClick;
+            levelText.gameObject.SetActive(true);
+            levelText.text = (1 + itemLevel).ToString();
             disabledImage.SetActive(false);
+            _onClick = onClick;
         }
     }
 }
