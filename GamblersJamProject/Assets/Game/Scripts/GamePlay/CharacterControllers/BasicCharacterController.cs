@@ -12,16 +12,11 @@ public class BasicCharacterController : MonoBehaviour
     {
         1,1,1,1,1,1,1,1,1,1,1,1
     };
-    
-    private float frameRate = 3;
 
-    private float frameIncrement = 0;
+    private float _frameIncrement = 0;
     
     private Vector3 _speed;
     private float _maxSpeed;
-    
-    private float _fakeUpdateDelayTime;
-    private float _slowCpuSpeedUpdateModifier = 1f;
     
     public void SetMaxSpeed(float maxSpeed)
     {
@@ -59,43 +54,31 @@ public class BasicCharacterController : MonoBehaviour
         
         _speed = Vector3.ClampMagnitude(_speed, _maxSpeed);
         
-        if (GameTaskManager.Instance.CurrentCPUClockValue < 4)
+        if (GameTaskManager.Instance.CurrentCPUClockValue < 5)
         {
-            // _fakeUpdateDelayTime -= Time.deltaTime;
-            // if (_fakeUpdateDelayTime > 0)
-            // {
-            //     return;
-            // }
-            //
-            // float coefficient = GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient;
-            // _fakeUpdateDelayTime = coefficient / 60;
-            // _cpuSpeedCharacterSpeedModifier = coefficient;
-            // _speed = direction * (_maxSpeed * _cpuSpeedCharacterSpeedModifier);
-            // characterController.SimpleMove(_speed);
-            
-            frameIncrement += Time.fixedDeltaTime;
-            
-            if (frameIncrement >= GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient / 60)
+            _frameIncrement += Time.fixedDeltaTime;
+            float frameTime = GameTaskManager.Instance.CurrentCpuSpeedFrameTime;
+            if (_frameIncrement >= frameTime)
             {
-                _speed.y = -9.98f * frameIncrement;
+                _speed.y = -9.98f * frameTime;
                 
-                characterController.Move(_speed * (frameIncrement * _cpuSpeedCharacterSpeedModifier[GameTaskManager.Instance.CurrentCPUClockValue]) );
-                frameIncrement = 0;
+                characterController.Move(_speed * frameTime / 2);
+                _frameIncrement = 0;
+                UpdateRotation();
             }
-        
             return;
         }
         
-    
-        
         characterController.SimpleMove(_speed);
+        UpdateRotation();
     }
 
-    public void UpdateRotation()
+    private void UpdateRotation()
     {
-        if (_speed.magnitude > 0.5f)
+        var horizontalSpeed = new Vector3(_speed.x, 0, _speed.z);
+        if (horizontalSpeed.magnitude > 0.5f)
         {
-            transform.rotation = Quaternion.LookRotation(_speed);
+            transform.rotation = Quaternion.LookRotation(horizontalSpeed);
         }
     }
 }

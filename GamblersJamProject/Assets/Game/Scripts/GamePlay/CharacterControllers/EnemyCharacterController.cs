@@ -126,7 +126,6 @@ public class EnemyCharacterController : MonoBehaviour
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
-        characterController.UpdateRotation();
     }
 
     public Vector3 GetValidatedDirection(Vector3 direction)
