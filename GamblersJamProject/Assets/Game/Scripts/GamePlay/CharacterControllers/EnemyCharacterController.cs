@@ -32,6 +32,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField]
     private AnimatorEvents animatorEvents;
+
+    [SerializeField] private SkinnedMeshRenderer meshRenderer;
     
     [SerializeField] 
     private int Damage = 5;
@@ -58,6 +60,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
     {
+        _originalMaterial = meshRenderer.material;
         this._enemyWaveState = enemyWaveState;
         this.player = player;
         _damageNumbersUI = damageNumbersUI;
@@ -178,8 +181,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     {
         if (weaponData)
         {
+            var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
             ProjectileUtility.AttackWithProjectile(true, attackOriginPoint.position, player.transform.position,
-                weaponData.weaponLevels[0], destroyCancellationToken).Forget();
+                weapon, destroyCancellationToken).Forget();
             return;
         }
         
@@ -188,7 +192,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         {
             if (_hitColliders[i].GetComponent<PlayerCharacterController>())
             {
-                _hitColliders[i].GetComponent<CharacterStats>().TakeDamage(Damage);
+                int hitDamage = _isGlitched ? Damage * 2 : Damage; 
+                _hitColliders[i].GetComponent<CharacterStats>().TakeDamage(hitDamage);
             }
         }
     }
@@ -206,8 +211,18 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
+        if(Random.Range(240, 2400) < GameplayManager.Instance.GlitchScore)
+        {
+            _isGlitched = true;
+            meshRenderer.material = glitchedMaterial;
+        }
+        else
+        {
+            _isGlitched = false;
+            meshRenderer.material = _originalMaterial;
+        }
         
-        stats.Initialize();
+        stats.Initialize(_isGlitched);
         OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
         gameObject.SetActive(true);

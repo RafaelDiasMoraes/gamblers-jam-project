@@ -21,8 +21,9 @@ public class GameplayManager : MonoBehaviour
     public event Action<EnemyCharacterController> OnEnemyTakeDamage;
     
     public int Stage { get; private set; }
+    public float GlitchScore { get; private set; } = 0;
     public bool BossStage => _totalGameTime >= BossStageGameTimeMinutes;
-    public bool GlitchedBossStage => _glitchedScore >= GlitchedBossScoreThreshold;
+    public bool GlitchedBossStage => GlitchScore >= GlitchedBossScoreThreshold;
     public float TimeUntilBossStage => BossStageGameTimeMinutes - _totalGameTime;
     public float GlitchedTime => _totalGameTime - BossStageGameTimeMinutes;
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
@@ -36,7 +37,6 @@ public class GameplayManager : MonoBehaviour
     private int _pauseCount = 0;
 
     private float _totalGameTime = 0;
-    private float _glitchedScore = 0;
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
     private void Awake()
@@ -67,7 +67,7 @@ public class GameplayManager : MonoBehaviour
         Stage = 0;
         StageTimerCount = 0;
         _totalGameTime = 0;
-        _glitchedScore = 0;
+        GlitchScore = 0;
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
        foreach (var reset in resetComponents)
@@ -91,11 +91,15 @@ public class GameplayManager : MonoBehaviour
             return;
         }
 
-        float overclockTimeModifier = GameTaskManager.Instance.CurrentCPUClockValue > 5
+        bool glitchedSpeed = GameTaskManager.Instance.CurrentCPUClockValue > 5;
+        float overclockTimeModifier = glitchedSpeed
             ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
             : 1f;
         _totalGameTime += Time.deltaTime;
-        _glitchedScore += Time.deltaTime * overclockTimeModifier;
+        if (glitchedSpeed)
+        {
+            GlitchScore += Time.deltaTime * overclockTimeModifier;
+        }
         StageTimerCount += Time.deltaTime * overclockTimeModifier;
         if (StageTimerCount >= DelayToIncrementStage)
         {
@@ -119,6 +123,6 @@ public class GameplayManager : MonoBehaviour
 
     public void AddGlitchScore(int value)
     {
-        _glitchedScore += value;
+        GlitchScore += value;
     }
 }
