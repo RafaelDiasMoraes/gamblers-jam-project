@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Linq;
 using Game.Scripts.Core;
 using UnityEngine;
 
@@ -10,9 +12,12 @@ public class GameplayManager : MonoBehaviour
     private float DelayToIncrementStage = 30;
 
     public event Action<int> OnStageChanged;
+
+    public event Action<EnemyCharacterController> OnEnemyTakeDamage;
     
     public int Stage { get; private set; }
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
+    public bool IsPaused { get; private set; } = true;
 
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
@@ -24,9 +29,32 @@ public class GameplayManager : MonoBehaviour
     public void Initialize()
     {
         SoundManager.Instance.PlayMusic();
+        StartCoroutine(InitializationRoutine());
+    }
+
+    private IEnumerator InitializationRoutine()
+    {
+        IsPaused = true;
+
+        yield return new WaitForSeconds(3);
+        
+        IsPaused = false;
         _isInitialized = true;
     }
 
+    public void Reset()
+    {
+        Stage = 0;
+        StageTimerCount = 0;
+        
+       var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
+       foreach (var reset in resetComponents)
+       {
+           reset?.Reset();
+       }
+
+       StartCoroutine(InitializationRoutine());
+    }
     void Update()
     {
         if (!_isInitialized)
@@ -42,5 +70,15 @@ public class GameplayManager : MonoBehaviour
             Debug.Log($"Stage: {Stage}");
             OnStageChanged?.Invoke(Stage);
         }
+    }
+
+    public void OnPlayerDeath()
+    {
+   
+    }
+
+    public void TriggerOnEnemyTakeDamage(EnemyCharacterController enemyCharacterController)
+    {
+        OnEnemyTakeDamage?.Invoke(enemyCharacterController);
     }
 }

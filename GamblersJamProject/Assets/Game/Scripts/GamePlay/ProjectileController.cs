@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Game.Scripts.GamePlay
 {
-    public class ProjectileController : MonoBehaviour
+    public class ProjectileController : MonoBehaviour, IResetComponent
     {
         private const int ProjectileMaxSimultaneousCollision = 5;
         private const int ProjectileAoeMaxSimultaneousCollision = 24;
@@ -37,6 +37,11 @@ namespace Game.Scripts.GamePlay
         {
             GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
         }
+
+        public void Reset()
+        {
+            Destroy(gameObject);
+        }
         
         private void OnDestroy()
         {
@@ -45,6 +50,11 @@ namespace Game.Scripts.GamePlay
 
         private void Update()
         {
+            if (GameplayManager.Instance.IsPaused)
+            {
+                return;
+            }
+      
             if (GameTaskManager.Instance.CurrentCPUClockValue < 5)
             {
                 _fakeUpdateDelayTime -= Time.deltaTime;

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
@@ -12,7 +14,7 @@ using Game.Scripts.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerCharacterController : MonoBehaviour
+public class PlayerCharacterController : MonoBehaviour, IResetComponent
 {
     private static readonly int Run = Animator.StringToHash("Run");
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
@@ -49,31 +51,58 @@ public class PlayerCharacterController : MonoBehaviour
     [SerializeField] private PassiveItemData startingPassiveItem;
     
     private PlayerInputActions _playerInputActions;
+    private CancellationTokenSource  projectileCancelationToken;
     public CharacterStats CharacterStats => stats;
     public PlayerInventory Inventory => inventory;
 
+    public Vector3 position;
+    public Quaternion rotation;
+    
     private void Start()
     {
+        position = transform.position;
+        rotation = transform.rotation;
+        
         _playerInputActions = _playerInputManager.PlayerInputActions;
-        stats.Initialize();
-        characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
-        float currentHealth = stats.CurrentHealth;
-        OnHealthChange(currentHealth, currentHealth);
-        OnAttackSpeedChange(stats.CurrentAttackSpeed);
+        projectileCancelationToken = new CancellationTokenSource();
+        
         stats.OnDeath += OnDeath;
         stats.OnHealthChange += OnHealthChange;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         stats.OnSpeedChange += OnSpeedChange;
         animatorEvents.OnAttack += OnAttack;
-        inventory.Initialize(this);
-        inventory.AddWeapon(startingWeapon);
-        inventory.AddPassiveItem(startingPassiveItem);
-        animator.SetBool(CastSpell, true);
+      
         //test events
         _playerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         _playerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         _playerInputActions.Test.TestDrop.performed += HandleTestDrop;
+        
+        Reset();
     }
+
+    public void Reset()
+    {
+        projectileCancelationToken.Cancel();
+        
+        projectileCancelationToken = new CancellationTokenSource();
+        stats.Initialize();
+        characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
+        
+        inventory.Initialize(this);
+        inventory.AddWeapon(startingWeapon);
+        inventory.AddPassiveItem(startingPassiveItem);
+        
+        float currentHealth = stats.CurrentHealth;
+        OnHealthChange(currentHealth, currentHealth);
+        OnAttackSpeedChange(stats.CurrentAttackSpeed);
+        animator.SetBool(CastSpell, true);
+        stats.Reset();
+        
+        transform.position = position;
+        transform.rotation = rotation;
+    }
+    
+    
     
     private void OnDestroy()
     {
@@ -118,6 +147,16 @@ public class PlayerCharacterController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GameplayManager.Instance.IsPaused)
+        {
+            animator.enabled = false;
+            return;
+        }
+        else
+        {
+            animator.enabled = true;
+        }
+        
         var direction = _playerInputManager.PlayerInputActions.Player.Move.ReadValue<Vector2>();
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
@@ -137,26 +176,32 @@ public class PlayerCharacterController : MonoBehaviour
         if(GameplayInputManager.Instance.MouseRaycastPosition(out var hitPoint, LayerMask.GetMask("GroundCollider")))
         {
             var hitDirection = (hitPoint - projectileSpawnPoint.position).normalized;
-            foreach (var weapon in inventory.Weapons)
+            if (inventory?.Weapons.Count > 0)
             {
-                if (weapon is not WeaponItem weaponItem)
-                {
-                    continue;
-                }
-
-                if (weaponItem.CurrentCooldown > 0)
-                {
-                    weaponItem.ReduceCooldown();
-                    continue;
-                }
-                weaponItem.ResetCooldown();
-                var weaponData = weaponItem.WeaponData;
-                var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
-                await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint.position, hitPoint,
-                    weaponCurrentLevelData, destroyCancellationToken);
                 
-                await UniTask.Delay(ProjectileUtility.MultipleProjectileFireIntervalMs,
-                    cancellationToken: destroyCancellationToken);
+                foreach (var weapon in inventory.Weapons)
+                {
+                    if (weapon is not WeaponItem weaponItem)
+                    {
+                        continue;
+                    }
+
+                    if (weaponItem.CurrentCooldown > 0)
+                    {
+                        weaponItem.ReduceCooldown();
+                        continue;
+                    }
+                    weaponItem.ResetCooldown();
+                    
+                    var weaponData = weaponItem.WeaponData;
+                    var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
+                    
+                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint.position, hitPoint,
+                        weaponCurrentLevelData, cancellationToken: projectileCancelationToken.Token);
+                    
+                    await UniTask.Delay(ProjectileUtility.MultipleProjectileFireIntervalMs,
+                        cancellationToken: projectileCancelationToken.Token);
+                }
             }
         }
     }

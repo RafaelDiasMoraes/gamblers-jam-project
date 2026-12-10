@@ -52,6 +52,22 @@ namespace Game.Scripts.GamePlay.Inventory
         public void Initialize(PlayerCharacterController playerCharacterController)
         {
             _playerCharacterController = playerCharacterController;
+            Reset();
+        }
+
+        public void Reset()
+        {
+            for (int i = _weapons.Count - 1; i >= 0; i--)
+            {
+                _weapons.RemoveAt(i);
+                
+            }
+
+            for (int i = _passiveItems.Count - 1; i >= 0; i--)
+            {
+                _passiveItems.RemoveAt(i);
+            }
+  
         }
 
         public void AddWeapon(WeaponData weapon)

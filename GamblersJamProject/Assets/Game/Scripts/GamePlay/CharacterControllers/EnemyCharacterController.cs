@@ -7,7 +7,7 @@ using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.UI;
 using UnityEngine;
 
-public class EnemyCharacterController : MonoBehaviour
+public class EnemyCharacterController : MonoBehaviour, IResetComponent
 {
     private const int EnemyAttackMaxSimultaneousCollision = 5;
     
@@ -57,6 +57,7 @@ public class EnemyCharacterController : MonoBehaviour
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         stats.OnSpeedChange += OnSpeedChange;
         animatorEvents.OnAttack += OnAttack;
+        
     }
 
     private void OnDestroy()
@@ -72,9 +73,26 @@ public class EnemyCharacterController : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
-
+    public void Reset()
+    {
+        if (gameObject.activeInHierarchy)
+        {
+            StopAllCoroutines();
+            EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+        }
+    }
     public void Update()
     {
+        if (GameplayManager.Instance.IsPaused)
+        {
+            animator.enabled = false;
+            return;
+        }
+        else
+        {
+            animator.enabled = true;
+        }
+        
         if (stats.isDead)
         {
             return;
@@ -92,6 +110,8 @@ public class EnemyCharacterController : MonoBehaviour
 
     private void OnDamageTaken(int damage)
     {
+        GameplayManager.Instance.TriggerOnEnemyTakeDamage(this);
+        
         _damageNumbersUI.SpawnDamageNumber(transform.position, damage);
     }
     
@@ -104,7 +124,10 @@ public class EnemyCharacterController : MonoBehaviour
     private IEnumerator DeathRoutine()
     {
         animator.SetTrigger(Death);
-        yield return new WaitForSeconds(DeathAnimationTime);
+        
+        float nextTime = Time.time + DeathAnimationTime;
+        yield return new WaitUntil(() => Time.time > nextTime && !GameplayManager.Instance.IsPaused);
+        
         EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
     }
     
@@ -176,4 +199,6 @@ public class EnemyCharacterController : MonoBehaviour
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
         gameObject.SetActive(true);
     }
+
+  
 }

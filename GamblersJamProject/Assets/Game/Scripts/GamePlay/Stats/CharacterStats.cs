@@ -55,6 +55,23 @@ public class CharacterStats : MonoBehaviour
       _statModifierManager = new StatModifierManager();
       _statModifierManager.OnStatModified += HandleOnStatModified;
 
+      UpdateHealthChangeEvent();
+
+      _cancellationTokenSource.Cancel();
+      _cancellationTokenSource = new CancellationTokenSource();
+      HealthRegenTask(_cancellationTokenSource.Token).Forget();
+      CheckEffectToRemove(_cancellationTokenSource.Token).Forget();
+
+      GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
+      
+      Reset();
+   }
+   
+   public void Reset()
+   {
+      _statModifierManager?.Reset();
+      
+      isDead = false;
       DamageTaken = 0;
       _currentMaxHealthWithModifiers = baseHealth;
       CurrentHealthRegen = baseHealthRegen;
@@ -63,14 +80,8 @@ public class CharacterStats : MonoBehaviour
       CurrentPercentCritChance = baseCritChance;
       CurrentCritDamageMultiplier = baseCritDamage;
       CurrentAttackSpeed = _originalAttackSpeed = baseAttackSpeed;
-      UpdateHealthChangeEvent();
-      isDead = false;
-      _cancellationTokenSource.Cancel();
-      _cancellationTokenSource = new CancellationTokenSource();
-      HealthRegenTask(_cancellationTokenSource.Token).Forget();
-      CheckEffectToRemove(_cancellationTokenSource.Token).Forget();
-
-      GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
+      
+ 
    }
 
    private void OnCpuClockUpdate(int value)
@@ -196,4 +207,6 @@ public class CharacterStats : MonoBehaviour
          await UniTask.DelayFrame(30, cancellationToken: token);
       }
    }
+
+
 }
