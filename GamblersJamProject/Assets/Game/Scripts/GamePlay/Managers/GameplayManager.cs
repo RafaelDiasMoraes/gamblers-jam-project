@@ -58,7 +58,8 @@ public class GameplayManager : MonoBehaviour
 
         yield return new WaitForSeconds(3);
         
-        IsPaused = false;
+        _pauseCount = 0;
+        
         _isInitialized = true;
     }
 
@@ -68,6 +69,7 @@ public class GameplayManager : MonoBehaviour
         StageTimerCount = 0;
         _totalGameTime = 0;
         GlitchScore = 0;
+
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
        foreach (var reset in resetComponents)
