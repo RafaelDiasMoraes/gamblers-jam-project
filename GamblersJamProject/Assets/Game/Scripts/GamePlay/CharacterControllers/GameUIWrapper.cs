@@ -27,7 +27,7 @@ namespace Game.Scripts.GamePlay.CharacterControllers
 
         private async UniTask HoverGameUITask(CancellationToken token)
         {
-            HashSet<GameObject> currentResults = new ();
+            GameObject lastHover = new ();
             List<RaycastResult> results = new ();
             while (!token.IsCancellationRequested)
             {
@@ -41,48 +41,48 @@ namespace Game.Scripts.GamePlay.CharacterControllers
                 {
                     graphicRaycaster.Raycast(eventData, results);
                 }
-                HashSet<GameObject> pointerEntered = new HashSet<GameObject>();
-                foreach (RaycastResult raycastResult in results)
-                {
-                    if (currentResults.Contains(raycastResult.gameObject))
-                    {
-                        currentResults.Remove(raycastResult.gameObject);
-                    }
-                    else
-                    {
-                        pointerEntered.Add(raycastResult.gameObject);
-                    }
-                }
-
-                foreach (GameObject pointerEnteredObject in pointerEntered)
-                {
-                    ExecuteEvents.ExecuteHierarchy(
-                        pointerEnteredObject,
-                        eventData,
-                        ExecuteEvents.pointerEnterHandler
-                    );
-                }
-
-                foreach (GameObject currentResult in currentResults)
-                {
-                    ExecuteEvents.ExecuteHierarchy(
-                        currentResult,
-                        eventData,
-                        ExecuteEvents.pointerExitHandler
-                    );
-                }
-                currentResults = new HashSet<GameObject>(results.Select(result => result.gameObject));
-            
-                if (!CustomPlayerInputManager.Instance.PlayerInputActions.UI.Click.WasPerformedThisFrame())
-                {
-                    continue;
-                }
                 results.Sort((a, b) =>
                 {
                     int sortCompare = b.sortingOrder.CompareTo(a.sortingOrder);
                     return sortCompare != 0 ? sortCompare : b.depth.CompareTo(a.depth);
                 });
 
+                if (results.Count == 0)
+                {
+                    if (lastHover != null)
+                    {
+                        ExecuteEvents.ExecuteHierarchy(
+                            lastHover,
+                            eventData,
+                            ExecuteEvents.pointerExitHandler
+                        );
+                        lastHover = null;
+                    }
+                    continue;
+                }
+                if (lastHover != results[0].gameObject)
+                {
+                    if (lastHover != null)
+                    {
+                        ExecuteEvents.ExecuteHierarchy(
+                            lastHover,
+                            eventData,
+                            ExecuteEvents.pointerExitHandler
+                        );
+                    }
+
+                    lastHover = results[0].gameObject;
+                    ExecuteEvents.ExecuteHierarchy(
+                        lastHover,
+                        eventData,
+                        ExecuteEvents.pointerEnterHandler
+                    );
+                }
+            
+                if (!CustomPlayerInputManager.Instance.PlayerInputActions.UI.Click.WasPerformedThisFrame())
+                {
+                    continue;
+                }
 
                 if (results.Count > 0)
                 {
