@@ -100,14 +100,14 @@ namespace Game.Scripts.UI
         current = Mathf.Max(0, current);
         if (useGlitch)
         {
-          bossHealthSliderGlitched.value = current;
           bossHealthSliderGlitched.maxValue = maxHealth;
+          bossHealthSliderGlitched.value = current;
           bossHealthTextGlitched.text = $"{current:0000000}.{int.MaxValue / Random.Range(1, 10)}";
         }
         else
         {
-          bossHealthSlider.value = current;
           bossHealthSlider.maxValue = maxHealth;
+          bossHealthSlider.value = current;
           bossHealthText.text = current.ToString("0");
         }
         bossHealthSlider.gameObject.SetActive(!useGlitch);
