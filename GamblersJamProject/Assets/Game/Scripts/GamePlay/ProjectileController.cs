@@ -80,6 +80,7 @@ namespace Game.Scripts.GamePlay
 
         public void InitializeProjectile(Vector3 direction, ProjectileData projectileData, bool isEnemyProjectile)
         {
+            transform.position = new Vector3(transform.position.x, 1, transform.position.z);
             _projectileData = projectileData;
             _isEnemyProjectile = isEnemyProjectile;
             _remainingCollisions = projectileData.pierceValue;
@@ -219,23 +220,13 @@ namespace Game.Scripts.GamePlay
         {
             if (value < 5)
             {
-                float coefficient = GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
-                _slowCpuSpeedUpdateModifier = coefficient / 60;
-                _cpuSpeedProjectileSpeedModifier = coefficient / 2;
+                _slowCpuSpeedUpdateModifier = GameTaskManager.Instance.CurrentCpuSpeedFrameTime;
             }
             else
             {
                 _slowCpuSpeedUpdateModifier = 1;
-                if (value > 5)
-                {
-                    float speedCoefficient = GameTaskManager.Instance.HalfCurrentCpuSpeedCoefficient;
-                    _cpuSpeedProjectileSpeedModifier = 1 + speedCoefficient / 20;
-                }
-                else
-                {
-                    _cpuSpeedProjectileSpeedModifier = 1;
-                }
             }
+            _cpuSpeedProjectileSpeedModifier = GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
         }
     }
 }

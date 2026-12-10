@@ -86,8 +86,9 @@ public class CharacterStats : MonoBehaviour
 
    private void OnCpuClockUpdate(int value)
    {
-      baseSpeed = _originalBaseSpeed * (1 + (value - 5) / 10f);
-      baseAttackSpeed = _originalAttackSpeed * (1 + (value - 5) / 10f);
+      float speedModifier = value >= 5 ? (value - 5) / 8f : (value - 5) / 20f;
+      baseSpeed = _originalBaseSpeed * (1 + speedModifier);
+      baseAttackSpeed = _originalAttackSpeed * (1 + speedModifier);
       HandleOnStatModified(StatsType.Speed);
       HandleOnStatModified(StatsType.AttackSpeed);
    }

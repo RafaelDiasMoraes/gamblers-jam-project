@@ -1,4 +1,6 @@
-﻿using DG.Tweening;
+﻿using System;
+using DG.Tweening;
+using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
 
 namespace Game.Scripts.Core
@@ -10,7 +12,20 @@ namespace Game.Scripts.Core
        
         public static SoundManager Instance { get; private set; }
 
+        public float Volume
+        {
+            get => _volume;
+            set
+            {
+                _musicAudioSource.volume = value; 
+                _volume = value;
+            }
+        }
+        
+        public bool Mute { get => _musicAudioSource.mute; set => _musicAudioSource.mute = value; }
+
         private AudioSource _musicAudioSource;
+        private float _volume = 0.8f;
 
         private void Awake()
         {
@@ -36,11 +51,21 @@ namespace Game.Scripts.Core
             }
         }
 
+        private void Start()
+        {
+            if (Instance != this)
+            {
+                return;
+            }
+            
+            GameTaskManager.Instance.OnCPUClockUpdate += OnClockUpdate;
+        }
+
         public void PlayMusic()
         {
             _musicAudioSource.volume = 0;
             _musicAudioSource.Play();
-            DOTween.To(() => _musicAudioSource.volume, x => _musicAudioSource.volume = x, 1, 0.4f)
+            DOTween.To(() => _musicAudioSource.volume, x => _musicAudioSource.volume = x, Volume, 0.4f)
                 .SetEase(Ease.InOutCubic)
                 .Play();
         }
@@ -48,6 +73,15 @@ namespace Game.Scripts.Core
         public void StopMusic()
         {
             _musicAudioSource.Stop();
+        }
+        
+        private void OnClockUpdate(int clockRaw)
+        {
+            int clock = Mathf.Clamp(clockRaw, 0, 10);
+
+            var pitch = Mathf.Lerp(0.700f, 1.3f, clock / 10f);
+            var extraPitch = 0.1f;
+            _musicAudioSource.pitch = pitch + (clockRaw > 10 ? extraPitch : 0);
         }
     }
 }

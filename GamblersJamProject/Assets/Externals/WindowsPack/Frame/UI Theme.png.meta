@@ -396,7 +396,7 @@ TextureImporter:
         width: 97
         height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -418,7 +418,7 @@ TextureImporter:
         width: 97
         height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -440,7 +440,7 @@ TextureImporter:
         width: 97
         height: 31
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -462,7 +462,7 @@ TextureImporter:
         width: 50
         height: 28
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 18, z: 0, w: 7}
       customData: 
       outline: []
@@ -484,7 +484,7 @@ TextureImporter:
         width: 26
         height: 23
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 4, y: 4, z: 4, w: 6}
       customData: 
       outline: []
@@ -506,7 +506,7 @@ TextureImporter:
         width: 26
         height: 23
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 4, y: 4, z: 4, w: 6}
       customData: 
       outline: []
@@ -528,7 +528,7 @@ TextureImporter:
         width: 26
         height: 23
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 4, y: 4, z: 4, w: 6}
       customData: 
       outline: []
@@ -537,6 +537,72 @@ TextureImporter:
       bones: []
       spriteID: 66f4416396f3e0b4a89ea0918272f54a
       internalID: 2126905077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI Theme_20
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 442
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9a8822abc2b4364e89b4acfb2abe6ae
+      internalID: -1629667184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI Theme_21
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 937
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a012d7896d86b8a4f87cf4971e9f87c3
+      internalID: -2045493714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI Theme_22
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 875
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4cc4393a95b51e458a11a0b049c03c4
+      internalID: -764752764
       vertices: []
       indices: 
       edges: []
@@ -570,6 +636,9 @@ TextureImporter:
       UI Theme_18: -1740145880
       UI Theme_19: 2126905077
       UI Theme_2: 132166545
+      UI Theme_20: -1629667184
+      UI Theme_21: -2045493714
+      UI Theme_22: -764752764
       UI Theme_3: -1231258472
       UI Theme_4: 940154544
       UI Theme_5: -1467026298

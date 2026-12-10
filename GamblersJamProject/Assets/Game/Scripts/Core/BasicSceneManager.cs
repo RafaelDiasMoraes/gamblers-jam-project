@@ -43,5 +43,6 @@ public class BasicSceneManager : MonoBehaviour
       
       GameplayManager.Instance.Initialize();
       EnemiesManager.Instance.Initialize();
+      SoundManager.Instance.PlayMusic();
    }
 }

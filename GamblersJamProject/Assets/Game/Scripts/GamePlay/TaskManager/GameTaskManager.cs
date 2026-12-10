@@ -12,9 +12,11 @@ namespace Game.Scripts.GamePlay.TaskManager
         public int CurrentCPUClockValue { get; private set; } = 5;
         public int CurrentMemoryClockValue { get; private set; } = 5;
         public int ClockAmount => clockAmount;
-
-        public float CurrentCpuSpeedCoefficient { get; private set; } = 1;
-        public float HalfCurrentCpuSpeedCoefficient => CurrentCpuSpeedCoefficient / 2;
+        public float CurrentCpuSpeedCoefficient => cpuSpeedCoefficients[CurrentCPUClockValue];
+        public float CurrentCpuSpeedFrameTime => CurrentCpuSpeedCoefficient / 60;
+        
+        [SerializeField] 
+        private float[] cpuSpeedCoefficients = { 16, 8, 4, 2, 1.44f, 1, 1.05f, 1.1f, 1.2f, 1.4f, 1.8f, 2.6f };
 
         private void Awake()
         {
@@ -35,12 +37,6 @@ namespace Game.Scripts.GamePlay.TaskManager
                 return;
             }
             CurrentCPUClockValue = newValue;
-            CurrentCpuSpeedCoefficient = value switch
-            {
-                <5 => Mathf.Pow(2, 5 - value),
-                5 => 1,
-                >5 => Mathf.Pow(2, value - 5)
-            };
             OnCPUClockUpdate?.Invoke(CurrentCPUClockValue);
         }
 

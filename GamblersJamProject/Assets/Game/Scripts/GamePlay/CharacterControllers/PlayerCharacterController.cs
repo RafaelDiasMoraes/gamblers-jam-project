@@ -144,6 +144,16 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         Debug.Log("Player Death");
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Chest"))
+        {
+            characterController.UpdateMovement(Vector3.zero);
+            ItemDropManager.Instance.RequestDrop();
+            Destroy(other.gameObject);
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -160,7 +170,6 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         var direction = _playerInputManager.PlayerInputActions.Player.Move.ReadValue<Vector2>();
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
-        characterController.UpdateRotation();
         
         animator.SetBool(Run, direction.magnitude > 0);
         

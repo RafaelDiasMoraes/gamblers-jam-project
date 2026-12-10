@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
@@ -6,6 +5,7 @@ using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.UI;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class EnemyCharacterController : MonoBehaviour, IResetComponent
 {
@@ -40,6 +40,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     
     [SerializeField]
     private float distanceToAttack = 2;
+
+    [SerializeField] private float ChestDropChance = 0.01f;
+    [SerializeField] private GameObject chestDropPrefab;
     
     [SerializeField]
     private float DeathAnimationTime = 2;
@@ -118,7 +121,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnDeath()
     {
         StartCoroutine(DeathRoutine());
-
     }
 
     private IEnumerator DeathRoutine()
@@ -129,6 +131,13 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         yield return new WaitUntil(() => Time.time > nextTime && !GameplayManager.Instance.IsPaused);
         
         EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+
+        if (Random.Range(0f, 1f) <= ChestDropChance)
+        {
+            float chestRandomRotation = Random.Range(-35, 35);
+            Instantiate(chestDropPrefab, new Vector3(transform.position.x, 0, transform.position.z),
+                Quaternion.AngleAxis(chestRandomRotation, Vector3.up));
+        }
     }
     
     public void UpdateEnemyMovement(Vector3 targetPosition)
@@ -140,7 +149,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
-        characterController.UpdateRotation();
     }
 
     public Vector3 GetValidatedDirection(Vector3 direction)
