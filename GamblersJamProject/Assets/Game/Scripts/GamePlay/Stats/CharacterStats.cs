@@ -4,7 +4,6 @@ using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class CharacterStats : MonoBehaviour
 {
@@ -86,7 +85,7 @@ public class CharacterStats : MonoBehaviour
 
    private void OnCpuClockUpdate(int value)
    {
-      float speedModifier = value >= 5 ? (value - 5) / 8f : (value - 5) / 20f;
+      float speedModifier = value >= 5 ? (value - 5) / 8f : (value - 5) / 10f;
       baseSpeed = _originalBaseSpeed * (1 + speedModifier);
       baseAttackSpeed = _originalAttackSpeed * (1 + speedModifier);
       HandleOnStatModified(StatsType.Speed);

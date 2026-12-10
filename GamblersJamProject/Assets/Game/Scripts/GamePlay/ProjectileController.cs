@@ -233,12 +233,13 @@ namespace Game.Scripts.GamePlay
             if (value < 5)
             {
                 _slowCpuSpeedUpdateModifier = GameTaskManager.Instance.CurrentCpuSpeedFrameTime;
+                _cpuSpeedProjectileSpeedModifier = GameTaskManager.Instance.CurrentCpuSpeedCoefficient / 2;
             }
             else
             {
                 _slowCpuSpeedUpdateModifier = 1;
+                _cpuSpeedProjectileSpeedModifier = GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
             }
-            _cpuSpeedProjectileSpeedModifier = GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
         }
     }
 }

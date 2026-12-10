@@ -20,7 +20,7 @@ namespace Game.Scripts.GamePlay.Managers
       }
    }
 
-   public class EnemiesManager : MonoBehaviour
+   public class EnemiesManager : MonoBehaviour, IResetComponent
    {
       public static EnemiesManager Instance;
 
@@ -103,10 +103,10 @@ namespace Game.Scripts.GamePlay.Managers
                float overclockTimeModifier = GameTaskManager.Instance.CurrentCPUClockValue > 5
                   ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
                   : 1f;
-               enemyWave.NextTimeToSpawn -= overclockTimeModifier;
-               if (enemyWave.NextTimeToSpawn <= 0)
+               enemyWave.NextTimeToSpawn += overclockTimeModifier;
+               if (enemyWave.NextTimeToSpawn >= enemyWave.WaveData.delayToSpawn)
                {
-                  enemyWave.NextTimeToSpawn = enemyWave.WaveData.delayToSpawn;
+                  enemyWave.NextTimeToSpawn = 0;
          
                   for (int i = 0; i < enemyWave.WaveData.spawnSize; i++)
                   {
@@ -188,6 +188,11 @@ namespace Game.Scripts.GamePlay.Managers
          }
 
          return points;
+      }
+
+      public void Reset()
+      {
+         Initialize();
       }
    }
 }
