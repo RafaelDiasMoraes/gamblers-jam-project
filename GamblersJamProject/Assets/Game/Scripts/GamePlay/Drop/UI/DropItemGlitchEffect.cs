@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,34 +9,71 @@ namespace Game.Scripts.GamePlay.Drop.UI
     public class DropItemGlitchEffect:MonoBehaviour
     {
         private static readonly int GlitchDriftAmount = Shader.PropertyToID("_GlitchDriftAmount");
+        private static readonly int CustomSeed = Shader.PropertyToID("_CustomSeed");
         [SerializeField] private Image[] imageElements;
         [SerializeField] private TextMeshProUGUI[] textElements;
         [SerializeField] private Material glitchMaterial, textMeshProMaterial;
         [SerializeField] private float glitchDriftImageAmount,  glitchDriftTextAmount;
-        private Material _glitchImageMaterial;
-        private Material _glitchTextMaterial;
-        private void Awake()
+        private readonly Dictionary<Image, Material> _originalImageMaterials = new ();
+        private readonly Dictionary<TextMeshProUGUI, Material> _originalTextMaterials = new ();
+        
+
+        public void ApplyGlitchEffect()
         {
-            _glitchImageMaterial = new (glitchMaterial);
-            _glitchTextMaterial = new (textMeshProMaterial);
-            foreach (var image in imageElements)
+            foreach (Image image in imageElements)
             {
-                image.material = _glitchImageMaterial;
+                _originalImageMaterials.TryAdd(image, image.material);
+                image.material =  new (glitchMaterial);
+                image.material.SetFloat(GlitchDriftAmount,  glitchDriftImageAmount);
+                image.material.SetFloat(CustomSeed, UnityEngine.Random.Range(0, 1000f));
             }
 
-            foreach (var dropItem in textElements)
+            foreach (TextMeshProUGUI textElement in textElements)
             {
-                dropItem.fontSharedMaterial = _glitchTextMaterial;
+                _originalTextMaterials.TryAdd(textElement, textElement.fontMaterial);
+                Material material =  new (textMeshProMaterial);
+                material.SetFloat(CustomSeed, UnityEngine.Random.Range(0, 1000f));
+                material.SetFloat(GlitchDriftAmount,  glitchDriftImageAmount);
+                textElement.fontSharedMaterial = material;
+
+            }
+        }
+
+        private void OnDestroy()
+        {
+            RemoveGlitchEffect();
+        }
+
+        public void RemoveGlitchEffect()
+        {
+            foreach (KeyValuePair<Image, Material> originalMaterial in _originalImageMaterials)
+            {
+                Material oldMaterial = originalMaterial.Key.material;
+                originalMaterial.Key.material = originalMaterial.Value;
+                Destroy(oldMaterial);
             }
 
-            UpdateGlitchAmount();
+            foreach (KeyValuePair<TextMeshProUGUI, Material> originalText in _originalTextMaterials)
+            {
+                Material oldMaterial =  originalText.Key.fontSharedMaterial;
+                originalText.Key.fontSharedMaterial = originalText.Value;
+                Destroy(oldMaterial);
+            }
+            _originalImageMaterials.Clear();
+            _originalTextMaterials.Clear();
         }
 
         [ContextMenu("UpdateGlitchAmount")]
         public void UpdateGlitchAmount()
         {
-            _glitchImageMaterial.SetFloat(GlitchDriftAmount,  glitchDriftImageAmount);
-            _glitchTextMaterial.SetFloat(GlitchDriftAmount,   glitchDriftTextAmount);
+            foreach (Image image in _originalImageMaterials.Keys)
+            {
+                image.material.SetFloat(GlitchDriftAmount,  glitchDriftImageAmount);
+            }
+            foreach (TextMeshProUGUI originalText in _originalTextMaterials.Keys)
+            {
+                originalText.fontSharedMaterial.SetFloat(GlitchDriftAmount,  glitchDriftImageAmount);
+            }
         }
     }
 }

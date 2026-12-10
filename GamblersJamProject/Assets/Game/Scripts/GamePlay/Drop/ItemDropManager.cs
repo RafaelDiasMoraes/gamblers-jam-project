@@ -10,10 +10,12 @@ using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Items;
 using Game.Scripts.GamePlay.Items.DescriptionGenerator;
 using Game.Scripts.GamePlay.Items.PassiveItems;
+using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = System.Random;
 
 namespace Game.Scripts.GamePlay.Drop
 {
@@ -21,6 +23,10 @@ namespace Game.Scripts.GamePlay.Drop
     {
         [SerializeField] 
         private ItemDropUI itemDropUI;
+        [SerializeField]
+        private Sprite[] glitchedItemSprites;
+        [SerializeField] 
+        private string[] glitchedNames;
         [SerializeField] 
         private PlayerCharacterController playerCharacterController;
 
@@ -68,15 +74,19 @@ namespace Game.Scripts.GamePlay.Drop
         private async UniTask DoDrop(CancellationToken token = default)
         {
             _isDropping = true;
-            BaseItemData[] droppableItems = ItemDataBase.Instance.Items;
+            BaseItemData[] allItems = ItemDataBase.Instance.Items;
             IReadOnlyCollection<IItem> currentWeapons = playerCharacterController.Inventory.Weapons;
             IReadOnlyCollection<IItem> currentPassiveItems = playerCharacterController.Inventory.PassiveItems;
             int maxItemCount = playerCharacterController.Inventory.MaxItemCount;
             bool maxWeaponEquipped = currentWeapons.Count >= maxItemCount;
             bool maxPassiveEquipped = currentPassiveItems.Count >= maxItemCount;
             List<DropItem> tempDropItems = new ();
-            foreach (BaseItemData droppableItem in droppableItems)
+            foreach (BaseItemData droppableItem in allItems)
             {
+                if (!droppableItem.isDroppable)
+                {
+                    continue;
+                }
                 Sprite dropItemSprite = await SpriteProvider.Instance.RequestSprite(droppableItem.itemPath, token);
                 if (token.IsCancellationRequested)
                 {
@@ -101,7 +111,6 @@ namespace Game.Scripts.GamePlay.Drop
                             {
                                 tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level,dropDescription));
                             }
-                        
                         }
                         else if ((isNewItem || !itemInInventory.IsMaxLevel) && nextItemWeaponLevelData != null )
                         {
@@ -154,19 +163,42 @@ namespace Game.Scripts.GamePlay.Drop
                 tempDropItems.RemoveAt(randomIndex);
             }
 
-            Time.timeScale = 0;
+            if (resultDropItems.Count == 0)
+            {
+                resultDropItems.AddRange(CreateGlitchedItems(max));
+            }
+            
+
+            GameplayManager.Instance.IsPaused = true;
             itemDropUI.Populate(resultDropItems, OnItemChosen);
             itemDropUI.Open().ToUniTask(cancellationToken: token).Forget();
         }
 
-        private void OnItemChosen(string itemName)
+        private void OnItemChosen(DropItem dropItem)
         {
-            itemDropUI.Close().ToUniTask().Forget();
+            OnItemChosenAsync(dropItem, destroyCancellationToken).Forget();
+        }
+
+        private async UniTask OnItemChosenAsync(DropItem item, CancellationToken cancellationToken)
+        {
+            await itemDropUI.Close();
             _isDropping = false;
-            Time.timeScale = 1;
-            if (!ItemDataBase.Instance.ItemData.TryGetValue(itemName, out BaseItemData itemData))
+            if (cancellationToken.IsCancellationRequested)
             {
-                Debug.LogWarning($"Failed to find Item: {itemName} at ItemDataBase");
+                return;
+            }
+            
+            if (item.IsGlitched)
+            {
+                DropItem.GlitchEffect glitchEffect = item.GlitchedEffect;
+                playerCharacterController.CharacterStats.StatModifierManager.AddStat(glitchEffect.StatsType,
+                    glitchEffect.Value, glitchEffect.ModifierType);
+                return;
+            }
+            GameplayManager.Instance.IsPaused = false;
+            if (!ItemDataBase.Instance.ItemData.TryGetValue(item.ItemName, out BaseItemData itemData))
+            {
+                Debug.LogWarning($"Failed to find Item: {item.ItemName} at ItemDataBase");
                 return;
             }
 
@@ -179,9 +211,38 @@ namespace Game.Scripts.GamePlay.Drop
                     playerCharacterController.Inventory.AddPassiveItem(passiveItemData);
                     break;
                 default:
-                    Debug.LogWarning($"Item type is not defined: {itemName}");
+                    Debug.LogWarning($"Item type is not defined: {item.ItemName}");
                     break;
             }
+        }
+
+        private DropItem[] CreateGlitchedItems(int amount)
+        {
+            DropItem[] glitchedItems = new DropItem[amount];
+            List<Sprite> spriteOptions = new (glitchedItemSprites);
+            List<string> nameOptions = new(glitchedNames);
+            List<StatsType> allStatsType = ((StatsType[])Enum.GetValues(typeof(StatsType))).ToList();
+            ModifierType baseGlitchModifierType = ModifierType.BasePercent;
+            for (int i = 0; i < amount; i++)
+            {
+                int randomSpriteIndex = UnityEngine.Random.Range(0, spriteOptions.Count);
+                int randomStatIndex = UnityEngine.Random.Range(0, allStatsType.Count);
+                int randomNameIndex = UnityEngine.Random.Range(0, nameOptions.Count);
+                float randomValue = UnityEngine.Random.Range(1, 21)/100f;
+                Sprite randomSprite = spriteOptions[randomSpriteIndex];
+                string randomName = nameOptions[randomNameIndex];
+                StatsType randomEffect = allStatsType[randomStatIndex];
+                DropItem.GlitchEffect glitchEffect = new (randomEffect, baseGlitchModifierType, randomValue);
+                string glitchedDescription =
+                    ItemDescriptionGeneratorUtils.GetSinglePassiveItemEffectData(randomEffect, randomValue, baseGlitchModifierType,
+                        0);
+                glitchedItems[i] = new DropItem(randomName, randomSprite, 0, glitchedDescription, glitchEffect:glitchEffect );
+                spriteOptions.RemoveAt(randomSpriteIndex);
+                allStatsType.RemoveAt(randomStatIndex);
+                nameOptions.RemoveAt(randomNameIndex);
+            }
+
+            return glitchedItems;
         }
         
     }

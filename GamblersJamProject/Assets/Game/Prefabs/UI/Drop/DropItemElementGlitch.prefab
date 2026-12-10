@@ -326,6 +326,7 @@ MonoBehaviour:
   descriptionText: {fileID: 6223448312197262109}
   iconImage: {fileID: 6352575720328589256}
   chooseButton: {fileID: 6428688000777391206}
+  glitchEffect: {fileID: 7578902503316081763}
 --- !u!114 &7578902503316081763
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,9 +348,9 @@ MonoBehaviour:
   - {fileID: 6223448312197262109}
   - {fileID: 2442826649743844992}
   glitchMaterial: {fileID: 2100000, guid: b887547d510260249a848a423a73453c, type: 2}
-  textMeshProMaterial: {fileID: 2100000, guid: 547f7448ee671d543982865fd793662f, type: 2}
+  textMeshProMaterial: {fileID: 2100000, guid: fb9d7706840f0d5468e60a9317e47c99, type: 2}
   glitchDriftImageAmount: 0.2
-  glitchDriftTextAmount: 0.01
+  glitchDriftTextAmount: 1
 --- !u!114 &4470956167289742272
 MonoBehaviour:
   m_ObjectHideFlags: 0

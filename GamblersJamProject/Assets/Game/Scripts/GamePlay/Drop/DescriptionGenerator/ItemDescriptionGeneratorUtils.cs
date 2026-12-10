@@ -45,10 +45,16 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
 
         public static string GetSinglePassiveItemEffectData(PassiveItemEffectDataValues data)
         {
-            string effectModifier = data.effectParam > 0 ? "Gain" : "Lose";
-            string modifierText = GetEffectModifierText(data.modifierType, data.effectParam, IsPercentageValue(data.effect.effectStatsType));
-            string durationText = data.durationInSeconds > 0 ? $" for {data.durationInSeconds} seconds" : string.Empty;
-            return string.Format(GetPassiveItemEffectFormatText(data.effect.effectStatsType), effectModifier, modifierText, durationText);
+            return GetSinglePassiveItemEffectData(data.effect.effectStatsType, data.effectParam, data.modifierType,
+                data.durationInSeconds);
+        }
+
+        public static string GetSinglePassiveItemEffectData(StatsType effectType, float effectParam, ModifierType effectModifierType, float duration)
+        {
+            string effectModifier = effectParam > 0 ? "Gain" : "Lose";
+            string modifierText = GetEffectModifierText(effectModifierType, effectParam, IsPercentageValue(effectType));
+            string durationText = duration > 0 ? $" for {duration} seconds" : string.Empty;
+            return string.Format(GetPassiveItemEffectFormatText(effectType), effectModifier, modifierText, durationText);
         }
 
         private static bool IsPercentageValue(StatsType statsType)
@@ -126,7 +132,7 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
         private static string GetEffectModifierText(ModifierType modifierType, float value, bool isPercent = false)
         {
             value = Math.Abs(value);
-            string valueToText = isPercent || modifierType == ModifierType.BasePercent ? Math.Abs(value).ToString("P0", CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);
+            string valueToText = isPercent || modifierType == ModifierType.BasePercent ? Math.Abs(value).ToString("0%", CultureInfo.InvariantCulture) : value.ToString(CultureInfo.InvariantCulture);
             return modifierType switch
             {
                 ModifierType.Flat => $"{valueToText}",

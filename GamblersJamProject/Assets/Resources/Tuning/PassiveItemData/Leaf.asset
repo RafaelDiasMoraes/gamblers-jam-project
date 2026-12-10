@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
   itemName: Swift Leaf
   itemPath: Temp/InventoryIcons/item_leaf
+  isDroppable: 1
   effectTriggersPerLevel:
   - {fileID: 11400000, guid: f26dc5d429c72c9419d3034267a341c5, type: 2}

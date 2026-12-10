@@ -12,6 +12,7 @@ namespace Game.Scripts.GamePlay.Drop.UI
         [SerializeField] private TextMeshProUGUI descriptionText;
         [SerializeField] private Image iconImage;
         [SerializeField] private Button chooseButton;
+        [SerializeField] private DropItemGlitchEffect glitchEffect;
 
         private Action _onChoose;
 
@@ -26,12 +27,20 @@ namespace Game.Scripts.GamePlay.Drop.UI
             _onChoose = null;
         }
 
-        public void SetData(DropItem dropItem, Action onChoose)
+        public void SetData(DropItem dropItem, Action onChoose, bool isGlitch = false)
         {
             nameText.text = dropItem.ItemName;
             descriptionText.text = dropItem.DropDescription;
             iconImage.sprite = dropItem.Sprite;
             _onChoose = onChoose;
+            if (isGlitch)
+            {
+                glitchEffect.ApplyGlitchEffect();
+            }
+            else
+            {
+                glitchEffect.RemoveGlitchEffect();
+            }
         }
     }
 }

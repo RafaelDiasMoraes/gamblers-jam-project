@@ -14,8 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: Weapon Green
   itemPath: Temp/InventoryIcons/weapon_axe_green
-  cooldown: 2
-  baseMultishot: 1
-  spreadType: 1
+  isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: 9bc16b1a101faae409ee8a302910736e, type: 2}

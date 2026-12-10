@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
   itemName: Red Gem
   itemPath: Temp/InventoryIcons/item_red_gem
+  isDroppable: 1
   effectTriggersPerLevel:
   - {fileID: 11400000, guid: bdd6dfb6247976a478353bb11f11ee46, type: 2}
   - {fileID: 11400000, guid: 5d751ea774d1c104fb27642f744faec5, type: 2}

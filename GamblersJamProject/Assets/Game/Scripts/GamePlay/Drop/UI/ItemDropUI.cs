@@ -11,7 +11,7 @@ namespace Game.Scripts.GamePlay.Drop.UI
         [SerializeField] 
         private DropItemElement[] dropItemElements;
         
-        public void Populate(List<DropItem> dropItems, Action<string> onChoose)
+        public void Populate(List<DropItem> dropItems, Action<DropItem> onChoose)
         {
             foreach (DropItemElement dropItemElement in dropItemElements)
             {
@@ -21,7 +21,7 @@ namespace Game.Scripts.GamePlay.Drop.UI
             for (int i = 0; i < count; i++)
             {
                 DropItem dropItem = dropItems[i];
-                dropItemElements[i].SetData(dropItem, () => onChoose?.Invoke(dropItem.ItemName));
+                dropItemElements[i].SetData(dropItem, () => onChoose?.Invoke(dropItem), i == 3 || dropItem.IsGlitched);
                 dropItemElements[i].gameObject.SetActive(true);
             }
         }

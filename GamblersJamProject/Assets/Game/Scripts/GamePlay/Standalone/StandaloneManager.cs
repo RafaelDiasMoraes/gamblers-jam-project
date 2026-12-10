@@ -1,9 +1,10 @@
 ﻿using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Game.Scripts.GamePlay.Standalone
 {
-    public class StandaloneDisabler : MonoBehaviour
+    public class StandaloneManager : MonoBehaviour
     {
         [SerializeField]
         private MonoBehaviour[] monoBehavioursToDisable;
@@ -18,6 +19,17 @@ namespace Game.Scripts.GamePlay.Standalone
             {
                 monoBehaviour.enabled = false;
             }
+        }
+
+        private void Start()
+        {
+            LateStart().Forget();
+        }
+        
+        private async UniTask LateStart()
+        {
+            await UniTask.WaitForEndOfFrame();
+            GameplayManager.Instance.ResetGame(true);
         }
     }
 }

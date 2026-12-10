@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 8365568097617875119}
   - component: {fileID: 7144170944578464483}
   - component: {fileID: 7201090248538833023}
+  - component: {fileID: 3557089560210506159}
   m_Layer: 0
   m_Name: StandaloneGameplay
   m_TagString: Untagged
@@ -88,6 +89,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.TaskManager.GameTaskManager
   clockAmount: 11
+  cpuSpeedCoefficients:
+  - 16
+  - 8
+  - 4
+  - 2
+  - 1.44
+  - 1
+  - 1.05
+  - 1.1
+  - 1.2
+  - 1.4
+  - 1.8
+  - 2.6
 --- !u!114 &8077721382989879212
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,3 +173,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Standalone.StandaloneDisabler
   monoBehavioursToDisable: []
+--- !u!114 &3557089560210506159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9134914264809660683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ced98720ceed48fabf83020e7a8c237a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.UnscaledShaderTime

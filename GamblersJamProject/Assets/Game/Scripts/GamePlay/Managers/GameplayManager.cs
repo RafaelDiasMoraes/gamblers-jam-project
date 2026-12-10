@@ -17,7 +17,14 @@ public class GameplayManager : MonoBehaviour
     
     public int Stage { get; private set; }
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
-    public bool IsPaused { get; private set; } = false;
+
+    public bool IsPaused
+    {
+        get => _pauseCount > 0; 
+        set => _pauseCount = value ? _pauseCount + 1 : Mathf.Max(_pauseCount -1, 0);
+    }
+
+    private int _pauseCount = 0;
 
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
@@ -29,7 +36,7 @@ public class GameplayManager : MonoBehaviour
     public void Initialize()
     {
         SoundManager.Instance.PlayMusic();
-        Reset();
+        ResetGame();
     }
 
     private IEnumerator InitializationRoutine()
@@ -44,7 +51,7 @@ public class GameplayManager : MonoBehaviour
         _isInitialized = true;
     }
 
-    public void Reset()
+    public void ResetGame(bool skipInitializationRoutine = false)
     {
         Stage = 0;
         StageTimerCount = 0;
@@ -53,6 +60,13 @@ public class GameplayManager : MonoBehaviour
        foreach (var reset in resetComponents)
        {
            reset?.Reset();
+       }
+
+       if (skipInitializationRoutine)
+       {
+           IsPaused = false;
+           _isInitialized = true;
+           return;
        }
 
        StartCoroutine(InitializationRoutine());

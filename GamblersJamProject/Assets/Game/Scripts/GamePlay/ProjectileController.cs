@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.TaskManager;
@@ -86,7 +87,7 @@ namespace Game.Scripts.GamePlay
             _remainingCollisions = projectileData.pierceValue;
             _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
             OnCpuClockUpdate(GameTaskManager.Instance.CurrentCPUClockValue);
-            ProjectileAutoDestroyTask(projectileData.duration).Forget();
+            ProjectileAutoDestroyTask(projectileData.duration, destroyCancellationToken).Forget();
         }
 
         public void AddIgnoreCollision(string objectId, float timeSeconds = float.MaxValue)
@@ -94,7 +95,7 @@ namespace Game.Scripts.GamePlay
             _collisionIgnoreList.Add(objectId, timeSeconds);
         }
 
-        private async UniTaskVoid ProjectileAutoDestroyTask(float duration)
+        private async UniTaskVoid ProjectileAutoDestroyTask(float duration, CancellationToken token)
         {
             try
             {
@@ -104,7 +105,18 @@ namespace Game.Scripts.GamePlay
                     triggerOnHit = false;
                     duration = 10f;
                 }
-                await UniTask.WaitForSeconds(duration, cancellationToken: destroyCancellationToken);
+
+                while (duration > 0)
+                {
+                    if (GameplayManager.Instance.IsPaused)
+                    {
+                        await UniTask.Yield();
+                        continue;
+                    }
+                    duration -= Time.unscaledDeltaTime;
+                    await UniTask.Yield();
+                    token.ThrowIfCancellationRequested();
+                }
                 if (triggerOnHit)
                 {
                     OnHit(gameObject);

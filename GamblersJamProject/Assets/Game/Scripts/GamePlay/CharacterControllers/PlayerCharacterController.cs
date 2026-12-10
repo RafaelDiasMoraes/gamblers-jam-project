@@ -49,7 +49,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     
     [SerializeField] private PassiveItemData startingPassiveItem;
     
-    private CancellationTokenSource  projectileCancelationToken;
+    private CancellationTokenSource  _projectileCancelationToken = new CancellationTokenSource();
     public CharacterStats CharacterStats => stats;
     public PlayerInventory Inventory => inventory;
 
@@ -60,8 +60,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     {
         position = transform.position;
         rotation = transform.rotation;
-
-        projectileCancelationToken = new CancellationTokenSource();
+        
         
         stats.OnDeath += OnDeath;
         stats.OnHealthChange += OnHealthChange;
@@ -80,9 +79,9 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
     public void Reset()
     {
-        projectileCancelationToken.Cancel();
+        _projectileCancelationToken?.Cancel();
         
-        projectileCancelationToken = new CancellationTokenSource();
+        _projectileCancelationToken = new CancellationTokenSource();
         stats.Initialize();
         characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
         
@@ -205,10 +204,10 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
                     var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
                     
                     await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint.position, hitPoint,
-                        weaponCurrentLevelData, cancellationToken: projectileCancelationToken.Token);
+                        weaponCurrentLevelData, cancellationToken: _projectileCancelationToken.Token);
                     
                     await UniTask.Delay(ProjectileUtility.MultipleProjectileFireIntervalMs,
-                        cancellationToken: projectileCancelationToken.Token);
+                        cancellationToken: _projectileCancelationToken.Token);
                 }
             }
         }
@@ -236,6 +235,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     
     private void HandleTestDrop(InputAction.CallbackContext callbackContext)
     {
+        ItemDropManager.Instance.RequestDrop();
         ItemDropManager.Instance.RequestDrop();
     }
     
