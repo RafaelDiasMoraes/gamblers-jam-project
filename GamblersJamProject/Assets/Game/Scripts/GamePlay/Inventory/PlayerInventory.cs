@@ -33,13 +33,10 @@ namespace Game.Scripts.GamePlay.Inventory
 
         private void Awake()
         {
-            if (!intClockMap.ClockIntMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
-            {
-                throw new ArgumentOutOfRangeException("Inventory Clock Value: " + GameTaskManager.Instance.CurrentMemoryClockValue);
-            }
+            int value = intClockMap.ClockIntMap[GameTaskManager.Instance.CurrentMemoryClockValue];
             _maxItemCount = value;
             GameTaskManager.Instance.OnMemoryClockUpdate += HandleOnMemoryClockUpdate;
-            playerInventoryUI.Initialize(intClockMap.ClockIntMap.Values.ToList()[^1]);
+            playerInventoryUI.Initialize(intClockMap.ClockIntMap[^1]);
             playerInventoryUI.PopulateWeapons(Weapons, _maxItemCount);
             playerInventoryUI.PopulatePassiveItems(PassiveItems, _maxItemCount);
         }
@@ -76,6 +73,10 @@ namespace Game.Scripts.GamePlay.Inventory
             {
                 var newWeapon = new WeaponItem(weapon);
                 _weapons.Add(weapon.itemName, newWeapon);
+                if (_maxItemCount > intClockMap.ClockIntMap[5])
+                {
+                    GameplayManager.Instance.AddGlitchScore(intClockMap.ClockIntMap[GameTaskManager.Instance.CurrentMemoryClockValue] * 10);
+                }
             }
             UpdateUI();
         }
@@ -103,10 +104,7 @@ namespace Game.Scripts.GamePlay.Inventory
         
         private void HandleOnMemoryClockUpdate(int newValue)
         {
-            if (!intClockMap.ClockIntMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int value))
-            {
-                throw new ArgumentOutOfRangeException("Inventory Clock Value: " + GameTaskManager.Instance.CurrentMemoryClockValue);
-            }
+            int value = intClockMap.ClockIntMap[newValue];
 
             if (_maxItemCount == value)
             {

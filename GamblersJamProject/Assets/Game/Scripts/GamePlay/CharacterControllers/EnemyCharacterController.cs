@@ -48,8 +48,13 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField]
     private float DeathAnimationTime = 2;
 
+    [SerializeField] private Material glitchedMaterial;
+    [SerializeField] private WeaponData glitchedWeaponData;
+
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
+    private Material _originalMaterial;
+    private bool _isGlitched;
 
     public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
     {

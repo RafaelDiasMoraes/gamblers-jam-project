@@ -148,11 +148,7 @@ namespace Game.Scripts.GamePlay.Drop
                 }
             }
 
-            if (!memoryClockMap.ClockIntMap.TryGetValue(GameTaskManager.Instance.CurrentMemoryClockValue, out int max))
-            {
-                _isDropping = false;
-                return;
-            }
+            int max = memoryClockMap.ClockIntMap[GameTaskManager.Instance.CurrentMemoryClockValue];
             List<DropItem> resultDropItems = new ();
             int count = Mathf.Min(max, tempDropItems.Count);
             for (int i = 0; i < count; i++)
@@ -191,6 +187,7 @@ namespace Game.Scripts.GamePlay.Drop
             
             if (item.IsGlitched)
             {
+                GameplayManager.Instance.AddGlitchScore(100);
                 DropItem.GlitchEffect glitchEffect = item.GlitchedEffect;
                 playerCharacterController.CharacterStats.StatModifierManager.AddStat(glitchEffect.StatsType,
                     glitchEffect.Value, glitchEffect.ModifierType);

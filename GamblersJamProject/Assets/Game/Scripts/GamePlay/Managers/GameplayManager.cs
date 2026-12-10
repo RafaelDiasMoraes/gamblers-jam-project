@@ -13,6 +13,8 @@ public class GameplayManager : MonoBehaviour
     private float DelayToIncrementStage = 30;
     [SerializeField]
     private float BossStageGameTimeMinutes = 900;
+    [SerializeField]
+    private float GlitchedBossScoreThreshold = 2500;
 
     public event Action<int> OnStageChanged;
 
@@ -20,7 +22,7 @@ public class GameplayManager : MonoBehaviour
     
     public int Stage { get; private set; }
     public bool BossStage => _totalGameTime >= BossStageGameTimeMinutes;
-    public bool GlitchedBossStage => _glitchedBossStageTime >= BossStageGameTimeMinutes * 2;
+    public bool GlitchedBossStage => _glitchedScore >= GlitchedBossScoreThreshold;
     public float TimeUntilBossStage => BossStageGameTimeMinutes - _totalGameTime;
     public float GlitchedTime => _totalGameTime - BossStageGameTimeMinutes;
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
@@ -34,7 +36,7 @@ public class GameplayManager : MonoBehaviour
     private int _pauseCount = 0;
 
     private float _totalGameTime = 0;
-    private float _glitchedBossStageTime = 0;
+    private float _glitchedScore = 0;
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
     private void Awake()
@@ -65,7 +67,7 @@ public class GameplayManager : MonoBehaviour
         Stage = 0;
         StageTimerCount = 0;
         _totalGameTime = 0;
-        _glitchedBossStageTime = 0;
+        _glitchedScore = 0;
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
        foreach (var reset in resetComponents)
@@ -93,7 +95,7 @@ public class GameplayManager : MonoBehaviour
             ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
             : 1f;
         _totalGameTime += Time.deltaTime;
-        _glitchedBossStageTime += Time.deltaTime * overclockTimeModifier;
+        _glitchedScore += Time.deltaTime * overclockTimeModifier;
         StageTimerCount += Time.deltaTime * overclockTimeModifier;
         if (StageTimerCount >= DelayToIncrementStage)
         {
@@ -113,5 +115,10 @@ public class GameplayManager : MonoBehaviour
     public void TriggerOnEnemyTakeDamage(EnemyCharacterController enemyCharacterController)
     {
         OnEnemyTakeDamage?.Invoke(enemyCharacterController);
+    }
+
+    public void AddGlitchScore(int value)
+    {
+        _glitchedScore += value;
     }
 }
