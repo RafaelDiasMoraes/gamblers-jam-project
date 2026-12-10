@@ -25,49 +25,47 @@ namespace Game.Scripts.GamePlay.Inventory
             }
         }
         
-        public void PopulateWeapons(List<IItem> weapons, int currentMaxAmount)
+        public void PopulateWeapons(IReadOnlyCollection<IItem> weapons, int currentMaxAmount)
         {
             PopulateItems(weapons, currentMaxAmount, weaponItems);
         }
 
-        public void PopulatePassiveItems(List<IItem> passiveItemsData, int currentMaxAmount)
+        public void PopulatePassiveItems(IReadOnlyCollection<IItem> passiveItemsData, int currentMaxAmount)
         {
             PopulateItems(passiveItemsData, currentMaxAmount, passiveItems);
         }
 
-        private void PopulateItems(List<IItem> items, int currentMaxAmount, InventoryItem[] itemViewList)
+        private void PopulateItems(IReadOnlyCollection<IItem> items, int currentMaxAmount, InventoryItem[] itemViewList)
         {
-            for (int i = 0; i < itemViewList.Length; i++)
+            int i = 0;
+            foreach (var item in items)
             {
                 int index = i;
-                bool hasItem = items.Count > i;
                 bool hasSlot = currentMaxAmount > i;
-                if (hasItem)
+                SpriteProvider.Instance.RequestSpriteCallback(item.IconPath, sprite =>
                 {
-                    IItem itemData = items[index];
-                    SpriteProvider.Instance.RequestSpriteCallback(itemData.IconPath, sprite =>
-                    {
-                        itemViewList[index].SetItem(sprite, itemData.Name);
-                    });
+                    itemViewList[index].SetItem(sprite, item.CurrentLevel);
+                });
+                itemViewList[i].gameObject.SetActive(true);
+                if (!hasSlot)
+                {
+                    itemViewList[i].SetDisabledItem();
+                }
+                i++;
+            }
+
+            for (; i < itemViewList.Length; i++)
+            {
+                bool hasSlot = currentMaxAmount > i;
+                if (hasSlot)
+                {
                     itemViewList[i].gameObject.SetActive(true);
-                    if (!hasSlot)
-                    {
-                        itemViewList[i].SetDisabledItem();
-                    }
+                    itemViewList[i].SetEmptyItem();
                 }
                 else
                 {
-                    if (hasSlot)
-                    {
-                        itemViewList[i].gameObject.SetActive(true);
-                        itemViewList[i].SetEmptyItem();
-                    }
-                    else
-                    {
-                        itemViewList[i].gameObject.SetActive(false);
-                    }
+                    itemViewList[i].gameObject.SetActive(false);
                 }
-                
             }
         }
     }

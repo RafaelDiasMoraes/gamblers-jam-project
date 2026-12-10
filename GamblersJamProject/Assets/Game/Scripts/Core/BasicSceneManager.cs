@@ -16,10 +16,7 @@ public class BasicSceneManager : MonoBehaviour
 
    private IEnumerator LoadScene()
    {
-      // TEMP-FIX
-      // The UI have a concurrency issue | The LoadScene is started from the Start method, and the
-      // UI's register themselves also in the Start method
-      yield return new WaitForSecondsRealtime(1f);
+      yield return new WaitForEndOfFrame();
       
       var initialTime = Time.time;
       

@@ -15,13 +15,13 @@ namespace Game.Scripts.GamePlay.Inventory
         [SerializeField]
         private IntClockMap intClockMap;
         
-        private readonly List<IItem> _weapons = new ();
-        private readonly List<IItem> _passiveItems = new ();
+        private readonly Dictionary<string, IItem> _weapons = new ();
+        private readonly Dictionary<string, IItem> _passiveItems = new ();
         private int _maxItemCount;
         private PlayerCharacterController _playerCharacterController;
         
-        public IReadOnlyCollection<IItem> Weapons => _weapons.AsReadOnly();
-        public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.AsReadOnly();
+        public IReadOnlyCollection<IItem> Weapons => _weapons.Values;
+        public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.Values;
         public int MaxItemCount => _maxItemCount;
 
 #if UNITY_EDITOR
@@ -40,8 +40,8 @@ namespace Game.Scripts.GamePlay.Inventory
             _maxItemCount = value;
             GameTaskManager.Instance.OnMemoryClockUpdate += HandleOnMemoryClockUpdate;
             playerInventoryUI.Initialize(intClockMap.ClockIntMap.Values.ToList()[^1]);
-            playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
-            playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
+            playerInventoryUI.PopulateWeapons(Weapons, _maxItemCount);
+            playerInventoryUI.PopulatePassiveItems(PassiveItems, _maxItemCount);
         }
 
         private void OnDestroy()
@@ -57,17 +57,8 @@ namespace Game.Scripts.GamePlay.Inventory
 
         public void Reset()
         {
-            for (int i = _weapons.Count - 1; i >= 0; i--)
-            {
-                _weapons.RemoveAt(i);
-                
-            }
-
-            for (int i = _passiveItems.Count - 1; i >= 0; i--)
-            {
-                _passiveItems.RemoveAt(i);
-            }
-  
+            _weapons.Clear();
+            _passiveItems.Clear();
         }
 
         public void AddWeapon(WeaponData weapon)
@@ -77,8 +68,15 @@ namespace Game.Scripts.GamePlay.Inventory
                 return;
             }
 
-            var newWeapon = new WeaponItem(weapon);
-            _weapons.Add(newWeapon);
+            if (_weapons.TryGetValue(weapon.itemName, out var item))
+            {
+                item.LevelUp();
+            }
+            else
+            {
+                var newWeapon = new WeaponItem(weapon);
+                _weapons.Add(weapon.itemName, newWeapon);
+            }
             UpdateUI();
         }
 
@@ -88,59 +86,20 @@ namespace Game.Scripts.GamePlay.Inventory
             {
                 return;
             }
-            PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
-            _passiveItems.Add(newPassiveItem);
-            newPassiveItem.ApplyEffects(_playerCharacterController);
+
+            if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
+            {
+                item.LevelUp();
+            }
+            else
+            {
+                PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
+                _passiveItems.Add(passiveItem.itemName, newPassiveItem);
+                newPassiveItem.ApplyEffects(_playerCharacterController);
+            }
+            
             UpdateUI();
         }
-
-        public void LevelUpItem(IItem item)
-        {
-            if (item is WeaponItem)
-            {
-                _weapons.Find(x => x == item)?.LevelUp();
-                return;
-            }
-
-            if (item is PassiveItem)
-            {
-                _passiveItems.Find(x => x == item)?.LevelUp();
-            }
-        }
-#if UNITY_EDITOR
-        [ContextMenu("Level Up Weapon")]
-        public void LevelUpWeaponDebug()
-        {
-            if (_currentWeaponIndexCountDebug >= _weapons.Count)
-            {
-                _currentPassiveIndexCountDebug = 0;
-                return;
-            }
-            IItem weapon = _weapons[_currentPassiveIndexCountDebug++];
-            Debug.Log($"Level Up Weapon {weapon} to {weapon.CurrentLevel + 1}");
-            LevelUpItem(weapon);
-            if (_currentWeaponIndexCountDebug >= _weapons.Count)
-            {
-                _currentPassiveIndexCountDebug = 0;
-            }
-        }
-        [ContextMenu("Level Up Passive Item")]
-        public void LevelUpPassiveItemDebug()
-        {
-            if (_currentPassiveIndexCountDebug >= _weapons.Count)
-            {
-                _currentPassiveIndexCountDebug = 0;
-                return;
-            }
-            IItem passiveItem = _passiveItems[_currentPassiveIndexCountDebug++];
-            Debug.Log($"Level Up Passive Item {passiveItem.Name} to {passiveItem.CurrentLevel + 1}");
-            LevelUpItem(passiveItem);
-            if (_currentWeaponIndexCountDebug >= _weapons.Count)
-            {
-                _currentPassiveIndexCountDebug = 0;
-            }
-        }
-        #endif
         
         private void HandleOnMemoryClockUpdate(int newValue)
         {
@@ -160,8 +119,8 @@ namespace Game.Scripts.GamePlay.Inventory
 
         private void UpdateUI()
         {
-            playerInventoryUI.PopulateWeapons(_weapons, _maxItemCount);
-            playerInventoryUI.PopulatePassiveItems(_passiveItems, _maxItemCount);
+            playerInventoryUI.PopulateWeapons(Weapons, _maxItemCount);
+            playerInventoryUI.PopulatePassiveItems(PassiveItems, _maxItemCount);
         }
         
     }

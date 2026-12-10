@@ -974,6 +974,7 @@ GameObject:
   - component: {fileID: 1497093540}
   - component: {fileID: 1497093543}
   - component: {fileID: 1497093544}
+  - component: {fileID: 1497093545}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1114,8 +1115,29 @@ MonoBehaviour:
   m_IsGlobal: 0
   priority: 0
   blendDistance: 0
-  weight: 1
+  weight: 0.191
   sharedProfile: {fileID: 11400000, guid: 23bf90e0cf9f65e4e92e8bc0318f5146, type: 2}
+--- !u!65 &1497093545
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497093539}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1703426896
 GameObject:
   m_ObjectHideFlags: 0
