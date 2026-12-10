@@ -9,14 +9,13 @@ namespace Game.Scripts.GamePlay.CharacterControllers
 {
     public class GameUIWrapper : MonoBehaviour
     {
-        [SerializeField] private CustomPlayerInputManager playerInputManager;
         [SerializeField] private GraphicRaycaster gameGraphicRaycaster;
         private GraphicRaycaster[] _graphicRaycasters;
 
         private void Start()
         {
             _graphicRaycasters = gameGraphicRaycaster.gameObject.GetComponentsInChildren<GraphicRaycaster>();
-            playerInputManager.PlayerInputActions.UI.Click.performed += HandleGameUI;
+            CustomPlayerInputManager.Instance.PlayerInputActions.UI.Click.performed += HandleGameUI;
         }
 
         private void HandleGameUI(InputAction.CallbackContext obj)

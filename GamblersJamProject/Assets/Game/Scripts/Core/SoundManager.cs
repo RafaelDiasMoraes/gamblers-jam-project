@@ -9,6 +9,9 @@ namespace Game.Scripts.Core
     {
         [SerializeField] private AudioClip music;
         [SerializeField] private bool playOnAwake = false;
+
+        private const string VolumeKey =  nameof(VolumeKey);
+        private const string MuteKey =  nameof(MuteKey);
        
         public static SoundManager Instance { get; private set; }
 
@@ -19,10 +22,19 @@ namespace Game.Scripts.Core
             {
                 _musicAudioSource.volume = value; 
                 _volume = value;
+                PlayerPrefs.SetFloat(VolumeKey, value);
             }
         }
         
-        public bool Mute { get => _musicAudioSource.mute; set => _musicAudioSource.mute = value; }
+        public bool Mute 
+        { 
+            get => _musicAudioSource.mute;
+            set
+            {
+                _musicAudioSource.mute = value;
+                PlayerPrefs.SetString(MuteKey, value.ToString());
+            }
+        }
 
         private AudioSource _musicAudioSource;
         private float _volume = 0.8f;
@@ -45,6 +57,16 @@ namespace Game.Scripts.Core
 
             _musicAudioSource = audioSource;
 
+            if (PlayerPrefs.HasKey(VolumeKey))
+            {
+                Volume = PlayerPrefs.GetFloat(VolumeKey);
+            }
+
+            if (PlayerPrefs.HasKey(MuteKey))
+            {
+                Mute = Boolean.Parse(PlayerPrefs.GetString(MuteKey));
+            }
+            
             if (playOnAwake)
             {
                 PlayMusic();

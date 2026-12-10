@@ -19,8 +19,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     private static readonly int Run = Animator.StringToHash("Run");
     private static readonly int CastSpell = Animator.StringToHash("CastSpell");
     private static readonly int CastAnimationSpeed = Animator.StringToHash("CastSpellAnimationSpeed");
-
-    [SerializeField] private CustomPlayerInputManager _playerInputManager;
+    
     [SerializeField] private Camera camera;
     [SerializeField] private GameplayHUD gameplayHUD;
     [SerializeField]
@@ -50,7 +49,6 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     
     [SerializeField] private PassiveItemData startingPassiveItem;
     
-    private PlayerInputActions _playerInputActions;
     private CancellationTokenSource  projectileCancelationToken;
     public CharacterStats CharacterStats => stats;
     public PlayerInventory Inventory => inventory;
@@ -62,8 +60,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     {
         position = transform.position;
         rotation = transform.rotation;
-        
-        _playerInputActions = _playerInputManager.PlayerInputActions;
+
         projectileCancelationToken = new CancellationTokenSource();
         
         stats.OnDeath += OnDeath;
@@ -73,9 +70,9 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         animatorEvents.OnAttack += OnAttack;
       
         //test events
-        _playerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
-        _playerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
-        _playerInputActions.Test.TestDrop.performed += HandleTestDrop;
+        CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
+        CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
+        CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
         
         Reset();
     }
@@ -115,11 +112,11 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
             stats = null;
         }
 
-        if (_playerInputActions != null)
+        if (CustomPlayerInputManager.Instance.PlayerInputActions != null)
         {
-            _playerInputActions.Test.TestIncreaseMaxHealth.performed -= TestIncreaseMaxHealth;
-            _playerInputActions.Test.TestDecreaseMaxHealth.performed -= TestDecreaseMaxHealth;
-            _playerInputActions.Test.TestDrop.performed -= HandleTestDrop;
+            CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed -= TestIncreaseMaxHealth;
+            CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed -= TestDecreaseMaxHealth;
+            CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed -= HandleTestDrop;
         }
         
     }
@@ -167,7 +164,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
             animator.enabled = true;
         }
         
-        var direction = _playerInputManager.PlayerInputActions.Player.Move.ReadValue<Vector2>();
+        var direction = CustomPlayerInputManager.Instance.PlayerInputActions.Player.Move.ReadValue<Vector2>();
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
         

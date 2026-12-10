@@ -27,4 +27,9 @@ public class BasicUIManager : MonoBehaviour
             return ui as T;
         return null;
     }
+
+    private void OnDestroy()
+    {
+        _uisMap.Clear();
+    }
 }

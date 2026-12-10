@@ -16,12 +16,17 @@ public class BasicSceneManager : MonoBehaviour
 
    private IEnumerator LoadScene()
    {
+      // TEMP-FIX
+      // The UI have a concurrency issue | The LoadScene is started from the Start method, and the
+      // UI's register themselves also in the Start method
+      yield return new WaitForSecondsRealtime(1f);
+      
       var initialTime = Time.time;
       
       var windowsBootingUI = BasicUIManager.Instance.GetUI<WindowsBootingUI>();
 
       var gamePlaySceneLoading = SceneManager.LoadSceneAsync("GamePlay", new LoadSceneParameters(LoadSceneMode.Additive));
-
+      
       var windowsUI = BasicUIManager.Instance.GetUI<WindowsUI>();
 
       yield return windowsUI.Open();
