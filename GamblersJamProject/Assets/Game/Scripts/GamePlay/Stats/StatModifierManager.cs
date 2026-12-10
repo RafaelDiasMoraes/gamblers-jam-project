@@ -8,13 +8,7 @@ namespace Game.Scripts.GamePlay.Stats
         public event Action<StatsType> OnStatModified;
         private Dictionary<StatsType, List<StatModifier>> _statsModifiers = new ();
         private readonly object _lock = new();
-
-        public void Reset()
-        {
-            _statsModifiers?.Clear();
-            OnStatModified = null;
-        }
-
+        
         public long AddStat(StatsType type, float value, ModifierType modifierType, long? utcEndTimeInTicks = null)
         {
             lock (_lock)

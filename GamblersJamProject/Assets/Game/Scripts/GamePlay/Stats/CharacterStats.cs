@@ -44,8 +44,8 @@ public class CharacterStats : MonoBehaviour
    private CancellationTokenSource _cancellationTokenSource = new ();
    public StatModifierManager StatModifierManager => _statModifierManager;
 
-   private float _originalBaseSpeed;
-   private float _originalAttackSpeed;
+   private float _speedClockModifier;
+   private float _attackSpeedClockModifier;
    private bool _glitchedStats;
 
    public bool isDead;
@@ -53,8 +53,6 @@ public class CharacterStats : MonoBehaviour
    public void Initialize(bool glitchedStats)
    {
       _glitchedStats = glitchedStats;
-      _statModifierManager = new StatModifierManager();
-      _statModifierManager.OnStatModified += HandleOnStatModified;
 
       UpdateHealthChangeEvent();
 
@@ -70,24 +68,31 @@ public class CharacterStats : MonoBehaviour
    
    public void Reset()
    {
-      _statModifierManager?.Reset();
-      float glitchModifier = _glitchedStats ? 1.5f : 1;
+      _statModifierManager = new StatModifierManager();
+      _statModifierManager.OnStatModified += HandleOnStatModified;
+      if (_glitchedStats)
+      {
+         _statModifierManager.AddStat(StatsType.Health, 1.5f, ModifierType.BasePercent);
+         _statModifierManager.AddStat(StatsType.Speed, 1.5f, ModifierType.BasePercent);
+         _statModifierManager.AddStat(StatsType.AttackSpeed, 1.5f, ModifierType.BasePercent);
+      }
       isDead = false;
       DamageTaken = 0;
-      _currentMaxHealthWithModifiers = baseHealth * glitchModifier;
+      _currentMaxHealthWithModifiers = baseHealth;
       CurrentHealthRegen = baseHealthRegen;
-      CurrentMaxSpeed = _originalBaseSpeed = baseSpeed * glitchModifier;
+      CurrentMaxSpeed = baseSpeed;
       CurrentPercentDamageModifier = basePercentDamageModifier;
       CurrentPercentCritChance = baseCritChance;
       CurrentCritDamageMultiplier = baseCritDamage;
-      CurrentAttackSpeed = _originalAttackSpeed = baseAttackSpeed * glitchModifier;
+      CurrentAttackSpeed = baseAttackSpeed;
+      OnCpuClockUpdate(GameTaskManager.Instance.CurrentCPUClockValue);
    }
 
    private void OnCpuClockUpdate(int value)
    {
       float speedModifier = value >= 5 ? (value - 5) / 8f : (value - 5) / 10f;
-      baseSpeed = _originalBaseSpeed * (1 + speedModifier);
-      baseAttackSpeed = _originalAttackSpeed * (1 + speedModifier);
+      _speedClockModifier = 1 + speedModifier;
+      _speedClockModifier = 1 + speedModifier;
       HandleOnStatModified(StatsType.Speed);
       HandleOnStatModified(StatsType.AttackSpeed);
    }
@@ -101,13 +106,12 @@ public class CharacterStats : MonoBehaviour
 
    private void HandleOnStatModified(StatsType statusType)
    {
-      float glitchModifier = _glitchedStats ? 1.25f : 1;
       switch (statusType)
       {
          case StatsType.Health:
          {
             float oldLife = _currentMaxHealthWithModifiers;
-            _currentMaxHealthWithModifiers = _statModifierManager.GetStatWithModifiers(StatsType.Health, baseHealth * glitchModifier);
+            _currentMaxHealthWithModifiers = _statModifierManager.GetStatWithModifiers(StatsType.Health, baseHealth);
             if (_currentMaxHealthWithModifiers <= 0)
             {
                Debug.LogWarning("MaxHealth is 0 or below");
@@ -130,7 +134,7 @@ public class CharacterStats : MonoBehaviour
          }
          case StatsType.Speed:
          {
-            CurrentMaxSpeed = _statModifierManager.GetStatWithModifiers(StatsType.Speed, baseSpeed * glitchModifier);
+            CurrentMaxSpeed = _statModifierManager.GetStatWithModifiers(StatsType.Speed, baseSpeed) * _speedClockModifier;
             OnSpeedChange?.Invoke(CurrentMaxSpeed);
             break;
          }
@@ -151,7 +155,7 @@ public class CharacterStats : MonoBehaviour
          }
          case StatsType.AttackSpeed:
          {
-            CurrentAttackSpeed = _statModifierManager.GetStatWithModifiers(StatsType.AttackSpeed, baseAttackSpeed * glitchModifier);
+            CurrentAttackSpeed = _statModifierManager.GetStatWithModifiers(StatsType.AttackSpeed, baseAttackSpeed) * _speedClockModifier;
             OnAttackSpeedChange?.Invoke(CurrentAttackSpeed);
             break;
          }
@@ -208,7 +212,7 @@ public class CharacterStats : MonoBehaviour
    {
       while (!token.IsCancellationRequested)
       {
-         _statModifierManager.RemoveTimeEndedEffects();
+         _statModifierManager?.RemoveTimeEndedEffects();
          await UniTask.DelayFrame(30, cancellationToken: token);
       }
    }
