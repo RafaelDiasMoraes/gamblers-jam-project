@@ -131,8 +131,6 @@ namespace Game.Scripts.GamePlay.Drop
                             : passiveItemData.effectTriggersPerLevel[level + 1];
                         string description = ItemDescriptionGeneratorUtils.GetComparativePassiveItemEffectTriggerDataText(
                             currentPassiveItemTriggerData, nextPassiveItemTriggerData);
-                        //view facing text
-                        level++;
                         if (maxPassiveEquipped)
                         {
                             if (!isNewItem && nextPassiveItemTriggerData != null)
