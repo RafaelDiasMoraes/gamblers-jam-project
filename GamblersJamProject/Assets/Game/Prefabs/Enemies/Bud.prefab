@@ -95,6 +95,7 @@ MonoBehaviour:
   distanceToAttack: 2
   ChestDropChance: 0.01
   chestDropPrefab: {fileID: 2252418841925893049, guid: c604660c6d36f31498f474cc13779d48, type: 3}
+  glitchedChestDropPrefab: {fileID: 2252418841925893049, guid: ef6b8e1cb781e134fb59f7616bbf8f89, type: 3}
   DeathAnimationTime: 2
   glitchedMaterial: {fileID: 2100000, guid: cffcb62d78799494988a06eca5923cac, type: 2}
   glitchedWeaponData: {fileID: 0}

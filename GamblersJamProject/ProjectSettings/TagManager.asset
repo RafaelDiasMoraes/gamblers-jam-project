@@ -7,6 +7,8 @@ TagManager:
   - PlayerProjectile
   - Enemy
   - Chest
+  - FxTemporaire
+  - ChestGlitched
   layers:
   - Default
   - TransparentFX

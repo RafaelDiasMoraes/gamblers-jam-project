@@ -196,8 +196,12 @@ public class CharacterStats : MonoBehaviour
    {
       while (!token.IsCancellationRequested)
       {
-         OnHeal(CurrentHealthRegen * Time.deltaTime);
          await UniTask.Yield(token);
+         if (CurrentHealthRegen >= 0)
+         {
+            continue;
+         }
+         OnHeal(CurrentHealthRegen * Time.deltaTime);
       }
    }
 

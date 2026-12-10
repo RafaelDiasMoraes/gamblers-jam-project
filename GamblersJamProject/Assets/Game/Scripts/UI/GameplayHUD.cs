@@ -13,6 +13,12 @@ namespace Game.Scripts.UI
   {
     [SerializeField]
     private Slider HealthSlider;
+
+    [SerializeField] private GameObject bossHealthRoot;
+    [SerializeField] private Slider bossHealthSlider;
+    [SerializeField] private TextMeshProUGUI bossHealthText;
+    [SerializeField] private Slider bossHealthSliderGlitched;
+    [SerializeField] private TextMeshProUGUI bossHealthTextGlitched;
   
     [SerializeField] private TextMeshProUGUI fakeFpsText;
     [SerializeField] private TextMeshProUGUI gameTimerText;
@@ -81,6 +87,32 @@ namespace Game.Scripts.UI
     {
       HealthSlider.maxValue = maxHealth;
       HealthSlider.value = current;
+    }
+
+    public void ToggleBossHud(bool bossHudEnabled)
+    {
+      bossHealthRoot.SetActive(bossHudEnabled);
+    }
+    
+    public void UpdateBossHealthSlider(float current, float maxHealth, bool useGlitch)
+    {
+      if (enabled)
+      {
+        if (useGlitch)
+        {
+          bossHealthSliderGlitched.value = current;
+          bossHealthSliderGlitched.maxValue = maxHealth;
+          bossHealthTextGlitched.text = $"{current:0000000}.{int.MaxValue / Random.Range(1, 10)}";
+        }
+        else
+        {
+          bossHealthSlider.value = current;
+          bossHealthSlider.maxValue = maxHealth;
+          bossHealthText.text = current.ToString("0");
+        }
+        bossHealthSlider.gameObject.SetActive(!useGlitch);
+        bossHealthSliderGlitched.gameObject.SetActive(useGlitch);
+      }
     }
   }
 }

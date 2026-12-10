@@ -34,6 +34,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private AnimatorEvents animatorEvents;
 
     [SerializeField] private SkinnedMeshRenderer meshRenderer;
+
+    [SerializeField] private bool isBossEnemy;
+    [SerializeField] private bool isGlitchedBossEnemy;
     
     [SerializeField] 
     private int Damage = 5;
@@ -46,6 +49,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField] private float ChestDropChance = 0.01f;
     [SerializeField] private GameObject chestDropPrefab;
+    [SerializeField] private GameObject glitchedChestDropPrefab;
     
     [SerializeField]
     private float DeathAnimationTime = 2;
@@ -53,6 +57,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField] private Material glitchedMaterial;
     [SerializeField] private WeaponData glitchedWeaponData;
 
+    private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
     private Material _originalMaterial;
@@ -68,6 +73,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         stats.OnDeath += OnDeath;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         stats.OnSpeedChange += OnSpeedChange;
+        stats.OnHealthChange += OnHealthChange;
         animatorEvents.OnAttack += OnAttack;
     }
 
@@ -77,11 +83,13 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         stats.OnDeath -= OnDeath;
         stats.OnAttackSpeedChange -= OnAttackSpeedChange;
         stats.OnSpeedChange -= OnSpeedChange;
+        stats.OnHealthChange -= OnHealthChange;
         animatorEvents.OnAttack -= OnAttack;
     }
 
     private void Start()
     {
+        _gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
         gameObject.SetActive(false);
     }
     public void Reset()
@@ -143,7 +151,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         if (Random.Range(0f, 1f) <= ChestDropChance)
         {
             float chestRandomRotation = Random.Range(-35, 35);
-            Instantiate(chestDropPrefab, new Vector3(transform.position.x, 0, transform.position.z),
+            var chestPrefab = _isGlitched ? glitchedChestDropPrefab : chestDropPrefab;
+            Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
                 Quaternion.AngleAxis(chestRandomRotation, Vector3.up));
         }
     }
@@ -207,6 +216,14 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     {
         characterController.SetMaxSpeed(current);
     }
+    
+    private void OnHealthChange(float current, float max)
+    {
+        if (isBossEnemy || isGlitchedBossEnemy)
+        {
+            _gameplayHUD.UpdateBossHealthSlider(current, max, isGlitchedBossEnemy);
+        }
+    }
 
     public void Spawn(Vector3 spawnPoint)
     {
@@ -223,6 +240,12 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         
         stats.Initialize(_isGlitched);
+        if (isBossEnemy || isGlitchedBossEnemy)
+        {
+            _gameplayHUD.ToggleBossHud(true);
+            _gameplayHUD.UpdateBossHealthSlider(stats.CurrentHealth, stats.CurrentMaxHealthWithModifiers,
+                isGlitchedBossEnemy);
+        }
         OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
         gameObject.SetActive(true);

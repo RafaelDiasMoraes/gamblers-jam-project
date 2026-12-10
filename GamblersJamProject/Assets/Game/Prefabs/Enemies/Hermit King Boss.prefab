@@ -129,6 +129,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 6780188001128917488}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: isBossEnemy
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: meshRenderer
       value: 
       objectReference: {fileID: 6780188001133025072}

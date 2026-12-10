@@ -97,6 +97,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         
         transform.position = position;
         transform.rotation = rotation;
+        
+        gameplayHUD.ToggleBossHud(false);
     }
     
     
@@ -144,10 +146,10 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Chest"))
+        if (other.CompareTag("Chest") || other.CompareTag("ChestGlitched"))
         {
             characterController.UpdateMovement(Vector3.zero);
-            ItemDropManager.Instance.RequestDrop();
+            ItemDropManager.Instance.RequestDrop(other.CompareTag("ChestGlitched"));
             Destroy(other.gameObject);
         }
     }
