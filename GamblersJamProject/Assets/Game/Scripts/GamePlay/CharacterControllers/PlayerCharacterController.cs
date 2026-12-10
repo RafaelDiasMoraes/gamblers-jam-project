@@ -78,6 +78,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         _playerInputActions.Test.TestDrop.performed += HandleTestDrop;
         
         Reset();
+        animator.SetBool(CastSpell, false);
     }
 
     public void Reset()
@@ -141,6 +142,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
     private void OnDeath()
     {
+        GameplayManager.Instance.OnPlayerDeath();
         Debug.Log("Player Death");
     }
 
