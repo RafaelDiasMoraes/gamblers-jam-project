@@ -13,7 +13,7 @@ public class CharacterStats : MonoBehaviour
    public event Action<float, float> OnHealthChange;
    public event Action<float> OnAttackSpeedChange;
    public event Action<float> OnSpeedChange;
-   public event Action<int> OnDamageTaken;
+   public event Action<float> OnDamageTaken;
    
    [SerializeField]
    private float baseHealth = 100;
@@ -159,7 +159,7 @@ public class CharacterStats : MonoBehaviour
       }
    }
 
-   public void TakeDamage(int damage)
+   public void TakeDamage(float damage)
    {
       if (isDead)
       {

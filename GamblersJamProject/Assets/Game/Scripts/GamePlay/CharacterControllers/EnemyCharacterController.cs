@@ -116,7 +116,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
     }
 
-    private void OnDamageTaken(int damage)
+    private void OnDamageTaken(float damage)
     {
         GameplayManager.Instance.TriggerOnEnemyTakeDamage(this);
         

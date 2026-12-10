@@ -2,18 +2,16 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Text;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels;
 using Game.Scripts.GamePlay.Stats;
 using UnityEngine;
 
-namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
+namespace Game.Scripts.GamePlay.Drop.DescriptionGenerator
 {
     public static class ItemDescriptionGeneratorUtils
     {
-        private static readonly string LoseColor = "#eb3d34";
-        private static readonly string GainColor = "#6beb34";
+
         public static string GetComparativePassiveItemEffectTriggerDataText(PassiveItemEffectTriggerData data1, PassiveItemEffectTriggerData data2)
         {
             if (data1 == null)
@@ -34,13 +32,13 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
                 effectsTexts.Add(GetComparePassiveItemEffectData(effectData1, effectData2));
             }
             return
-                $"{GetComparePassiveItemEffectTriggerText(data1.triggerType, data1.triggerParams, data2.triggerType, data2.triggerParams)} " +
+                $"{GetComparePassiveItemEffectTriggerText(data1.triggerType, data1.triggerParams, data2.triggerType, data2.triggerParams)}\n" +
                 $"{string.Join(Environment.NewLine, effectsTexts)}";
         }
         public static string GetSinglePassiveItemEffectTriggerDataText(PassiveItemEffectTriggerData data)
         {
             string[] effectsText = data.effects.Select(GetSinglePassiveItemEffectData).ToArray();
-            return $"{GetPassiveItemEffectTriggerText(data.triggerType, data.triggerParams)} {string.Join(Environment.NewLine, effectsText)}";
+            return $"{GetPassiveItemEffectTriggerText(data.triggerType, data.triggerParams)}\n {string.Join(Environment.NewLine, effectsText)}";
         }
 
         public static string GetSinglePassiveItemEffectData(PassiveItemEffectDataValues data)
@@ -67,17 +65,17 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
         {
             if (data1 == null)
             {
-                return $"<color={GainColor}>{GetSinglePassiveItemEffectData(data2)}";
+                return TextGeneratorUtils.GainText(GetSinglePassiveItemEffectData(data2));
             }
 
             if (data2 == null)
             {
-                return $"<color={LoseColor}>{GetSinglePassiveItemEffectData(data1)}";
+                return TextGeneratorUtils.LoseText(GetSinglePassiveItemEffectData(data1));
             }
             if (data1.effect.effectStatsType != data2.effect.effectStatsType)
             {
-                return $"<color={LoseColor}><s>{GetSinglePassiveItemEffectData(data1)}</s></color> " +
-                       $"<color={GainColor}>{GetSinglePassiveItemEffectData(data2)}</color>";
+                return $"{TextGeneratorUtils.LoseTextStrikeThrough(GetSinglePassiveItemEffectData(data1))} " +
+                       $"{TextGeneratorUtils.GainText(GetSinglePassiveItemEffectData(data2))}";
             }
 
             bool isData1ValuePositive = data1.effectParam > 0;
@@ -86,7 +84,7 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
             if (isData2ValuePositive != isData1ValuePositive)
             {
                 string data2EffectModifier = isData2ValuePositive ? "Gain" : "Lose";
-                effectModifier = $"<color={LoseColor}><s>{effectModifier}</s></color> <color={GainColor}>{data2EffectModifier}</color>";
+                effectModifier = $"{TextGeneratorUtils.LoseText(effectModifier)} {TextGeneratorUtils.GainText(data2EffectModifier)}";
             }
 
             string modifierText = GetEffectModifierText(data1.modifierType, data1.effectParam,
@@ -95,13 +93,13 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
             {
                 string data2ModifierText = GetEffectModifierText(data2.modifierType, data2.effectParam,
                     IsPercentageValue(data2.effect.effectStatsType));
-                modifierText = $"<color={LoseColor}><s>{modifierText}</s></color> <color={GainColor}>{data2ModifierText}</color>";
+                modifierText = $"{TextGeneratorUtils.LoseText(modifierText)} {TextGeneratorUtils.GainText(data2ModifierText)}";
             }
             string durationText = data1.durationInSeconds > 0 ? $" for {data1.durationInSeconds} seconds" : string.Empty;
             if (!Mathf.Approximately(data1.durationInSeconds, data2.durationInSeconds))
             {
                 string data2DurationText = data2.durationInSeconds > 0 ? $" for {data2.durationInSeconds} seconds" : string.Empty;
-                durationText = $"<color={LoseColor}><s>{durationText}</s></color> <color={GainColor}>{data2DurationText}</color>";
+                durationText = $"{TextGeneratorUtils.LoseText(durationText)} {TextGeneratorUtils.GainText(data2DurationText)}";
             }
             return string.Format(GetPassiveItemEffectFormatText(data1.effect.effectStatsType), effectModifier, modifierText, durationText);
         }
@@ -161,7 +159,7 @@ namespace Game.Scripts.GamePlay.Items.DescriptionGenerator
                                $"{GetPassiveItemEffectTriggerText(effectTriggerType1, parameters2)}";
                     }
                     default:
-                        return GetPassiveItemEffectTriggerText(EffectTriggerType.OnHit, parameters1);
+                        return GetPassiveItemEffectTriggerText(effectTriggerType1, parameters1);
                 }
             }
             else

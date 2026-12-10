@@ -157,7 +157,7 @@ namespace Game.Scripts.GamePlay
                         {
                             continue;
                         }
-                        healthComponent.TakeDamage((int)dealDamageEffect.damage);
+                        healthComponent.TakeDamage(dealDamageEffect.damage);
                         break;
                     }
                     case AoeDamageProjectileEffectData aoeDamage:

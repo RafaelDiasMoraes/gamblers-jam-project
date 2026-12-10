@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -19,7 +20,7 @@ namespace Game.Scripts.UI
             DamageNumbersPool.Clear();
         }
         
-        public void SpawnDamageNumber(Vector3 worldPosition, int damage)
+        public void SpawnDamageNumber(Vector3 worldPosition, float damage)
         {
             var screenPosition = gameCamera.WorldToScreenPoint(worldPosition + (Vector3.up));
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPosition, gameCamera,
@@ -43,7 +44,7 @@ namespace Game.Scripts.UI
             text.rectTransform.localPosition = localPoint;
             float distanceFromCamera = Vector3.Distance(worldPosition, gameCamera.transform.position);
             text.transform.localScale = Vector3.one * Mathf.Clamp(15 / distanceFromCamera, 0.5f, 1);
-            text.SetText(damage.ToString());
+            text.SetText(damage.ToString("0.##", CultureInfo.InvariantCulture));
             CreateDamageNumbersSequence(text).Play();
         }
 

@@ -5,10 +5,10 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Database;
+using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
 using Game.Scripts.GamePlay.Drop.UI;
 using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Items;
-using Game.Scripts.GamePlay.Items.DescriptionGenerator;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
@@ -33,7 +33,7 @@ namespace Game.Scripts.GamePlay.Drop
         [SerializeField]
         private IntClockMap memoryClockMap;
 
-        private Queue<bool> _dropRequests;
+        private readonly Queue<bool> _dropRequests = new Queue<bool>();
         private bool _isDropping;
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
@@ -103,7 +103,9 @@ namespace Game.Scripts.GamePlay.Drop
                         WeaponLevelData currentWeaponLevelData = isNewItem ? null : weaponData.weaponLevels[level]; 
                         WeaponLevelData nextItemWeaponLevelData = weaponData.weaponLevels.Length <= level + 1 ? null 
                             : weaponData.weaponLevels[level + 1];
-                        string dropDescription = "TODO";
+                        string dropDescription = isNewItem ? 
+                            WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(nextItemWeaponLevelData, null) :
+                            WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(currentWeaponLevelData, nextItemWeaponLevelData);
                         if (maxWeaponEquipped)
                         {
                             if (!isNewItem && nextItemWeaponLevelData != null)
