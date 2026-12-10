@@ -1,5 +1,6 @@
 using System.Collections;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Managers;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
@@ -47,12 +48,12 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField]
     private float DeathAnimationTime = 2;
 
-    private EnemyTemplate enemyTemplate;
+    private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
 
-    public void Initialize(EnemyTemplate enemyTemplate, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
+    public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
     {
-        this.enemyTemplate = enemyTemplate;
+        this._enemyWaveState = enemyWaveState;
         this.player = player;
         _damageNumbersUI = damageNumbersUI;
         stats.OnDamageTaken += OnDamageTaken;
@@ -60,7 +61,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         stats.OnSpeedChange += OnSpeedChange;
         animatorEvents.OnAttack += OnAttack;
-        
     }
 
     private void OnDestroy()
@@ -81,7 +81,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         if (gameObject.activeInHierarchy)
         {
             StopAllCoroutines();
-            EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+            EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
         }
     }
     public void Update()
@@ -130,7 +130,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         float nextTime = Time.time + DeathAnimationTime;
         yield return new WaitUntil(() => Time.time > nextTime && !GameplayManager.Instance.IsPaused);
         
-        EnemiesManager.Instance.DisableEnemy(enemyTemplate, this);
+        EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
 
         if (Random.Range(0f, 1f) <= ChestDropChance)
         {
@@ -178,7 +178,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             return;
         }
         
-        var size = Physics.OverlapSphereNonAlloc(attackOriginPoint.position, 1, _hitColliders);
+        var size = Physics.OverlapSphereNonAlloc(attackOriginPoint.position, distanceToAttack, _hitColliders);
         for (int i = 0; i < size; i++)
         {
             if (_hitColliders[i].GetComponent<PlayerCharacterController>())
@@ -198,7 +198,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         characterController.SetMaxSpeed(current);
     }
 
-    public void Spawn( Vector3 spawnPoint)
+    public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
         

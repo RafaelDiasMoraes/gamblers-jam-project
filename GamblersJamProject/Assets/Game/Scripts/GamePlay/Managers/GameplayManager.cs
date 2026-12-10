@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using Game.Scripts.Core;
+using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
@@ -10,12 +11,18 @@ public class GameplayManager : MonoBehaviour
 
     [SerializeField]
     private float DelayToIncrementStage = 30;
+    [SerializeField]
+    private float BossStageGameTimeMinutes = 900;
 
     public event Action<int> OnStageChanged;
 
     public event Action<EnemyCharacterController> OnEnemyTakeDamage;
     
     public int Stage { get; private set; }
+    public bool BossStage => _totalGameTime >= BossStageGameTimeMinutes;
+    public bool GlitchedBossStage => _glitchedBossStageTime >= BossStageGameTimeMinutes * 2;
+    public float TimeUntilBossStage => BossStageGameTimeMinutes - _totalGameTime;
+    public float GlitchedTime => _totalGameTime - BossStageGameTimeMinutes;
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
 
     public bool IsPaused
@@ -26,6 +33,8 @@ public class GameplayManager : MonoBehaviour
 
     private int _pauseCount = 0;
 
+    private float _totalGameTime = 0;
+    private float _glitchedBossStageTime = 0;
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
     private void Awake()
@@ -55,6 +64,8 @@ public class GameplayManager : MonoBehaviour
     {
         Stage = 0;
         StageTimerCount = 0;
+        _totalGameTime = 0;
+        _glitchedBossStageTime = 0;
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
        foreach (var reset in resetComponents)
@@ -77,8 +88,13 @@ public class GameplayManager : MonoBehaviour
         {
             return;
         }
-        
-        StageTimerCount += Time.deltaTime;
+
+        float overclockTimeModifier = GameTaskManager.Instance.CurrentCPUClockValue > 5
+            ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
+            : 1f;
+        _totalGameTime += Time.deltaTime;
+        _glitchedBossStageTime += Time.deltaTime * overclockTimeModifier;
+        StageTimerCount += Time.deltaTime * overclockTimeModifier;
         if (StageTimerCount >= DelayToIncrementStage)
         {
             StageTimerCount = 0;

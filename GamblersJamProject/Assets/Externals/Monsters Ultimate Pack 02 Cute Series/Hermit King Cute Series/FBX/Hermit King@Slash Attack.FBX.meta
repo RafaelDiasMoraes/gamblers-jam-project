@@ -468,7 +468,7 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
       curves: []
       events:
-      - time: 0.17840376
+      - time: 0.32385832
         functionName: Attack
         data: 
         objectReferenceParameter: {instanceID: 0}

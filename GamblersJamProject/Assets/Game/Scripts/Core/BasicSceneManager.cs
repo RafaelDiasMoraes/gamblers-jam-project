@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using Game.Scripts.UI;
 using Game.Scripts.Core;
+using Game.Scripts.GamePlay.Managers;
 using Unity.Loading;
 using UnityEngine;
 using UnityEngine.SceneManagement;
