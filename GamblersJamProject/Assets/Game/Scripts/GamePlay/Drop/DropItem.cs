@@ -24,7 +24,7 @@ namespace Game.Scripts.GamePlay.Drop
             int userFaceLevel = currentLevel + 1;
             int userFacingNextLevel = userFaceLevel + 1;
             LevelText = IsGlitched ? string.Empty 
-                : currentLevel == -1 ? $"{TextGeneratorUtils.GainText("New Item")}" 
+                : currentLevel == -1 ? $"{TextGeneratorUtils.ImportantText("New Item")}" 
                 : isMaxLevel ? $"{TextGeneratorUtils.LoseText(userFaceLevel.ToString())} > {TextGeneratorUtils.GainText("MAX")}" 
                 : $"{TextGeneratorUtils.LoseText(userFaceLevel.ToString())} > {TextGeneratorUtils.GainText(userFacingNextLevel.ToString())}";
         }
