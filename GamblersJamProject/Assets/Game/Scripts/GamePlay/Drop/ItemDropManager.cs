@@ -125,17 +125,20 @@ namespace Game.Scripts.GamePlay.Drop
                         IItem itemInInventory = currentPassiveItems.FirstOrDefault(item => item.Name == droppableItem.itemName);
                         bool isNewItem = itemInInventory == null;
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
+                        bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
                         PassiveItemEffectTriggerData currentPassiveItemTriggerData = isNewItem ? null : passiveItemData.effectTriggersPerLevel[level]; 
                         PassiveItemEffectTriggerData nextPassiveItemTriggerData = passiveItemData.effectTriggersPerLevel.Length <= level + 1 ? null 
                             : passiveItemData.effectTriggersPerLevel[level + 1];
                         string description = ItemDescriptionGeneratorUtils.GetComparativePassiveItemEffectTriggerDataText(
                             currentPassiveItemTriggerData, nextPassiveItemTriggerData);
+                        //view facing text
+                        level++;
                         if (maxPassiveEquipped)
                         {
                             if (!isNewItem && nextPassiveItemTriggerData != null)
                             {
                                 tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level, 
-                                    description));
+                                    description, isNextMaxLevel));
                             }
                         
                         }
@@ -143,7 +146,7 @@ namespace Game.Scripts.GamePlay.Drop
                         {
 
                             tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level, 
-                                description, isNewItem));
+                                description, isNextMaxLevel));
                         }
                         continue;
                     }

@@ -10,6 +10,7 @@ namespace Game.Scripts.GamePlay.Drop.UI
     {
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private TextMeshProUGUI descriptionText;
+        [SerializeField] private TextMeshProUGUI levelInfo;
         [SerializeField] private Image iconImage;
         [SerializeField] private Button chooseButton;
         [SerializeField] private DropItemGlitchEffect glitchEffect;
@@ -31,6 +32,7 @@ namespace Game.Scripts.GamePlay.Drop.UI
         {
             nameText.text = dropItem.ItemName;
             descriptionText.text = dropItem.DropDescription;
+            levelInfo.text = dropItem.LevelText;
             iconImage.sprite = dropItem.Sprite;
             _onChoose = onChoose;
             if (isGlitch)

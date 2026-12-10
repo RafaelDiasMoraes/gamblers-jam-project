@@ -1,4 +1,5 @@
-﻿using Game.Scripts.GamePlay.Stats;
+﻿using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
+using Game.Scripts.GamePlay.Stats;
 using UnityEngine;
 
 namespace Game.Scripts.GamePlay.Drop
@@ -8,21 +9,24 @@ namespace Game.Scripts.GamePlay.Drop
         public string ItemName {get; private set;}
         public Sprite Sprite {get; private set;}
         public string DropDescription {get; private set;}
-        public int CurrentLevel {get; private set;}
-        public bool IsNewItem {get; private set;}
+        public string LevelText {get; private set;}
 
         public bool IsGlitched {get; private set;}
         public GlitchEffect GlitchedEffect {get; private set;}
 
-        public DropItem(string itemName, Sprite sprite, int currentLevel, string dropDescription, bool isNewItem = false, GlitchEffect glitchEffect = null)
+        public DropItem(string itemName, Sprite sprite, int currentLevel, string dropDescription, bool isMaxLevel = false, GlitchEffect glitchEffect = null)
         {
             ItemName = itemName;
             Sprite = sprite;
-            CurrentLevel = currentLevel;
             DropDescription = dropDescription;
-            IsNewItem = isNewItem;
             GlitchedEffect = glitchEffect;
             IsGlitched = GlitchedEffect != null;
+            int userFaceLevel = currentLevel + 1;
+            int userFacingNextLevel = userFaceLevel + 1;
+            LevelText = IsGlitched ? string.Empty 
+                : currentLevel == -1 ? $"{TextGeneratorUtils.GainText("New Item")}" 
+                : isMaxLevel ? $"{TextGeneratorUtils.LoseText(userFaceLevel.ToString())} > {TextGeneratorUtils.GainText("MAX")}" 
+                : $"{TextGeneratorUtils.LoseText(userFaceLevel.ToString())} > {TextGeneratorUtils.GainText(userFacingNextLevel.ToString())}";
         }
 
         public void SetGlitched(bool isGlitched)
