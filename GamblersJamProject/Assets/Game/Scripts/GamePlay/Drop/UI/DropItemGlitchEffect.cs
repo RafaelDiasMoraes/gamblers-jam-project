@@ -50,14 +50,14 @@ namespace Game.Scripts.GamePlay.Drop.UI
             {
                 Material oldMaterial = originalMaterial.Key.material;
                 originalMaterial.Key.material = originalMaterial.Value;
-                Destroy(oldMaterial);
+                DestroyImmediate(oldMaterial);
             }
 
             foreach (KeyValuePair<TextMeshProUGUI, Material> originalText in _originalTextMaterials)
             {
                 Material oldMaterial =  originalText.Key.fontSharedMaterial;
                 originalText.Key.fontSharedMaterial = originalText.Value;
-                Destroy(oldMaterial);
+                DestroyImmediate(oldMaterial);
             }
             _originalImageMaterials.Clear();
             _originalTextMaterials.Clear();

@@ -159,7 +159,9 @@ namespace Game.Scripts.GamePlay.Drop
             for (int i = 0; i < count; i++)
             {
                 int randomIndex = UnityEngine.Random.Range(0, tempDropItems.Count);
-                resultDropItems.Add(tempDropItems[randomIndex]);
+                DropItem selectedDropItem = tempDropItems[randomIndex];
+                selectedDropItem.SetGlitched(i == 3);
+                resultDropItems.Add(selectedDropItem);
                 tempDropItems.RemoveAt(randomIndex);
             }
 

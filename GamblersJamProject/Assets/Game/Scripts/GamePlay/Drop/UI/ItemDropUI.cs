@@ -21,7 +21,7 @@ namespace Game.Scripts.GamePlay.Drop.UI
             for (int i = 0; i < count; i++)
             {
                 DropItem dropItem = dropItems[i];
-                dropItemElements[i].SetData(dropItem, () => onChoose?.Invoke(dropItem), i == 3 || dropItem.IsGlitched);
+                dropItemElements[i].SetData(dropItem, () => onChoose?.Invoke(dropItem), dropItem.IsGlitched);
                 dropItemElements[i].gameObject.SetActive(true);
             }
         }

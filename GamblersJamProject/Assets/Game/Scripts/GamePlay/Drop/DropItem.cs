@@ -11,7 +11,7 @@ namespace Game.Scripts.GamePlay.Drop
         public int CurrentLevel {get; private set;}
         public bool IsNewItem {get; private set;}
 
-        public bool IsGlitched => GlitchedEffect != null;
+        public bool IsGlitched {get; private set;}
         public GlitchEffect GlitchedEffect {get; private set;}
 
         public DropItem(string itemName, Sprite sprite, int currentLevel, string dropDescription, bool isNewItem = false, GlitchEffect glitchEffect = null)
@@ -22,6 +22,12 @@ namespace Game.Scripts.GamePlay.Drop
             DropDescription = dropDescription;
             IsNewItem = isNewItem;
             GlitchedEffect = glitchEffect;
+            IsGlitched = GlitchedEffect != null;
+        }
+
+        public void SetGlitched(bool isGlitched)
+        {
+            IsGlitched = isGlitched || GlitchedEffect != null;
         }
 
         public class GlitchEffect
