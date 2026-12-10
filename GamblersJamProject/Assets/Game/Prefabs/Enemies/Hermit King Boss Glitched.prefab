@@ -115,6 +115,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 7817129395029037764, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
   m_PrefabInstance: {fileID: 3631050104433015604}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &6780188001133025072 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7817129395024931844, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
+  m_PrefabInstance: {fileID: 3631050104433015604}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7475882110393775510
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -135,6 +140,10 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 6780188001128917488}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: meshRenderer
+      value: 
+      objectReference: {fileID: 6780188001133025072}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: animatorEvents
       value: 

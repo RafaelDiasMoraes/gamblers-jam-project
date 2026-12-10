@@ -82,7 +82,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         _projectileCancelationToken?.Cancel();
         
         _projectileCancelationToken = new CancellationTokenSource();
-        stats.Initialize();
+        stats.Initialize(false);
         characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
         
         inventory.Initialize(this);

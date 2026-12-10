@@ -88,6 +88,7 @@ MonoBehaviour:
   player: {fileID: 0}
   stats: {fileID: 4240016333120745698}
   animatorEvents: {fileID: 5641672504333234581}
+  meshRenderer: {fileID: 2120521300071953206}
   Damage: 5
   weaponData: {fileID: 0}
   attackOriginPoint: {fileID: 6523588903215592140}
@@ -95,6 +96,8 @@ MonoBehaviour:
   ChestDropChance: 0.02
   chestDropPrefab: {fileID: 2252418841925893049, guid: c604660c6d36f31498f474cc13779d48, type: 3}
   DeathAnimationTime: 2
+  glitchedMaterial: {fileID: 2100000, guid: cffcb62d78799494988a06eca5923cac, type: 2}
+  glitchedWeaponData: {fileID: 0}
 --- !u!114 &4240016333120745698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,6 +313,11 @@ PrefabInstance:
 --- !u!95 &2120521300067864054 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7817129395029037764, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
+  m_PrefabInstance: {fileID: 8147468193909808946}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &2120521300071953206 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7817129395024931844, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
   m_PrefabInstance: {fileID: 8147468193909808946}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2120521300075134518 stripped

@@ -47,11 +47,13 @@ public class CharacterStats : MonoBehaviour
 
    private float _originalBaseSpeed;
    private float _originalAttackSpeed;
+   private bool _glitchedStats;
 
    public bool isDead;
 
-   public void Initialize()
+   public void Initialize(bool glitchedStats)
    {
+      _glitchedStats = glitchedStats;
       _statModifierManager = new StatModifierManager();
       _statModifierManager.OnStatModified += HandleOnStatModified;
 
@@ -70,18 +72,16 @@ public class CharacterStats : MonoBehaviour
    public void Reset()
    {
       _statModifierManager?.Reset();
-      
+      float glitchModifier = _glitchedStats ? 1.5f : 1;
       isDead = false;
       DamageTaken = 0;
-      _currentMaxHealthWithModifiers = baseHealth;
+      _currentMaxHealthWithModifiers = baseHealth * glitchModifier;
       CurrentHealthRegen = baseHealthRegen;
-      CurrentMaxSpeed = _originalBaseSpeed = baseSpeed;
+      CurrentMaxSpeed = _originalBaseSpeed = baseSpeed * glitchModifier;
       CurrentPercentDamageModifier = basePercentDamageModifier;
       CurrentPercentCritChance = baseCritChance;
       CurrentCritDamageMultiplier = baseCritDamage;
-      CurrentAttackSpeed = _originalAttackSpeed = baseAttackSpeed;
-      
- 
+      CurrentAttackSpeed = _originalAttackSpeed = baseAttackSpeed * glitchModifier;
    }
 
    private void OnCpuClockUpdate(int value)
@@ -102,12 +102,13 @@ public class CharacterStats : MonoBehaviour
 
    private void HandleOnStatModified(StatsType statusType)
    {
+      float glitchModifier = _glitchedStats ? 1.25f : 1;
       switch (statusType)
       {
          case StatsType.Health:
          {
             float oldLife = _currentMaxHealthWithModifiers;
-            _currentMaxHealthWithModifiers = _statModifierManager.GetStatWithModifiers(StatsType.Health, baseHealth);
+            _currentMaxHealthWithModifiers = _statModifierManager.GetStatWithModifiers(StatsType.Health, baseHealth * glitchModifier);
             if (_currentMaxHealthWithModifiers <= 0)
             {
                Debug.LogWarning("MaxHealth is 0 or below");
@@ -130,7 +131,7 @@ public class CharacterStats : MonoBehaviour
          }
          case StatsType.Speed:
          {
-            CurrentMaxSpeed = _statModifierManager.GetStatWithModifiers(StatsType.Speed, baseSpeed);
+            CurrentMaxSpeed = _statModifierManager.GetStatWithModifiers(StatsType.Speed, baseSpeed * glitchModifier);
             OnSpeedChange?.Invoke(CurrentMaxSpeed);
             break;
          }
@@ -151,7 +152,7 @@ public class CharacterStats : MonoBehaviour
          }
          case StatsType.AttackSpeed:
          {
-            CurrentAttackSpeed = _statModifierManager.GetStatWithModifiers(StatsType.AttackSpeed, baseAttackSpeed);
+            CurrentAttackSpeed = _statModifierManager.GetStatWithModifiers(StatsType.AttackSpeed, baseAttackSpeed * glitchModifier);
             OnAttackSpeedChange?.Invoke(CurrentAttackSpeed);
             break;
          }

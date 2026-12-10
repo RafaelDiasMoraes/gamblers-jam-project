@@ -75,7 +75,7 @@ namespace Game.Scripts.GamePlay.Inventory
                 _weapons.Add(weapon.itemName, newWeapon);
                 if (_maxItemCount > intClockMap.ClockIntMap[5])
                 {
-                    GameplayManager.Instance.AddGlitchScore(intClockMap.ClockIntMap[GameTaskManager.Instance.CurrentMemoryClockValue] * 10);
+                    GameplayManager.Instance.AddGlitchScore(_maxItemCount * 10);
                 }
             }
             UpdateUI();

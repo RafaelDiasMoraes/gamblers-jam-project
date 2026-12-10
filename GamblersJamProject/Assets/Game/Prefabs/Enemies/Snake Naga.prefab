@@ -1753,6 +1753,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 5366632779156957716, guid: fdacaae60b920e24fa18970e6f402660, type: 3}
   m_PrefabInstance: {fileID: 7319544800421390929}
   m_PrefabAsset: {fileID: 0}
+--- !u!137 &3453736597931130501 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5366632779161261268, guid: fdacaae60b920e24fa18970e6f402660, type: 3}
+  m_PrefabInstance: {fileID: 7319544800421390929}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3453736597934306191 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5366632779147598302, guid: fdacaae60b920e24fa18970e6f402660, type: 3}
@@ -1799,6 +1804,10 @@ PrefabInstance:
       propertyPath: weaponData
       value: 
       objectReference: {fileID: 11400000, guid: a30fe086aba70cd4a870cefd52dc384a, type: 2}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: meshRenderer
+      value: 
+      objectReference: {fileID: 3453736597931130501}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: animatorEvents
       value: 
