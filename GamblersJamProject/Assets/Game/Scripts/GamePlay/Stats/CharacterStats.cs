@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
@@ -12,7 +13,7 @@ public class CharacterStats : MonoBehaviour
    public event Action<float, float> OnHealthChange;
    public event Action<float> OnAttackSpeedChange;
    public event Action<float> OnSpeedChange;
-   public event Action<float> OnDamageTaken;
+   public event Action<DamageResult> OnDamageTaken;
    
    [SerializeField]
    private float baseHealth = 100;
@@ -21,7 +22,7 @@ public class CharacterStats : MonoBehaviour
    [SerializeField] 
    private float baseSpeed = 10f;
    [SerializeField]
-   private float basePercentDamageModifier;
+   private float basePercentDamageModifier = 1f;
    [SerializeField]
    private float baseCritChance = 0.1f;
    [SerializeField] 
@@ -41,6 +42,7 @@ public class CharacterStats : MonoBehaviour
    public float CurrentAttackSpeed {get; private set; }
    
    private StatModifierManager _statModifierManager;
+   private IDamageCalculator _damageCalculator;
    private CancellationTokenSource _cancellationTokenSource = new ();
    public StatModifierManager StatModifierManager => _statModifierManager;
 
@@ -70,11 +72,13 @@ public class CharacterStats : MonoBehaviour
    {
       _statModifierManager = new StatModifierManager();
       _statModifierManager.OnStatModified += HandleOnStatModified;
+      _damageCalculator = new PseudoRandomDistDamageCalculator();
       if (_glitchedStats)
       {
          _statModifierManager.AddStat(StatsType.Health, 0.5f, ModifierType.BasePercent);
          _statModifierManager.AddStat(StatsType.Speed, 0.5f, ModifierType.BasePercent);
          _statModifierManager.AddStat(StatsType.AttackSpeed, 0.5f, ModifierType.BasePercent);
+         _statModifierManager.AddStat(StatsType.PercentDamage, 1f, ModifierType.BasePercent);
       }
       isDead = false;
       DamageTaken = 0;
@@ -162,14 +166,20 @@ public class CharacterStats : MonoBehaviour
       }
    }
 
-   public void TakeDamage(float damage)
+   public DamageResult CalculateDamage(float weaponDamage)
+   {
+      return _damageCalculator.Calculate(weaponDamage, CurrentPercentDamageModifier, CurrentPercentCritChance,
+         CurrentCritDamageMultiplier);
+   }
+
+   public void TakeDamage(DamageResult damageResult)
    {
       if (isDead)
       {
          return;
       }
-      DamageTaken += damage;
-      OnDamageTaken?.Invoke(damage);
+      DamageTaken += damageResult.TotalDamage;
+      OnDamageTaken?.Invoke(damageResult);
       if (CurrentHealth <= 0)
       {
          OnDeath?.Invoke();
