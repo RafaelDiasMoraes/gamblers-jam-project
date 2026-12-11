@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 733f5f62e7804625832783e8003f4898, type: 3}
   m_Name: WeaponLevelData_purple_6
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponLevelData
-  cooldown: 1
+  cooldown: 10
   baseMultishot: 1
   spreadType: 0
   projectileData: {fileID: 11400000, guid: e8521c7b554ad3943b99a212dbc00d03, type: 2}

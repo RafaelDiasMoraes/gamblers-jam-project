@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ecb6a75b2184d72b6d587f47a3becde, type: 3}
   m_Name: EnemyWaveData_dragon_5
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
-  enemyCharacterController: {fileID: 0}
-  spawnChance: 0
-  poolSize: 0
-  spawnSize: 0
-  delayToSpawn: 0
-  stageToSpawn: 0
+  enemyCharacterController: {fileID: 6291473547555836839, guid: 4f5afa90bfb7fa74398d00062c23a71d, type: 3}
+  spawnChance: 80
+  poolSize: 4
+  spawnSize: 2
+  delayToSpawn: 5
+  stageToSpawn: 5
+  isBossWave: 0
+  isGlitchedBossWave: 0

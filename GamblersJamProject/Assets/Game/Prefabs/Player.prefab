@@ -78,11 +78,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
   baseHealth: 100
-  baseHealthRegen: 0.1
+  baseHealthRegen: 0.2
   baseSpeed: 10
   basePercentDamageModifier: 1
   baseCritChance: 0.1
-  baseCritDamage: 1.1
+  baseCritDamage: 1.5
   baseAttackSpeed: 1
   isDead: 0
 --- !u!114 &4842893407149170512

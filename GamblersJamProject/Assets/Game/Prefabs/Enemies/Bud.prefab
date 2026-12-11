@@ -111,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7f903f2469c24a4fa0b36ac57271d71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
-  baseHealth: 20
+  baseHealth: 10
   baseHealthRegen: 0
   baseSpeed: 8
   basePercentDamageModifier: 1
