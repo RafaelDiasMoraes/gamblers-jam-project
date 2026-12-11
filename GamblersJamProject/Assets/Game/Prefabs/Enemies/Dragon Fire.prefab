@@ -111,7 +111,7 @@ PrefabInstance:
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: weaponData
       value: 
-      objectReference: {fileID: 11400000, guid: 0addb9492fa53e2448462f31a89bcfae, type: 2}
+      objectReference: {fileID: 11400000, guid: dea17f902ca0d0544ac338cadc6aa7c7, type: 2}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: meshRenderer
       value: 
@@ -135,7 +135,7 @@ PrefabInstance:
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: glitchedWeaponData
       value: 
-      objectReference: {fileID: 11400000, guid: 0addb9492fa53e2448462f31a89bcfae, type: 2}
+      objectReference: {fileID: 11400000, guid: dea17f902ca0d0544ac338cadc6aa7c7, type: 2}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: projectileSpawnPoint
       value: 
