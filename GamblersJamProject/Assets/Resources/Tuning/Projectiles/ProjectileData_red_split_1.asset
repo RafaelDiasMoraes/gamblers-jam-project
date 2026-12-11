@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfa009bb59b34c689a10f0634abc3c0e, type: 3}
-  m_Name: ProjectileData_split_base_1
+  m_Name: ProjectileData_red_split_1
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
   speed: 8
   pierceValue: 5
-  duration: 0
+  duration: 3
   projectileEffects:
   - {fileID: 11400000, guid: 08ddcc47b5dee4341a92e886c1ac977e, type: 2}
-  projectilePrefab: {fileID: 5068578601674384943, guid: 0fc6b3b2757b9994b8a93bce7a79ab3c, type: 3}
-  onHitVfxPrefab: {fileID: 492719237779392360, guid: 12900b9cc657de24896713ff7cc67b77, type: 3}
+  projectilePrefab: {fileID: 5068578601674384943, guid: 2afdd0b935aa6cf4f8630dfe2880ce0f, type: 3}
+  onHitVfxPrefab: {fileID: 4021103657954561961, guid: 5c755f9bc5253ea418e919994537dcc7, type: 3}
