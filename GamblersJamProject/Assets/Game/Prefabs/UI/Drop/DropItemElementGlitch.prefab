@@ -86,7 +86,6 @@ MonoBehaviour:
   imageElements:
   - {fileID: 4470956167289742272}
   - {fileID: 6352575720328589256}
-  - {fileID: 0}
   textElements:
   - {fileID: 9027360710555361986}
   - {fileID: 6223448312197262109}
