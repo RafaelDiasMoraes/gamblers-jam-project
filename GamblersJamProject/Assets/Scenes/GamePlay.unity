@@ -259263,7 +259263,15 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 4907250831672783076, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      propertyPath: baseCritChance
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907250831672783076, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
       propertyPath: baseAttackSpeed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907250831672783076, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      propertyPath: basePercentDamageModifier
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4955878633976862505, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
