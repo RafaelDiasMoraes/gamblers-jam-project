@@ -18,5 +18,6 @@ namespace Game.Scripts.GamePlay.Weapons
         SideBySide,
         Cone,
         Circular,
+        LinearWithSpread,
     }
 }

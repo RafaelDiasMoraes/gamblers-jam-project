@@ -1,36 +1,60 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 using Object = UnityEngine.Object;
+using Random = UnityEngine.Random;
 
 namespace Game.Scripts.GamePlay.Projectile
 {
     public static class ProjectileUtility
     {
-        public const int MultipleProjectileFireIntervalMs = 150;
+        public const int MultipleProjectileFireTotalTime = 600;
+        public const int DefaultMultipleProjectileFireIntervalMs = 150;
         
         private const float SideBySideSpreadMaxHorizontalDistance = 5f;
         private const float SideBySideSpreadDefaultHorizontalDistance = 1.5f;
         private const float ConeSpreadMaxAngle = 100f;
         private const float ConeSpreadDefaultAngle = 15f;
 
+        public static int CalculateProjectileShotsCountForWeapons(IReadOnlyCollection<IItem> weapons)
+        {
+            int total = 0;
+            foreach (var item in weapons)
+            {
+                if (item is not WeaponItem weapon || weapon.CurrentCooldown > 0)
+                {
+                    continue;
+                }
+                var weaponLevelData = weapon.WeaponData.weaponLevels[weapon.CurrentLevel];
+                total += weaponLevelData.spreadType is SpreadType.Linear or SpreadType.LinearWithSpread ? weaponLevelData.baseMultishot : 1;
+            }
+            return total;
+        }
+        
         public static async UniTask AttackWithProjectile(bool isEnemyProjectile, Transform originPositionTransform, 
-            Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, CancellationToken cancellationToken)
+            Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs,
+            CancellationToken cancellationToken)
         {
             var hitDirection = (targetPosition - originPositionTransform.position).normalized;
             var weaponProjectileData = weaponCurrentLevelData.projectileData;
-
-            if (weaponCurrentLevelData.spreadType is SpreadType.Linear)
+            if (weaponCurrentLevelData.spreadType is SpreadType.Linear or SpreadType.LinearWithSpread)
             {
                 for (int i = 0; i < weaponCurrentLevelData.baseMultishot; i++)
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
                         originPositionTransform.position, Quaternion.identity);
-                    projectile.InitializeProjectile(hitDirection, weaponProjectileData, isEnemyProjectile);
-                    await UniTask.Delay(MultipleProjectileFireIntervalMs,
-                        cancellationToken: cancellationToken);
+                    var targetDirection = hitDirection;
+                    if (i > 0 && weaponCurrentLevelData.spreadType is SpreadType.LinearWithSpread)
+                    {
+                        int spreadCoefficient = i * 3;
+                        targetDirection = Quaternion.AngleAxis(Random.Range(-spreadCoefficient, spreadCoefficient), Vector3.up) * hitDirection;
+                    }
+                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile);
+                    await UniTask.Delay(projectileIntervalMs, cancellationToken: cancellationToken);
                 }
             }
             else

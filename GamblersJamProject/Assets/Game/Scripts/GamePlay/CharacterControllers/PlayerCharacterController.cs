@@ -1,8 +1,5 @@
-using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Game.Scripts.Core;
-using Game.Scripts.GamePlay;
 using Game.Scripts.GamePlay.CharacterControllers;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Inventory;
@@ -214,11 +211,19 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
                     var weaponData = weaponItem.WeaponData;
                     var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
                     
-                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint, hitPoint,
-                        weaponCurrentLevelData, cancellationToken: _projectileCancelationToken.Token);
+                    int defaultProjectileIntervalMs =
+                        Mathf.FloorToInt(ProjectileUtility.DefaultMultipleProjectileFireIntervalMs / stats.CurrentAttackSpeed);
+                    int projectileIntervalMs = 
+                        Mathf.FloorToInt(ProjectileUtility.MultipleProjectileFireTotalTime / stats.CurrentAttackSpeed);
+                    projectileIntervalMs = Mathf.Min(
+                        projectileIntervalMs / ProjectileUtility.CalculateProjectileShotsCountForWeapons(Inventory.Weapons),
+                        defaultProjectileIntervalMs
+                    );
                     
-                    await UniTask.Delay(ProjectileUtility.MultipleProjectileFireIntervalMs,
-                        cancellationToken: _projectileCancelationToken.Token);
+                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint, hitPoint,
+                        weaponCurrentLevelData, projectileIntervalMs, _projectileCancelationToken.Token);
+                    
+                    await UniTask.Delay(projectileIntervalMs, cancellationToken: _projectileCancelationToken.Token);
                 }
             }
         }

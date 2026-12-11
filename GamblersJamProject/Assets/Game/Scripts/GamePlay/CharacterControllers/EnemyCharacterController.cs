@@ -199,8 +199,16 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         if (weaponData)
         {
             var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
+            int projectileIntervalMs = 
+                Mathf.FloorToInt(ProjectileUtility.MultipleProjectileFireTotalTime / stats.CurrentAttackSpeed);
+            projectileIntervalMs = Mathf.Min(
+                projectileIntervalMs /
+                (weapon.spreadType is SpreadType.Linear or SpreadType.LinearWithSpread ? weapon.baseMultishot : 1),
+                ProjectileUtility.DefaultMultipleProjectileFireIntervalMs
+            );
+            
             ProjectileUtility.AttackWithProjectile(true, attackOriginPoint, player.transform.position,
-                weapon, destroyCancellationToken).Forget();
+                weapon, projectileIntervalMs, destroyCancellationToken).Forget();
             return;
         }
         
