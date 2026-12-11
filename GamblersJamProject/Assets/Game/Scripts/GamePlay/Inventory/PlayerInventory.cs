@@ -58,10 +58,6 @@ namespace Game.Scripts.GamePlay.Inventory
 
         public void AddWeapon(WeaponData weapon)
         {
-            if (_weapons.Count >= _maxItemCount)
-            {
-                return;
-            }
 
             if (_weapons.TryGetValue(weapon.itemName, out var item))
             {
@@ -69,7 +65,10 @@ namespace Game.Scripts.GamePlay.Inventory
                 playerInventoryUI.UpdateWeapon(item);
                 return;
             }
-
+            if (_weapons.Count >= _maxItemCount)
+            {
+                return;
+            }
             WeaponItem newWeapon = new (weapon, OnCooldownUpdated);
             _weapons.Add(weapon.itemName, newWeapon);
             if (_maxItemCount > intClockMap.ClockIntMap[5])
@@ -87,15 +86,15 @@ namespace Game.Scripts.GamePlay.Inventory
 
         public void AddPassiveItem(PassiveItemData passiveItem)
         {
-            if (_passiveItems.Count >= _maxItemCount)
-            {
-                return;
-            }
 
             if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
             {
                 item.LevelUp();
                 playerInventoryUI.UpdatePassiveItem(item);
+                return;
+            }
+            if (_passiveItems.Count >= _maxItemCount)
+            {
                 return;
             }
             PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
