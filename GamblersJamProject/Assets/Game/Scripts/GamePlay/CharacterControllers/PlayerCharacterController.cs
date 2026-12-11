@@ -221,7 +221,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
                     );
                     
                     await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint, hitPoint,
-                        weaponCurrentLevelData, projectileIntervalMs, _projectileCancelationToken.Token);
+                        weaponCurrentLevelData, projectileIntervalMs, stats, _projectileCancelationToken.Token);
                     
                     await UniTask.Delay(projectileIntervalMs, cancellationToken: _projectileCancelationToken.Token);
                 }

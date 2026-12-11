@@ -50,7 +50,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da8be9901fed2a94a8ca9c6f1b2332c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterController
-  _playerInputManager: {fileID: 0}
   camera: {fileID: 0}
   gameplayHUD: {fileID: 0}
   characterController: {fileID: 4842893407149170512}
@@ -58,11 +57,14 @@ MonoBehaviour:
   inventory: {fileID: 4955878633976862505}
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   attack: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  escape: {fileID: 0}
   animatorEvents: {fileID: 5574377751302007739}
   animator: {fileID: 7051646575320593826}
   projectileSpawnPoint: {fileID: 7051646575310905866}
   startingWeapon: {fileID: 11400000, guid: bcb29565be2a41d43ab7c3bbdd28ab90, type: 2}
   startingPassiveItem: {fileID: 11400000, guid: 3a15bd8d88111954f877e0a2eeccb016, type: 2}
+  position: {x: 0, y: 0, z: 0}
+  rotation: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &4907250831672783076
 MonoBehaviour:
   m_ObjectHideFlags: 0

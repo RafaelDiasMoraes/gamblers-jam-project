@@ -36,7 +36,7 @@ namespace Game.Scripts.GamePlay.Projectile
         }
         
         public static async UniTask AttackWithProjectile(bool isEnemyProjectile, Transform originPositionTransform, 
-            Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs,
+            Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs, CharacterStats characterStats,
             CancellationToken cancellationToken)
         {
             var hitDirection = (targetPosition - originPositionTransform.position).normalized;
@@ -53,7 +53,7 @@ namespace Game.Scripts.GamePlay.Projectile
                         int spreadCoefficient = i * 3;
                         targetDirection = Quaternion.AngleAxis(Random.Range(-spreadCoefficient, spreadCoefficient), Vector3.up) * hitDirection;
                     }
-                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile);
+                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                     await UniTask.Delay(projectileIntervalMs, cancellationToken: cancellationToken);
                 }
             }
@@ -65,7 +65,7 @@ namespace Game.Scripts.GamePlay.Projectile
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab, originPoint,
                         Quaternion.identity);
-                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile);
+                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                 }
             }
         }

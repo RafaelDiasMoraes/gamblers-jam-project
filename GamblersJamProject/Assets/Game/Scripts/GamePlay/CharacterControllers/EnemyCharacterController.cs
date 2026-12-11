@@ -1,5 +1,6 @@
 using System.Collections;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Managers;
 using Game.Scripts.GamePlay.Projectile;
@@ -130,11 +131,11 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
     }
 
-    private void OnDamageTaken(float damage)
+    private void OnDamageTaken(DamageResult damageResult)
     {
         GameplayManager.Instance.TriggerOnEnemyTakeDamage(this);
         
-        _damageNumbersUI.SpawnDamageNumber(transform.position, damage);
+        _damageNumbersUI.SpawnDamageNumber(transform.position, damageResult);
     }
     
     private void OnDeath()
@@ -208,7 +209,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             );
             
             ProjectileUtility.AttackWithProjectile(true, attackOriginPoint, player.transform.position,
-                weapon, projectileIntervalMs, destroyCancellationToken).Forget();
+                weapon, projectileIntervalMs, stats,destroyCancellationToken).Forget();
             return;
         }
         
@@ -217,8 +218,12 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         {
             if (_hitColliders[i].GetComponent<PlayerCharacterController>())
             {
-                int hitDamage = _isGlitched ? Damage * 2 : Damage; 
-                _hitColliders[i].GetComponent<CharacterStats>().TakeDamage(hitDamage);
+                DamageResult damageResult = new() { TotalDamage = Damage, CritTier = 0 };
+                if (stats)
+                {
+                    damageResult = stats.CalculateDamage(damageResult.TotalDamage);
+                }
+                _hitColliders[i].GetComponent<CharacterStats>().TakeDamage(damageResult);
             }
         }
     }

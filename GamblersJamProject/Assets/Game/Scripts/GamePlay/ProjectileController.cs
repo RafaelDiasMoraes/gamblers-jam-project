@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
@@ -18,6 +19,7 @@ namespace Game.Scripts.GamePlay
         private const string EnemyTag = "Enemy";
         
         private ProjectileData _projectileData;
+        private CharacterStats _characterStats;
         private bool _isEnemyProjectile;
         private Vector3 _trajectory;
         private int _remainingCollisions;
@@ -79,10 +81,11 @@ namespace Game.Scripts.GamePlay
             }
         }
 
-        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData, bool isEnemyProjectile)
+        public void InitializeProjectile(Vector3 direction, ProjectileData projectileData, bool isEnemyProjectile, CharacterStats characterStats)
         {
             transform.position = new Vector3(transform.position.x, 1, transform.position.z);
             _projectileData = projectileData;
+            _characterStats = characterStats;
             _isEnemyProjectile = isEnemyProjectile;
             _remainingCollisions = projectileData.pierceValue;
             _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
@@ -157,7 +160,13 @@ namespace Game.Scripts.GamePlay
                         {
                             continue;
                         }
-                        healthComponent.TakeDamage(dealDamageEffect.damage);
+                        
+                        DamageResult damageResult = new() { TotalDamage = dealDamageEffect.damage, CritTier = 0 };
+                        if (_characterStats)
+                        {
+                            damageResult = _characterStats.CalculateDamage(damageResult.TotalDamage);
+                        }
+                        healthComponent.TakeDamage(damageResult);
                         break;
                     }
                     case AoeDamageProjectileEffectData aoeDamage:
@@ -174,7 +183,12 @@ namespace Game.Scripts.GamePlay
                                 {
                                     continue;
                                 }
-                                healthComponent.TakeDamage(aoeDamage.damage);
+                                DamageResult damageResult = new() { TotalDamage = aoeDamage.damage, CritTier = 0 };
+                                if (_characterStats)
+                                {
+                                    damageResult = _characterStats.CalculateDamage(damageResult.TotalDamage);
+                                }
+                                healthComponent.TakeDamage(damageResult);
                             }
                         }
                         break;
@@ -197,7 +211,7 @@ namespace Game.Scripts.GamePlay
                             {
                                 var ricochetDirection = (ricochetCollider.transform.position - transform.position)
                                     .normalized;
-                                InitializeProjectile(ricochetDirection, _projectileData, _isEnemyProjectile);
+                                InitializeProjectile(ricochetDirection, _projectileData, _isEnemyProjectile, _characterStats);
                                 _remainingCollisions++;
                                 break;
                             }
@@ -214,7 +228,7 @@ namespace Game.Scripts.GamePlay
                             var newProjectile = Instantiate(splitEffect.splitProjectile.projectilePrefab, originPoint,
                                 Quaternion.identity);
                             newProjectile.InitializeProjectile(targetDirection, splitEffect.splitProjectile,
-                                _isEnemyProjectile);
+                                _isEnemyProjectile, _characterStats);
                             newProjectile.AddIgnoreCollision(hitObject.GetEntityId().ToString());
                         }
                         break;
