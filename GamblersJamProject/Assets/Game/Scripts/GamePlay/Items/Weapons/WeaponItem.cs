@@ -1,13 +1,16 @@
-﻿using Game.Scripts.GamePlay.Inventory;
+﻿using System;
+using Game.Scripts.GamePlay.Inventory;
 using UnityEngine;
 
 namespace Game.Scripts.GamePlay.Weapons
 {
     public class WeaponItem : IItem
     {
-        public WeaponItem(WeaponData weaponData)
+        private Action<WeaponItem> _onCooldownChange;
+        public WeaponItem(WeaponData weaponData, Action<WeaponItem> onCoolDownUpdated)
         {
             WeaponData = weaponData;
+            _onCooldownChange = onCoolDownUpdated;
         }
         
         public WeaponData WeaponData { get; }
@@ -30,11 +33,18 @@ namespace Game.Scripts.GamePlay.Weapons
         public void ReduceCooldown()
         {
             CurrentCooldown--;
+            _onCooldownChange?.Invoke(this);
         }
 
         public void ResetCooldown()
         {
             CurrentCooldown = WeaponData.weaponLevels[CurrentLevel].cooldown;
+            _onCooldownChange?.Invoke(this);
+        }
+
+        public int GetMaxCooldown()
+        {
+            return WeaponData.weaponLevels[CurrentLevel].cooldown;
         }
     }
 }

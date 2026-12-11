@@ -9,6 +9,7 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
     {
         private Transform _pivotPoint;
         private Vector2 _minMaxZRotation;
+        public event Action<float> OnDialStarted;
         public event Action<float> OnDialChanged;
         public event Action<float> OnDialFinished;
         private float _initialZRotation;
@@ -26,6 +27,7 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         public void OnBeginDrag(PointerEventData eventData)
         {
             _initialZRotation = GetZRotation(transform.position);
+            OnDialStarted?.Invoke(_initialZRotation);
         }
         public void OnDrag(PointerEventData eventData)
         {
@@ -42,10 +44,6 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         {
             RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)transform, eventData.position, _camera, out Vector3 position);
             float newAngle = GetZRotation(position);
-            if (Mathf.Approximately(_initialZRotation, newAngle))
-            {
-                return;
-            }
             OnDialFinished?.Invoke(newAngle);
         }
 

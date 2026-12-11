@@ -66,17 +66,23 @@ namespace Game.Scripts.GamePlay.Inventory
             if (_weapons.TryGetValue(weapon.itemName, out var item))
             {
                 item.LevelUp();
+                playerInventoryUI.UpdateWeapon(item);
+                return;
             }
-            else
+
+            WeaponItem newWeapon = new (weapon, OnCooldownUpdated);
+            _weapons.Add(weapon.itemName, newWeapon);
+            if (_maxItemCount > intClockMap.ClockIntMap[5])
             {
-                var newWeapon = new WeaponItem(weapon);
-                _weapons.Add(weapon.itemName, newWeapon);
-                if (_maxItemCount > intClockMap.ClockIntMap[5])
-                {
-                    GameplayManager.Instance.AddGlitchScore(_maxItemCount * 10);
-                }
+                GameplayManager.Instance.AddGlitchScore(_maxItemCount * 10);
             }
+
             UpdateUI();
+
+            void OnCooldownUpdated(WeaponItem weaponItem)
+            {
+                playerInventoryUI?.UpdateWeapon(weaponItem);
+            }
         }
 
         public void AddPassiveItem(PassiveItemData passiveItem)
@@ -89,13 +95,12 @@ namespace Game.Scripts.GamePlay.Inventory
             if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
             {
                 item.LevelUp();
+                playerInventoryUI.UpdatePassiveItem(item);
+                return;
             }
-            else
-            {
-                PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
-                _passiveItems.Add(passiveItem.itemName, newPassiveItem);
-                newPassiveItem.ApplyEffects(_playerCharacterController);
-            }
+            PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
+            _passiveItems.Add(passiveItem.itemName, newPassiveItem);
+            newPassiveItem.ApplyEffects(_playerCharacterController);
             
             UpdateUI();
         }
