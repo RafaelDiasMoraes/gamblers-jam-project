@@ -80,7 +80,7 @@ MonoBehaviour:
   baseHealth: 100
   baseHealthRegen: 1
   baseSpeed: 10
-  basePercentDamageModifier: 0
+  basePercentDamageModifier: 1
   baseCritChance: 0.1
   baseCritDamage: 1.1
   baseAttackSpeed: 1

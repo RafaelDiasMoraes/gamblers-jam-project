@@ -39,20 +39,20 @@ namespace Game.Scripts.GamePlay.Projectile
             Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs, CharacterStats characterStats,
             CancellationToken cancellationToken)
         {
-            var hitDirection = (targetPosition - originPositionTransform.position).normalized;
+            var hitDirection = (targetPosition - originPositionTransform.position).normalized.ToXZPlane();
             var weaponProjectileData = weaponCurrentLevelData.projectileData;
             if (weaponCurrentLevelData.spreadType is SpreadType.Linear or SpreadType.LinearWithSpread)
             {
                 for (int i = 0; i < weaponCurrentLevelData.baseMultishot; i++)
                 {
-                    var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
-                        originPositionTransform.position, Quaternion.identity);
                     var targetDirection = hitDirection;
                     if (i > 0 && weaponCurrentLevelData.spreadType is SpreadType.LinearWithSpread)
                     {
                         int spreadCoefficient = i * 3;
                         targetDirection = Quaternion.AngleAxis(Random.Range(-spreadCoefficient, spreadCoefficient), Vector3.up) * hitDirection;
                     }
+                    var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
+                        originPositionTransform.position, Quaternion.FromToRotation(Vector3.forward, targetDirection));
                     projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                     await UniTask.Delay(projectileIntervalMs, cancellationToken: cancellationToken);
                 }
@@ -64,7 +64,7 @@ namespace Game.Scripts.GamePlay.Projectile
                 foreach (var (originPoint, targetDirection) in projectileSpreadData)
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab, originPoint,
-                        Quaternion.identity);
+                        Quaternion.FromToRotation(Vector3.forward, targetDirection));
                     projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                 }
             }

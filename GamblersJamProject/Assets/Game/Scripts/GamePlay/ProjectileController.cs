@@ -88,7 +88,7 @@ namespace Game.Scripts.GamePlay
             _characterStats = characterStats;
             _isEnemyProjectile = isEnemyProjectile;
             _remainingCollisions = projectileData.pierceValue;
-            _trajectory = new Vector3(direction.x, 0, direction.z) * projectileData.speed;
+            _trajectory = direction * projectileData.speed;
             OnCpuClockUpdate(GameTaskManager.Instance.CurrentCPUClockValue);
             ProjectileAutoDestroyTask(projectileData.duration, destroyCancellationToken).Forget();
         }
@@ -210,7 +210,7 @@ namespace Game.Scripts.GamePlay
                             if (ricochetCollider.CompareTag(_isEnemyProjectile ? PlayerTag : EnemyTag))
                             {
                                 var ricochetDirection = (ricochetCollider.transform.position - transform.position)
-                                    .normalized;
+                                    .normalized.ToXZPlane();
                                 InitializeProjectile(ricochetDirection, _projectileData, _isEnemyProjectile, _characterStats);
                                 _remainingCollisions++;
                                 break;
@@ -220,13 +220,13 @@ namespace Game.Scripts.GamePlay
                     }
                     case SplitProjectileEffectData splitEffect:
                     {
-                        var splitDirection = -_trajectory.normalized;
+                        var splitDirection = -_trajectory.normalized.ToXZPlane();
                         var splitSpreadData = ProjectileUtility.CalculateProjectileSpread(SpreadType.Circular,
                             splitEffect.quantity, transform.position, splitDirection);
                         foreach (var (originPoint, targetDirection) in splitSpreadData)
                         {
                             var newProjectile = Instantiate(splitEffect.splitProjectile.projectilePrefab, originPoint,
-                                Quaternion.identity);
+                                Quaternion.FromToRotation(Vector3.forward, targetDirection));
                             newProjectile.InitializeProjectile(targetDirection, splitEffect.splitProjectile,
                                 _isEnemyProjectile, _characterStats);
                             newProjectile.AddIgnoreCollision(hitObject.GetEntityId().ToString());
