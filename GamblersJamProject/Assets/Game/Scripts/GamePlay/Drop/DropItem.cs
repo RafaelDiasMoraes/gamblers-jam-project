@@ -33,6 +33,10 @@ namespace Game.Scripts.GamePlay.Drop
         public void SetGlitched(bool isGlitched)
         {
             IsGlitched = isGlitched || GlitchedEffect != null;
+            if (IsGlitched)
+            {
+                LevelText = "StackOverflowException";
+            }
         }
 
         public class GlitchEffect

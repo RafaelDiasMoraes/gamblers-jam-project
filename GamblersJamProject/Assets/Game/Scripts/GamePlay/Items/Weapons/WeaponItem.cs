@@ -24,11 +24,11 @@ namespace Game.Scripts.GamePlay.Weapons
         
         public bool LevelUp(bool glitchedLevelUp)
         {
-            if (IsMaxLevel && !glitchedLevelUp)
+            if (IsNonGlitchedMaxLevel && !glitchedLevelUp)
             {
                 return false;
             }
-            if (IsNonGlitchedMaxLevel)
+            if (IsMaxLevel)
             {
                 return false;
             }

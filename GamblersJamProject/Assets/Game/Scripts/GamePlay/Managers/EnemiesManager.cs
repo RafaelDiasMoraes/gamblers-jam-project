@@ -92,7 +92,11 @@ namespace Game.Scripts.GamePlay.Managers
                {
                   continue;
                }
-               SpawnEnemy(enemyWave);
+               EnemyCharacterController bossCharacterController = SpawnEnemy(enemyWave);
+               if (bossCharacterController != null)
+               {
+                  bossCharacterController.OnDie += OnBossDie;
+               }
                _bossSpawned = true;
                _glitchedBossSpawned = true;
             }
@@ -120,13 +124,19 @@ namespace Game.Scripts.GamePlay.Managers
          }
       }
 
+      private void OnBossDie(EnemyCharacterController characterController)
+      {
+         GameplayManager.Instance.OnPlayerWin();
+         characterController.OnDie -= OnBossDie;
+      }
+
       public void DisableEnemy(EnemyWaveState enemyWaveState, EnemyCharacterController enemyCharacterController)
       {
          enemyCharacterController.gameObject.SetActive(false);
          enemiesPool[enemyWaveState].Push(enemyCharacterController);
       }
       
-      public void SpawnEnemy(EnemyWaveState enemyWaveState)
+      public EnemyCharacterController SpawnEnemy(EnemyWaveState enemyWaveState)
       {
          var stack = enemiesPool[enemyWaveState];
          if (stack.Count > 0)
@@ -146,7 +156,9 @@ namespace Game.Scripts.GamePlay.Managers
                spawnDistance = bossSpawnDistance * 1.5f;
             }
             enemyCharacterController.Spawn(GetRandomSpawnPoint(spawnDistance));
+            return enemyCharacterController;
          }
+         return null;
       }
 
       private Vector3 GetRandomSpawnPoint(float spawnDistance)

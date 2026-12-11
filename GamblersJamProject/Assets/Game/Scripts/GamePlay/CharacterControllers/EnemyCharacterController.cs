@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Damage;
@@ -66,6 +67,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private DamageNumbersUI _damageNumbersUI;
     private Material _originalMaterial;
     private bool _isGlitched;
+
+    public event Action<EnemyCharacterController> OnDie;
 
     public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
     {
@@ -164,6 +167,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             ItemDropManager.Instance.RegisterChestGameObject(Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
                 Quaternion.AngleAxis(chestRandomRotation, Vector3.up)));
         }
+        OnDie?.Invoke(this);
     }
     
     public void UpdateEnemyMovement(Vector3 targetPosition)

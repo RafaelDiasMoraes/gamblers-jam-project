@@ -27,14 +27,15 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
         public bool IsNonGlitchedMaxLevel => CurrentLevel == EffectTriggers.Length - 2;
         public bool LevelUp(bool glitchedLevelUp)
         {
-            if (IsMaxLevel && !glitchedLevelUp)
+            if (IsNonGlitchedMaxLevel && !glitchedLevelUp)
             {
                 return false;
             }
-            if (IsNonGlitchedMaxLevel)
+            if (IsMaxLevel)
             {
                 return false;
             }
+
             int previousLevel = CurrentLevel;
             if (previousLevel >= 0)
             {

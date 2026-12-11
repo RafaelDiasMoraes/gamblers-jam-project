@@ -58,12 +58,12 @@ namespace Game.Scripts.GamePlay.Inventory
             PassiveItems = _passiveItems.Values;
         }
 
-        public void AddWeapon(WeaponData weapon)
+        public void AddWeapon(WeaponData weapon, bool isGlitched = false)
         {
 
             if (_weapons.TryGetValue(weapon.itemName, out var item))
             {
-                if (!item.LevelUp(GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved))
+                if (!item.LevelUp(isGlitched))
                 {
                     return;
                 }
@@ -90,12 +90,12 @@ namespace Game.Scripts.GamePlay.Inventory
             }
         }
 
-        public void AddPassiveItem(PassiveItemData passiveItem)
+        public void AddPassiveItem(PassiveItemData passiveItem, bool isGlitched = false)
         {
 
             if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
             {
-                if (!item.LevelUp(GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved))
+                if (!item.LevelUp(isGlitched))
                 {
                     return;
                 }

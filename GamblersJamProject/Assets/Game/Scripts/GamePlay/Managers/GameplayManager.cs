@@ -15,8 +15,6 @@ public class GameplayManager : MonoBehaviour
     private float BossStageGameTimeMinutes = 900;
     [SerializeField]
     private float GlitchedBossScoreThreshold = 2500;
-    [SerializeField]
-    private float GlitchedLevelUpScoreThreshold = 700;
 
     public event Action<int> OnStageChanged;
 
@@ -37,9 +35,7 @@ public class GameplayManager : MonoBehaviour
         get => _pauseCount > 0; 
         set => _pauseCount = value ? _pauseCount + 1 : Mathf.Max(_pauseCount -1, 0);
     }
-
-    public bool GlitchedLevelUpScoreThresholdAchieved => GlitchScore >= GlitchedLevelUpScoreThreshold;
-
+    
     private int _pauseCount = 0;
 
     private float _totalGameTime = 0;
@@ -125,7 +121,17 @@ public class GameplayManager : MonoBehaviour
     public void OnPlayerDeath()
     {
         IsPaused = true;
-        StartCoroutine(BasicUIManager.Instance.GetUI<DeathUI>().Open());
+        EndGameUI endGameUI = BasicUIManager.Instance.GetUI<EndGameUI>();
+        endGameUI.SetText("You Died!");
+        StartCoroutine(endGameUI.Open());
+    }
+
+    public void OnPlayerWin()
+    {
+        IsPaused = true;
+        EndGameUI endGameUI = BasicUIManager.Instance.GetUI<EndGameUI>();
+        endGameUI.SetText("You Won!");
+        StartCoroutine(endGameUI.Open());
     }
 
     public void TriggerOnEnemyTakeDamage(EnemyCharacterController enemyCharacterController)
@@ -149,7 +155,7 @@ public class GameplayManager : MonoBehaviour
 
     public void PauseGame()
     {
-        if (IsPaused || BasicUIManager.Instance.GetUI<DeathUI>().IsOpened)
+        if (IsPaused || BasicUIManager.Instance.GetUI<EndGameUI>().IsOpened)
         {
             return;
         }

@@ -121,7 +121,7 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved)
+                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
                         {
                             continue;
                         }
@@ -155,7 +155,7 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved)
+                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
                         {
                             continue;
                         }
@@ -221,7 +221,7 @@ namespace Game.Scripts.GamePlay.Drop
             {
                 return;
             }
-            
+            GameplayManager.Instance.IsPaused = false;
             if (item.IsGlitched && item.GlitchedEffect != null)
             {
                 GameplayManager.Instance.AddGlitchScore(100);
@@ -230,7 +230,6 @@ namespace Game.Scripts.GamePlay.Drop
                     glitchEffect.Value, glitchEffect.ModifierType);
                 return;
             }
-            GameplayManager.Instance.IsPaused = false;
             if (!ItemDataBase.Instance.ItemData.TryGetValue(item.ItemName, out BaseItemData itemData))
             {
                 Debug.LogWarning($"Failed to find Item: {item.ItemName} at ItemDataBase");
@@ -240,10 +239,10 @@ namespace Game.Scripts.GamePlay.Drop
             switch (itemData)
             {
                 case WeaponData weaponData:
-                    playerCharacterController.Inventory.AddWeapon(weaponData);
+                    playerCharacterController.Inventory.AddWeapon(weaponData, item.IsGlitched);
                     return;
                 case PassiveItemData passiveItemData:
-                    playerCharacterController.Inventory.AddPassiveItem(passiveItemData);
+                    playerCharacterController.Inventory.AddPassiveItem(passiveItemData, item.IsGlitched);
                     break;
                 default:
                     Debug.LogWarning($"Item type is not defined: {item.ItemName}");
