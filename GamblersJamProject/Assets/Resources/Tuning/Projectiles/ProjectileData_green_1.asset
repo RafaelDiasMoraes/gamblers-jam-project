@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfa009bb59b34c689a10f0634abc3c0e, type: 3}
   m_Name: ProjectileData_green_1
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
-  speed: 1
+  speed: 4
   pierceValue: -1
+  duration: 8
   projectileEffects:
   - {fileID: 11400000, guid: 08ddcc47b5dee4341a92e886c1ac977e, type: 2}
-  projectilePrefab: {fileID: 5068578601674384943, guid: e7fef2ba1e2cff245a5d4c1fb511bf9a, type: 3}
-  onHitVfxPrefab: {fileID: 2230199235582439938, guid: 086965b92ce1be7418524db6cacccb4c, type: 3}
+  projectilePrefab: {fileID: 5068578601674384943, guid: 323f8a1fa7cad2840bbe62e79da92408, type: 3}
+  onHitVfxPrefab: {fileID: 7354167470468428788, guid: 2887bd5ef45a7544199eeb8523d89c60, type: 3}
