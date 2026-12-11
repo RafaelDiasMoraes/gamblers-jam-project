@@ -74,11 +74,11 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
         
-        Reset();
+        ResetComponent();
         animator.SetBool(CastSpell, false);
     }
 
-    public void Reset()
+    public void ResetComponent()
     {
         _projectileCancelationToken?.Cancel();
         

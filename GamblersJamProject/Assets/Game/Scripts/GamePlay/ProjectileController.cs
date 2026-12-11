@@ -41,7 +41,7 @@ namespace Game.Scripts.GamePlay
             GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
         }
 
-        public void Reset()
+        public void ResetComponent()
         {
             Destroy(gameObject);
         }

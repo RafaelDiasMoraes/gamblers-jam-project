@@ -1,5 +1,5 @@
 
 public interface IResetComponent
 {
-    public void Reset();
+    public void ResetComponent();
 }

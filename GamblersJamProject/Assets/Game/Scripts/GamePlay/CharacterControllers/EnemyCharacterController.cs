@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Damage;
@@ -67,6 +68,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private Material _originalMaterial;
     private bool _isGlitched;
 
+    public event Action<EnemyCharacterController> OnDie;
+
     public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
     {
         _originalMaterial = meshRenderer.material;
@@ -96,7 +99,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         _gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
         gameObject.SetActive(false);
     }
-    public void Reset()
+    public void ResetComponent()
     {
         if (gameObject.activeInHierarchy)
         {
@@ -161,9 +164,10 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
             var chestPrefab = _isGlitched ? glitchedChestDropPrefab : chestDropPrefab;
-            Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
-                Quaternion.AngleAxis(chestRandomRotation, Vector3.up));
+            ItemDropManager.Instance.RegisterChestGameObject(Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
+                Quaternion.AngleAxis(chestRandomRotation, Vector3.up)));
         }
+        OnDie?.Invoke(this);
     }
     
     public void UpdateEnemyMovement(Vector3 targetPosition)

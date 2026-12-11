@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 8243169599193007108}
   - component: {fileID: 3693379293868818840}
   m_Layer: 5
-  m_Name: DeathUI
+  m_Name: EndGameUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -184,6 +184,7 @@ MonoBehaviour:
   root: {fileID: 6995810366178846388}
   fadeInDuration: 0.25
   fadeOutDuration: 0.25
+  endGameUIText: {fileID: 4677746197473415288}
 --- !u!1 &3468659602062513707
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,8 +247,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Drop.UI.DropItemElement
   nameText: {fileID: 0}
   descriptionText: {fileID: 4677746197473415288}
+  levelInfo: {fileID: 0}
   iconImage: {fileID: 0}
   chooseButton: {fileID: 7764675620865750468}
+  glitchEffect: {fileID: 0}
 --- !u!114 &9207900231278458055
 MonoBehaviour:
   m_ObjectHideFlags: 0

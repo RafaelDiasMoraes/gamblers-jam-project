@@ -80,7 +80,7 @@ public class AchievementsManager : MonoBehaviour, IResetComponent
         AddToGoal(AchievementType.KillEnemiesInOneGame, 1);
     }
 
-    public void Reset()
+    public void ResetComponent()
     {
         achievementsDictionary.Clear();
 

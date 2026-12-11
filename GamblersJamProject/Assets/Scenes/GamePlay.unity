@@ -181899,6 +181899,7 @@ MonoBehaviour:
   DelayToIncrementStage: 10
   BossStageGameTimeMinutes: 60
   GlitchedBossScoreThreshold: 120
+  GlitchedLevelUpScoreThreshold: 700
 --- !u!4 &1349760158
 Transform:
   m_ObjectHideFlags: 0
@@ -259261,18 +259262,6 @@ PrefabInstance:
     - target: {fileID: 1767110244330419078, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 4907250831672783076, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
-      propertyPath: baseCritChance
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4907250831672783076, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
-      propertyPath: baseAttackSpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4907250831672783076, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
-      propertyPath: basePercentDamageModifier
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4955878633976862505, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
       propertyPath: intClockMap
