@@ -161,8 +161,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
             var chestPrefab = _isGlitched ? glitchedChestDropPrefab : chestDropPrefab;
-            Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
+            var chest = Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
                 Quaternion.AngleAxis(chestRandomRotation, Vector3.up));
+            IndicatorUI.Instance.AddIndicator(IndicatorType.Chest, chest.transform);
         }
     }
     
@@ -266,6 +267,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             _gameplayHUD.ToggleBossHud(true);
             _gameplayHUD.UpdateBossHealthSlider(stats.CurrentHealth, stats.CurrentMaxHealthWithModifiers,
                 isGlitchedBossEnemy);
+            
+            IndicatorUI.Instance.AddIndicator(IndicatorType.Boss, transform);
         }
         OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
