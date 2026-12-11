@@ -72,9 +72,9 @@ public class CharacterStats : MonoBehaviour
       _statModifierManager.OnStatModified += HandleOnStatModified;
       if (_glitchedStats)
       {
-         _statModifierManager.AddStat(StatsType.Health, 1.5f, ModifierType.BasePercent);
-         _statModifierManager.AddStat(StatsType.Speed, 1.5f, ModifierType.BasePercent);
-         _statModifierManager.AddStat(StatsType.AttackSpeed, 1.5f, ModifierType.BasePercent);
+         _statModifierManager.AddStat(StatsType.Health, 0.5f, ModifierType.BasePercent);
+         _statModifierManager.AddStat(StatsType.Speed, 0.5f, ModifierType.BasePercent);
+         _statModifierManager.AddStat(StatsType.AttackSpeed, 0.5f, ModifierType.BasePercent);
       }
       isDead = false;
       DamageTaken = 0;
@@ -91,7 +91,6 @@ public class CharacterStats : MonoBehaviour
    private void OnCpuClockUpdate(int value)
    {
       float speedModifier = value >= 5 ? (value - 5) / 8f : (value - 5) / 10f;
-      _speedClockModifier = 1 + speedModifier;
       _speedClockModifier = 1 + speedModifier;
       HandleOnStatModified(StatsType.Speed);
       HandleOnStatModified(StatsType.AttackSpeed);

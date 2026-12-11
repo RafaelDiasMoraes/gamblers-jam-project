@@ -196,7 +196,7 @@ namespace Game.Scripts.GamePlay.Drop
                 return;
             }
             
-            if (item.IsGlitched)
+            if (item.IsGlitched && item.GlitchedEffect != null)
             {
                 GameplayManager.Instance.AddGlitchScore(100);
                 DropItem.GlitchEffect glitchEffect = item.GlitchedEffect;
