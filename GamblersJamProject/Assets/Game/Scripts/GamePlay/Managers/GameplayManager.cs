@@ -23,7 +23,7 @@ public class GameplayManager : MonoBehaviour
     public int Stage { get; private set; }
     public float GlitchScore { get; private set; } = 0;
     public bool BossStage => _totalGameTime >= BossStageGameTimeMinutes;
-    public bool GlitchedBossStage => GlitchScore >= GlitchedBossScoreThreshold;
+    public bool GlitchedBossStage { get; private set; } = false;
     public float TimeUntilBossStage => BossStageGameTimeMinutes - _totalGameTime;
     public float GlitchedTime => _totalGameTime - BossStageGameTimeMinutes;
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
@@ -39,6 +39,7 @@ public class GameplayManager : MonoBehaviour
     private float _totalGameTime = 0;
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
+
     private void Awake()
     {
         Instance = this;
@@ -65,11 +66,11 @@ public class GameplayManager : MonoBehaviour
 
     public void ResetGame(bool skipInitializationRoutine = false)
     {
-        Stage = 0;
+        Stage = 1;
         StageTimerCount = 0;
         _totalGameTime = 0;
         GlitchScore = 0;
-
+        GlitchedBossStage = false;
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
        foreach (var reset in resetComponents)
@@ -93,22 +94,25 @@ public class GameplayManager : MonoBehaviour
             return;
         }
 
-        bool glitchedSpeed = GameTaskManager.Instance.CurrentCPUClockValue > 5;
-        float overclockTimeModifier = glitchedSpeed
-            ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
-            : 1f;
-        _totalGameTime += Time.deltaTime;
-        if (glitchedSpeed)
+        if (!IsPaused)
         {
-            GlitchScore += Time.deltaTime * overclockTimeModifier;
-        }
-        StageTimerCount += Time.deltaTime * overclockTimeModifier;
-        if (StageTimerCount >= DelayToIncrementStage)
-        {
-            StageTimerCount = 0;
-            Stage++;
-            Debug.Log($"Stage: {Stage}");
-            OnStageChanged?.Invoke(Stage);
+            bool glitchedSpeed = GameTaskManager.Instance.CurrentCPUClockValue > 5;
+            float overclockTimeModifier = glitchedSpeed
+                ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
+                : 1f;
+            _totalGameTime += Time.deltaTime;
+            if (glitchedSpeed)
+            {
+                AddGlitchScore(Time.deltaTime * overclockTimeModifier);
+            }
+            StageTimerCount += Time.deltaTime * overclockTimeModifier;
+            if (StageTimerCount >= DelayToIncrementStage)
+            {
+                StageTimerCount = 0;
+                Stage++;
+                Debug.Log($"Stage: {Stage}");
+                OnStageChanged?.Invoke(Stage);
+            }
         }
     }
 
@@ -123,9 +127,13 @@ public class GameplayManager : MonoBehaviour
         OnEnemyTakeDamage?.Invoke(enemyCharacterController);
     }
 
-    public void AddGlitchScore(int value)
+    public void AddGlitchScore(float value)
     {
         GlitchScore += value;
+        if (!GlitchedBossStage && GlitchScore >= GlitchedBossScoreThreshold && !BossStage)
+        {
+            GlitchedBossStage = true;
+        }
     }
 
     public void PauseGame()

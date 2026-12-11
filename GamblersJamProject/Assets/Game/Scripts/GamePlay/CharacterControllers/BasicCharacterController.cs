@@ -54,7 +54,7 @@ public class BasicCharacterController : MonoBehaviour
         
         _speed = Vector3.ClampMagnitude(_speed, _maxSpeed);
         
-        if (GameTaskManager.Instance.CurrentCPUClockValue < 5)
+        if (GameTaskManager.Instance.CurrentCPUClockValue < 4)
         {
             _frameIncrement += Time.fixedDeltaTime;
             float frameTime = GameTaskManager.Instance.CurrentCpuSpeedFrameTime;
@@ -62,7 +62,7 @@ public class BasicCharacterController : MonoBehaviour
             {
                 _speed.y = -9.98f * frameTime;
                 
-                characterController.Move(_speed * frameTime / 2);
+                characterController.Move(_speed * (frameTime / 2));
                 _frameIncrement = 0;
                 UpdateRotation();
             }

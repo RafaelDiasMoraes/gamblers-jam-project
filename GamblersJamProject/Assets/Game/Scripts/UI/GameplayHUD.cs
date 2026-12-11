@@ -61,17 +61,16 @@ namespace Game.Scripts.UI
       }
 
       float timeUntilBoss = GameplayManager.Instance.TimeUntilBossStage;
+      bool showGlitchTimer = timeUntilBoss <= 0 && GameplayManager.Instance.GlitchedBossStage;
       if (timeUntilBoss > 0)
       {
         var time = TimeSpan.FromSeconds(timeUntilBoss);
         gameTimerText.text = time.ToString(@"mm\:ss");
       }
-      else
+      else if(showGlitchTimer)
       {
         glitchedGameTimerText.text = $"-00:{(GameplayManager.Instance.GlitchedTime < 10 ? "0" : "")}{GameplayManager.Instance.GlitchedTime.ToString(CultureInfo.InvariantCulture)}";
       }
-
-      bool showGlitchTimer = timeUntilBoss <= 0 && GameplayManager.Instance.GlitchedBossStage;
       gameTimerText.gameObject.SetActive(timeUntilBoss > 0 && !showGlitchTimer);
       glitchedGameTimerText.gameObject.SetActive(showGlitchTimer);
     }
@@ -98,16 +97,17 @@ namespace Game.Scripts.UI
     {
       if (enabled)
       {
+        current = Mathf.Max(0, current);
         if (useGlitch)
         {
-          bossHealthSliderGlitched.value = current;
           bossHealthSliderGlitched.maxValue = maxHealth;
+          bossHealthSliderGlitched.value = current;
           bossHealthTextGlitched.text = $"{current:0000000}.{int.MaxValue / Random.Range(1, 10)}";
         }
         else
         {
-          bossHealthSlider.value = current;
           bossHealthSlider.maxValue = maxHealth;
+          bossHealthSlider.value = current;
           bossHealthText.text = current.ToString("0");
         }
         bossHealthSlider.gameObject.SetActive(!useGlitch);
