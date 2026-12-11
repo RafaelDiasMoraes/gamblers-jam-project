@@ -53,7 +53,7 @@ namespace Game.Scripts.GamePlay.Projectile
                     }
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
                         originPositionTransform.position, Quaternion.FromToRotation(Vector3.forward, targetDirection));
-                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, _characterStats);
+                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                     await UniTask.Delay(projectileIntervalMs, cancellationToken: cancellationToken);
                 }
             }
@@ -65,7 +65,7 @@ namespace Game.Scripts.GamePlay.Projectile
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab, originPoint,
                         Quaternion.FromToRotation(Vector3.forward, targetDirection));
-                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, _characterStats);
+                    projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                 }
             }
         }
