@@ -17,9 +17,9 @@ namespace Game.Scripts.GamePlay.Inventory
         private readonly Dictionary<string, IItem> _passiveItems = new ();
         private int _maxItemCount;
         private PlayerCharacterController _playerCharacterController;
-        
-        public IReadOnlyCollection<IItem> Weapons => _weapons.Values;
-        public IReadOnlyCollection<IItem> PassiveItems => _passiveItems.Values;
+
+        public IReadOnlyCollection<IItem> Weapons { get; private set; } = new List<IItem>();
+        public IReadOnlyCollection<IItem> PassiveItems { get; private set; } = new List<IItem>();
         public int MaxItemCount => _maxItemCount;
 
 #if UNITY_EDITOR
@@ -53,7 +53,9 @@ namespace Game.Scripts.GamePlay.Inventory
         public void Reset()
         {
             _weapons.Clear();
+            Weapons = _weapons.Values;
             _passiveItems.Clear();
+            PassiveItems = _passiveItems.Values;
         }
 
         public void AddWeapon(WeaponData weapon)
@@ -74,6 +76,7 @@ namespace Game.Scripts.GamePlay.Inventory
             }
             WeaponItem newWeapon = new (weapon, OnCooldownUpdated);
             _weapons.Add(weapon.itemName, newWeapon);
+            Weapons = _weapons.Values;
             if (_maxItemCount > intClockMap.ClockIntMap[5])
             {
                 GameplayManager.Instance.AddGlitchScore(_maxItemCount * 10);
@@ -107,6 +110,7 @@ namespace Game.Scripts.GamePlay.Inventory
             }
             PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
             _passiveItems.Add(passiveItem.itemName, newPassiveItem);
+            PassiveItems = _passiveItems.Values;
             newPassiveItem.ApplyEffects(_playerCharacterController);
             
             UpdateUI();

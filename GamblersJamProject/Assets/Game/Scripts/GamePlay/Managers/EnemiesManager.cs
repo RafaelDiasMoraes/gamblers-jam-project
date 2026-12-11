@@ -190,7 +190,7 @@ namespace Game.Scripts.GamePlay.Managers
          return points;
       }
 
-      public void Reset()
+      public void ResetComponent()
       {
          Initialize();
       }

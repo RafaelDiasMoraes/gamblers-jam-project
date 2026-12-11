@@ -96,7 +96,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         _gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
         gameObject.SetActive(false);
     }
-    public void Reset()
+    public void ResetComponent()
     {
         if (gameObject.activeInHierarchy)
         {
@@ -161,8 +161,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
             var chestPrefab = _isGlitched ? glitchedChestDropPrefab : chestDropPrefab;
-            Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
-                Quaternion.AngleAxis(chestRandomRotation, Vector3.up));
+            ItemDropManager.Instance.RegisterChestGameObject(Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
+                Quaternion.AngleAxis(chestRandomRotation, Vector3.up)));
         }
     }
     

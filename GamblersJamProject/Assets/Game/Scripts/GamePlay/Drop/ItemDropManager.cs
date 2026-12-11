@@ -35,6 +35,7 @@ namespace Game.Scripts.GamePlay.Drop
         private bool _isDropping;
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
+        private HashSet<GameObject> _chestGameObjects = new ();
         
         public int TotalDropCount { get; private set; }
 
@@ -50,14 +51,24 @@ namespace Game.Scripts.GamePlay.Drop
             CheckDropRequest(destroyCancellationToken).Forget();
         }
         
-        public void Reset()
+        public void ResetComponent()
         {
             TotalDropCount = 0;
+            foreach (GameObject chestGameObject in _chestGameObjects)
+            {
+                Destroy(chestGameObject);
+            }
+            _chestGameObjects.Clear();
         }
 
         public void IncrementDropCount()
         {
             TotalDropCount++;
+        }
+
+        public void RegisterChestGameObject(GameObject chestGameObject)
+        {
+            _chestGameObjects.Add(chestGameObject);
         }
         
         public void RequestDrop(bool isGlitchedChest = false)

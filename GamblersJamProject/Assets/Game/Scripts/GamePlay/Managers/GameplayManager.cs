@@ -78,10 +78,10 @@ public class GameplayManager : MonoBehaviour
         GlitchScore = 0;
         GlitchedBossStage = false;
         
-       var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item.GetComponent<IResetComponent>());
+       var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item as IResetComponent);
        foreach (var reset in resetComponents)
        {
-           reset?.Reset();
+           reset?.ResetComponent();
        }
 
        if (skipInitializationRoutine)
