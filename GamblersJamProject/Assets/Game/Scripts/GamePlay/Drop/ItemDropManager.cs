@@ -262,7 +262,7 @@ namespace Game.Scripts.GamePlay.Drop
                 int randomSpriteIndex = UnityEngine.Random.Range(0, spriteOptions.Count);
                 int randomStatIndex = UnityEngine.Random.Range(0, allStatsType.Count);
                 int randomNameIndex = UnityEngine.Random.Range(0, nameOptions.Count);
-                float randomValue = UnityEngine.Random.Range(1, 21)/100f;
+                float randomValue = UnityEngine.Random.Range(1, 11)/100f;
                 Sprite randomSprite = spriteOptions[randomSpriteIndex];
                 string randomName = nameOptions[randomNameIndex];
                 StatsType randomEffect = allStatsType[randomStatIndex];
