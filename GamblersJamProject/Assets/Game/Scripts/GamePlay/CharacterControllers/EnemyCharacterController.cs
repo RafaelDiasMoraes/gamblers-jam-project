@@ -150,6 +150,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         float nextTime = Time.time + DeathAnimationTime;
         yield return new WaitUntil(() => Time.time > nextTime && !GameplayManager.Instance.IsPaused);
         
+        GameplayManager.Instance.TriggerOnEnemyDied(this);
         EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
 
         var dropManager = ItemDropManager.Instance;

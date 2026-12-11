@@ -29,14 +29,14 @@ public class BasicSceneManager : MonoBehaviour
 
       yield return windowsUI.Open();
       
-      var gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
-
-      yield return gameplayHUD.Open();
-      
       while (!gamePlaySceneLoading.isDone)
       {
          yield return null;
       }
+      
+      var gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
+
+      yield return gameplayHUD.Open();
 
       var elapsedTime = Time.time - initialTime;
       

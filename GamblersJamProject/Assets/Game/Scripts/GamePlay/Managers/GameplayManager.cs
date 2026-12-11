@@ -19,6 +19,7 @@ public class GameplayManager : MonoBehaviour
     public event Action<int> OnStageChanged;
 
     public event Action<EnemyCharacterController> OnEnemyTakeDamage;
+    public event Action<EnemyCharacterController> OnEnemyDied;
     
     public int Stage { get; private set; }
     public float GlitchScore { get; private set; } = 0;
@@ -127,6 +128,11 @@ public class GameplayManager : MonoBehaviour
         OnEnemyTakeDamage?.Invoke(enemyCharacterController);
     }
 
+    public void TriggerOnEnemyDied(EnemyCharacterController enemyCharacterController)
+    {
+        OnEnemyDied?.Invoke(enemyCharacterController);
+    }
+
     public void AddGlitchScore(float value)
     {
         GlitchScore += value;
@@ -134,5 +140,16 @@ public class GameplayManager : MonoBehaviour
         {
             GlitchedBossStage = true;
         }
+    }
+
+    public void PauseGame()
+    {
+        if (IsPaused || BasicUIManager.Instance.GetUI<DeathUI>().IsOpened)
+        {
+            return;
+        }
+        IsPaused = true;
+
+        StartCoroutine(BasicUIManager.Instance.GetUI<PauseUI>().Open());
     }
 }

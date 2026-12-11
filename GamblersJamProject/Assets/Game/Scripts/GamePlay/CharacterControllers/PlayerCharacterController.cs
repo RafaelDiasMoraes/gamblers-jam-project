@@ -38,6 +38,9 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     private InputActionReference attack;
     
     [SerializeField]
+    private InputActionReference escape;
+    
+    [SerializeField]
     private AnimatorEvents animatorEvents;
     
     [SerializeField]
@@ -67,6 +70,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         stats.OnSpeedChange += OnSpeedChange;
         animatorEvents.OnAttack += OnAttack;
+        
       
         //test events
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
@@ -157,6 +161,11 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     // Update is called once per frame
     void Update()
     {
+        if (CustomPlayerInputManager.Instance.PlayerInputActions.Player.Escape.IsPressed())
+        {
+            GameplayManager.Instance.PauseGame();
+        }
+        
         if (GameplayManager.Instance.IsPaused)
         {
             animator.enabled = false;
