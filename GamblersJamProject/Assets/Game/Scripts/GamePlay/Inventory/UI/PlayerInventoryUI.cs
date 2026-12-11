@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.GamePlay.Inventory.Component;
+using Game.Scripts.GamePlay.Items.PassiveItems;
+using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 
 namespace Game.Scripts.GamePlay.Inventory
@@ -11,6 +13,10 @@ namespace Game.Scripts.GamePlay.Inventory
         [SerializeField] private Transform passiveItemsRoot;
         [SerializeField] private InventoryItem[] weaponItems;
         [SerializeField] private InventoryItem[] passiveItems;
+        
+        private readonly Dictionary<string, InventoryItem> _weaponsViewDict = new ();
+        private readonly Dictionary<string, InventoryItem> _passiveItemsViewDict = new ();
+        
 
         public void Initialize(int maxPossibleAmount)
         {
@@ -27,30 +33,52 @@ namespace Game.Scripts.GamePlay.Inventory
         
         public void PopulateWeapons(IReadOnlyCollection<IItem> weapons, int currentMaxAmount)
         {
-            PopulateItems(weapons, currentMaxAmount, weaponItems);
+            PopulateItems(weapons, currentMaxAmount, weaponItems, _weaponsViewDict);
+        }
+
+        public void UpdateWeapon(IItem weapon)
+        {
+            if (_weaponsViewDict.TryGetValue(weapon.Name, out InventoryItem view))
+            {
+                UpdateItem(weapon, view);
+            }
         }
 
         public void PopulatePassiveItems(IReadOnlyCollection<IItem> passiveItemsData, int currentMaxAmount)
         {
-            PopulateItems(passiveItemsData, currentMaxAmount, passiveItems);
+            PopulateItems(passiveItemsData, currentMaxAmount, passiveItems, _passiveItemsViewDict);
+        }
+        
+        public void UpdatePassiveItem(IItem passiveItem)
+        {
+            if (_passiveItemsViewDict.TryGetValue(passiveItem.Name, out InventoryItem view))
+            {
+                UpdateItem(passiveItem, view);
+            }
         }
 
-        private void PopulateItems(IReadOnlyCollection<IItem> items, int currentMaxAmount, InventoryItem[] itemViewList)
+        private void PopulateItems(IReadOnlyCollection<IItem> items, int currentMaxAmount, InventoryItem[] itemViewList, Dictionary<string, InventoryItem> itemViewDictionary)
         {
             int i = 0;
-            foreach (var item in items)
+            itemViewDictionary.Clear();
+            foreach (IItem item in items)
             {
                 int index = i;
                 bool hasSlot = currentMaxAmount > i;
                 SpriteProvider.Instance.RequestSpriteCallback(item.IconPath, sprite =>
                 {
                     itemViewList[index].SetItem(sprite, item.CurrentLevel);
+                    if (item is WeaponItem weaponItem)
+                    {
+                        itemViewList[index].SetCooldown(weaponItem.CurrentCooldown, weaponItem.GetMaxCooldown());
+                    }
                 });
                 itemViewList[i].gameObject.SetActive(true);
                 if (!hasSlot)
                 {
                     itemViewList[i].SetDisabledItem();
                 }
+                itemViewDictionary.TryAdd(item.Name, itemViewList[index]);
                 i++;
             }
 
@@ -66,6 +94,15 @@ namespace Game.Scripts.GamePlay.Inventory
                 {
                     itemViewList[i].gameObject.SetActive(false);
                 }
+            }
+        }
+        
+        private void UpdateItem(IItem item, InventoryItem inventoryItem)
+        {
+            inventoryItem.SetData(item.CurrentLevel);
+            if (item is WeaponItem weaponItem)
+            {
+                inventoryItem.SetCooldown(weaponItem.CurrentCooldown, weaponItem.GetMaxCooldown());
             }
         }
     }
