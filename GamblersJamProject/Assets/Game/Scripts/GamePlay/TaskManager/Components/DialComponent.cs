@@ -26,13 +26,13 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
 
         private int _stepAmount;
         private float _angleStepAmount;
-        private float _initialDragRotation;
+        private float _previousDragRotation = -1;
         public void Initialize(int stepAmount, Canvas canvas)
         {
             _stepAmount = stepAmount;
             _angleStepAmount = (Mathf.Abs(minMaxZRotation.x) + Mathf.Abs(minMaxZRotation.y)) / stepAmount;
             dragElement.Initialize(dialRoot, minMaxZRotation, _angleStepAmount, canvas);
-            dragElement.OnDialChanged += HandleOnDialStarted;
+            dragElement.OnDialStarted += HandleOnDialStarted;
             dragElement.OnDialChanged += HandleOnDialChanged;
             dragElement.OnDialFinished += HandleOnDialFinished;
             UpdateDial(0);
@@ -66,7 +66,7 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         
         private void HandleOnDialStarted(float angle)
         {
-            _initialDragRotation = angle;
+            _previousDragRotation = angle;
         }
 
         private void HandleOnDialChanged(float angle)
@@ -78,7 +78,7 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         {
 
             dialRoot.localEulerAngles = new Vector3(0, 0, angle);
-            if (Mathf.Approximately(_initialDragRotation, angle))
+            if (Mathf.Approximately(_previousDragRotation, angle))
             {
                 return;
             }
