@@ -24,11 +24,12 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels
             {
                 return;
             }
-            _currentHealth = current;
+
             if (current >= _currentHealth)
             {
                 return;
             }
+            _currentHealth = current;
             
             BaseApply(_playerCharacterController);
         }

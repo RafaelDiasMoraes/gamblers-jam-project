@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData_base
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: base
-  itemPath: Temp/InventoryIcons/weapon_eye_orb
+  itemPath: InventoryIcons/weapon_eye_orb
   isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: 0d0b7ffd57bf29243a12c733be18ad9d, type: 2}

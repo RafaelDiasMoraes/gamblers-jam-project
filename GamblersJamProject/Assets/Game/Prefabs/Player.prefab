@@ -78,7 +78,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterHealth
   baseHealth: 100
-  baseHealthRegen: 1
+  baseHealthRegen: 0.1
   baseSpeed: 10
   basePercentDamageModifier: 1
   baseCritChance: 0.1

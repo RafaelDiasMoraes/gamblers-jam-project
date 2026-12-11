@@ -57,7 +57,7 @@ namespace Game.Scripts.GamePlay.Drop.DescriptionGenerator
 
         private static bool IsPercentageValue(StatsType statsType)
         {
-            return statsType == StatsType.PercentDamage || statsType == StatsType.CriticalChance;
+            return statsType == StatsType.PercentDamage || statsType == StatsType.CriticalChance || statsType == StatsType.AttackSpeed;
         }
 
         public static string GetComparePassiveItemEffectData(PassiveItemEffectDataValues data1,
@@ -195,7 +195,7 @@ namespace Game.Scripts.GamePlay.Drop.DescriptionGenerator
                     }
                     ConditionType triggerConditionType = (ConditionType)conditionTypeEnumInt;
                     string percentString = parameters[0].ToString("P0", CultureInfo.InvariantCulture);
-                    return $"When health is {ConditionTypeToString(triggerConditionType)} as {percentString}";
+                    return $"When health is {ConditionTypeToString(triggerConditionType)} {percentString}:";
                 }
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -206,12 +206,12 @@ namespace Game.Scripts.GamePlay.Drop.DescriptionGenerator
         {
             return conditionType switch
             {
-                ConditionType.Equal => "Equal",
-                ConditionType.NotEqual => "Not Equal",
-                ConditionType.LessThan => "Less Than",
-                ConditionType.LessThanOrEqual => "Less Than Or Equal",
-                ConditionType.GreaterThan => "Greater Than",
-                ConditionType.GreaterThanOrEqual => "Greater Than Or Equal",
+                ConditionType.Equal => "equals",
+                ConditionType.NotEqual => "not equals",
+                ConditionType.LessThan => "less than",
+                ConditionType.LessThanOrEqual => "less than or equal",
+                ConditionType.GreaterThan => "greater than",
+                ConditionType.GreaterThanOrEqual => "greater than or equal",
                 _ => throw new ArgumentOutOfRangeException(nameof(conditionType), conditionType, null)
             };
         }

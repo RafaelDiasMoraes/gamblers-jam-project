@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Destroyer Vial
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Destroyer Vial
+  itemPath: InventoryIcons/item_onLowHealthDamageBoost
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: 98043bdc70c001f458ee123af7660662, type: 2}
+  - {fileID: 11400000, guid: 3984d4fe9a394384abbe963f751b8456, type: 2}
+  - {fileID: 11400000, guid: 5bf948518e2df384687ab2904cfc07a2, type: 2}
+  - {fileID: 11400000, guid: d3c53810bcbbfdb408a86e5524a6b2fd, type: 2}
+  - {fileID: 11400000, guid: 66739f1c5fc83204cb4829d655b4758b, type: 2}
+  - {fileID: 11400000, guid: f339214d662e5ef4587e77a65d9dcbe8, type: 2}

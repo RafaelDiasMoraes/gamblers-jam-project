@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: WyvernMandible
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Wyvern Mandible
+  itemPath: InventoryIcons/item_crit_chance
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: bd5ec87e8c36a594e9e28ceaf18bb97b, type: 2}
+  - {fileID: 11400000, guid: 75336b164027d914a80be9bc15a659c6, type: 2}
+  - {fileID: 11400000, guid: a8c7e3948614a6c42bccf8f73dbd28f6, type: 2}
+  - {fileID: 11400000, guid: 9a451faf33ac1be40ba6c133df67fa2c, type: 2}
+  - {fileID: 11400000, guid: 51ad4c5dc86eb5945874af7f2599a980, type: 2}
+  - {fileID: 11400000, guid: 28790302ba32ff040bdf0863e77c1585, type: 2}

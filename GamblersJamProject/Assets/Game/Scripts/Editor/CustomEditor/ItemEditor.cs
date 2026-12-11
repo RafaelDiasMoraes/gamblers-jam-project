@@ -8,7 +8,7 @@ namespace Game.Scripts.Editor.CustomEditor
     [UnityEditor.CustomEditor(typeof(BaseItemData), true)]
     public class ItemEditor : UnityEditor.Editor
     {
-        private static string _iconPath = "Temp/InventoryIcons";
+        private static string _iconPath = "InventoryIcons";
         private string[] _iconNames;
 
         private void OnEnable()

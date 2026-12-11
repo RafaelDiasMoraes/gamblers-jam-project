@@ -36,7 +36,7 @@ namespace Game.Scripts.GamePlay.Drop.DescriptionGenerator
                     valueText = TextGeneratorUtils.LoseTextStrikeThrough(string.Format(textPattern, currentValueText));
                 }else if (compareValue.Value > currentValue)
                 {
-                    valueText = string.Format(textPattern, $"{TextGeneratorUtils.LoseTextStrikeThrough(valueText)} {TextGeneratorUtils.GainText(compareValueText)}");
+                    valueText = string.Format(textPattern, $"{TextGeneratorUtils.LoseTextStrikeThrough(currentValueText)} {TextGeneratorUtils.GainText(compareValueText)}");
                 }
             }else if (compareValue.Value > 0)
             {

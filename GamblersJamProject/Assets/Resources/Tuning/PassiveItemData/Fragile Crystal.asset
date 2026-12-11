@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Fragile Crystal
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Fragile Crystal
+  itemPath: InventoryIcons/item_fragileCrystal
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: 504d4ff105da1244fbc9dd26952812ec, type: 2}
+  - {fileID: 11400000, guid: fa4de1c189a0391468b706e5065d4098, type: 2}
+  - {fileID: 11400000, guid: cdc6ca8b771c302419a7be237c0b24a0, type: 2}
+  - {fileID: 11400000, guid: 301ea00fbb107bf479cd6a06f8b9c31a, type: 2}
+  - {fileID: 11400000, guid: 134b62cc2f2ee214c87642672393f836, type: 2}
+  - {fileID: 11400000, guid: 1f82faec0921b2c4caf9ea3e2d91e21b, type: 2}

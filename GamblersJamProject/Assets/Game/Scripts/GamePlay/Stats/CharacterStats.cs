@@ -209,7 +209,7 @@ public class CharacterStats : MonoBehaviour
       while (!token.IsCancellationRequested)
       {
          await UniTask.Yield(token);
-         if (CurrentHealthRegen >= 0)
+         if (CurrentHealthRegen <= 0 || GameplayManager.Instance.IsPaused)
          {
             continue;
          }

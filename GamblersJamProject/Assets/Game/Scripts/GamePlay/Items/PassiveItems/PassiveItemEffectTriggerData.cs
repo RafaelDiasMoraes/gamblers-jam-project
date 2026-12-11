@@ -28,9 +28,9 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
         {
             StatsType statsType = effect.effectStatsType;
 
-            long? duration = durationInSeconds <= 0
+            float? duration = durationInSeconds <= 0
                 ? null
-                : DateTime.UtcNow.AddSeconds(durationInSeconds).Ticks;
+                : GameplayManager.Instance.TotalGameTime + durationInSeconds;
             bool updated = false;
             if (duration != null && effectId > 0)
             {

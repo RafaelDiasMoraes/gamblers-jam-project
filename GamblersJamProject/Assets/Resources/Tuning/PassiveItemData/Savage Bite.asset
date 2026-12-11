@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Savage Bite
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Savage Bite
+  itemPath: InventoryIcons/item_crit_damage
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: d9211f03b4fe2254799703961b3e3c12, type: 2}
+  - {fileID: 11400000, guid: b69b074d97d3f8241bd4c193febf8707, type: 2}
+  - {fileID: 11400000, guid: f71ddbf3038323647b567f681bdb3110, type: 2}
+  - {fileID: 11400000, guid: e69957ad9f798234391f7f8390213392, type: 2}
+  - {fileID: 11400000, guid: c31e2a6266d9f74418b07454d06c5f6a, type: 2}
+  - {fileID: 11400000, guid: 26548c51ee3dcac48b7288ae3c752883, type: 2}

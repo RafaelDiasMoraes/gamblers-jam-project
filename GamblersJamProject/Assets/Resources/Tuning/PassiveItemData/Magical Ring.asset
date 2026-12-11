@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Magical Ring
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Magical Ring
+  itemPath: InventoryIcons/item_damage
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: e1a15acc74061b34aa56f54cd70f61b6, type: 2}
+  - {fileID: 11400000, guid: 23b76877a88311b42a8114fec6e501ae, type: 2}
+  - {fileID: 11400000, guid: 14575517668ca6c40ba6d0c4364c063e, type: 2}
+  - {fileID: 11400000, guid: 40627a81d8b19a0499d6741e7824c06c, type: 2}
+  - {fileID: 11400000, guid: d2afbb46328c2cb479d61237a32a11ad, type: 2}
+  - {fileID: 11400000, guid: 7db9f6b4f1cd7f445a81631d0856195b, type: 2}

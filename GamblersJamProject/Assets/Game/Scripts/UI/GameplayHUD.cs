@@ -13,6 +13,8 @@ namespace Game.Scripts.UI
   {
     [SerializeField]
     private Slider HealthSlider;
+    [SerializeField]
+    private TextMeshProUGUI healthText;
 
     [SerializeField] private GameObject bossHealthRoot;
     [SerializeField] private Slider bossHealthSlider;
@@ -86,6 +88,7 @@ namespace Game.Scripts.UI
     {
       HealthSlider.maxValue = maxHealth;
       HealthSlider.value = current;
+      healthText.text = $"{current:0}/{maxHealth:0}";
     }
 
     public void ToggleBossHud(bool bossHudEnabled)

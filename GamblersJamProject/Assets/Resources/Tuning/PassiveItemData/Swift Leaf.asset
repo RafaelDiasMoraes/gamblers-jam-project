@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Swift Leaf
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Swift Leaf
+  itemPath: InventoryIcons/item_speed
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: f26dc5d429c72c9419d3034267a341c5, type: 2}
+  - {fileID: 11400000, guid: eea7678efdd97e34b862c2ed786f0ca6, type: 2}
+  - {fileID: 11400000, guid: ab7f1815810c5294f95a213252a05826, type: 2}
+  - {fileID: 11400000, guid: 35532e4df2174ad49bb6393c46ccd757, type: 2}
+  - {fileID: 11400000, guid: 6f5865006dd73bf46ba962029b264c4b, type: 2}
+  - {fileID: 11400000, guid: 23dc43d5355192b44b5ef6e9250cdbcd, type: 2}

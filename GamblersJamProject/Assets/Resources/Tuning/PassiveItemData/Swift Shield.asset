@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Swift Shield
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Swift Shield
+  itemPath: InventoryIcons/item_onHurt_AtkSpeed
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: b757e0d29472b8843bd912164dfa1e1b, type: 2}
+  - {fileID: 11400000, guid: 074ca1ea8da847d41ae18dae69996942, type: 2}
+  - {fileID: 11400000, guid: 661cea5ec2fe1294684cdb2b6dbfe6e8, type: 2}
+  - {fileID: 11400000, guid: 1168fd3b16e7fe64c9277da78d73d9a9, type: 2}
+  - {fileID: 11400000, guid: b68f654f8b2abd147908c46ed607677c, type: 2}
+  - {fileID: 11400000, guid: 8c9ba17870ce56645b8f3b37d5564db2, type: 2}

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78aac6b863094989a1c5a5b5fe40d6a6, type: 3}
+  m_Name: MagicalRing_Glitched
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevelData
+  triggerType: 0
+  triggerParams: []
+  effects:
+  - effect: {fileID: 11400000, guid: a47708d58e377a948986f02752beed24, type: 2}
+    modifierType: 1
+    effectParam: 1.42
+    durationInSeconds: 0
+  - effect: {fileID: 11400000, guid: 1bdbe0381d333964a9cfec1f1ea79f06, type: 2}
+    modifierType: 0
+    effectParam: 1.38
+    durationInSeconds: 0

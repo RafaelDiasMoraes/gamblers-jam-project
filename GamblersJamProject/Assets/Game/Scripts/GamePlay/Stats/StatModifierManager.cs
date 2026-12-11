@@ -9,7 +9,7 @@ namespace Game.Scripts.GamePlay.Stats
         private Dictionary<StatsType, List<StatModifier>> _statsModifiers = new ();
         private readonly object _lock = new();
         
-        public long AddStat(StatsType type, float value, ModifierType modifierType, long? utcEndTimeInTicks = null)
+        public long AddStat(StatsType type, float value, ModifierType modifierType, float? gameEndTimeInSeconds = null)
         {
             lock (_lock)
             {
@@ -19,13 +19,13 @@ namespace Game.Scripts.GamePlay.Stats
                 }
 
                 long statsId = GameplayManager.Instance.IdGenerator.NextId();
-                _statsModifiers[type].Add(new StatModifier(statsId, value, modifierType, utcEndTimeInTicks));
+                _statsModifiers[type].Add(new StatModifier(statsId, value, modifierType, gameEndTimeInSeconds));
                 OnStatModified?.Invoke(type);
                 return statsId;
             }
         }
 
-        public bool UpdateStat(long statId, StatsType type, float value, long? utcEndTimeInTicks = null)
+        public bool UpdateStat(long statId, StatsType type, float value, float? gameEndTimeInSeconds = null)
         {
             lock (_lock)
             {
@@ -47,7 +47,7 @@ namespace Game.Scripts.GamePlay.Stats
                 {
                     StatModifier updatedStats = _statsModifiers[type][indexToUpdate];
                     updatedStats.Value = value;
-                    updatedStats.EndTimeInTicks = utcEndTimeInTicks ?? 0L;
+                    updatedStats.EndTime = gameEndTimeInSeconds ?? 0L;
                     _statsModifiers[type][indexToUpdate] = updatedStats;
                     OnStatModified?.Invoke(type);
                     return true;
@@ -161,14 +161,14 @@ namespace Game.Scripts.GamePlay.Stats
         {
             lock (_lock)
             {
-                long timeNowInTicks = DateTime.UtcNow.Ticks;
+                float timeNow = GameplayManager.Instance.TotalGameTime;
                 foreach (KeyValuePair<StatsType, List<StatModifier>> keyValuePair in _statsModifiers)
                 {
                     List<int> toRemove = new ();
                     for (int index = 0; index < keyValuePair.Value.Count; index++)
                     {
                         StatModifier statModifier = keyValuePair.Value[index];
-                        if (statModifier.IsTimeEnded(timeNowInTicks))
+                        if (statModifier.IsTimeEnded(timeNow))
                         {
                             toRemove.Add(index);
                         }

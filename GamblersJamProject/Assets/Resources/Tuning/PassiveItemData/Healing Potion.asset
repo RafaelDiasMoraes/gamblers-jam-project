@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Healing Potion
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Healing Potion
+  itemPath: InventoryIcons/item_health_regen
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: 5771b70d86d7d6b4498ccd9a90a7ba40, type: 2}
+  - {fileID: 11400000, guid: 6d8237d30d3c358478abeea03bcfa87b, type: 2}
+  - {fileID: 11400000, guid: 8c92d3625c6c7bb489cc8f36adea0ce3, type: 2}
+  - {fileID: 11400000, guid: ada44c0d8e7395243b6bb900f299ddc5, type: 2}
+  - {fileID: 11400000, guid: 597d7be294732264c8a0de5905729c82, type: 2}
+  - {fileID: 11400000, guid: 34c0392fb2696e54f99cd0782897d501, type: 2}

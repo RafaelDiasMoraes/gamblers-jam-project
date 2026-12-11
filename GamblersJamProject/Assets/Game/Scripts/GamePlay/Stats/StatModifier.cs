@@ -9,22 +9,22 @@
 
         public ModifierType Type { get; private set; }
 
-        public long EndTimeInTicks { get; set; }
+        public float EndTime { get; set; }
         
-        public bool HasEndTime => EndTimeInTicks > 0L;
+        public bool HasEndTime => EndTime > 0f;
         
 
-        public StatModifier(long id, float value, ModifierType type, long? endTimeInTicks = null)
+        public StatModifier(long id, float value, ModifierType type, float? endTime = null)
         {
             ID = id;
             Value = value;
             Type = type;
-            EndTimeInTicks = endTimeInTicks ?? 0L;
+            EndTime = endTime ?? 0f;
         }
 
-        public bool IsTimeEnded(long currentTime)
+        public bool IsTimeEnded(float currentTime)
         {
-            return HasEndTime && EndTimeInTicks <= currentTime;
+            return HasEndTime && EndTime <= currentTime;
         }
     }
 }

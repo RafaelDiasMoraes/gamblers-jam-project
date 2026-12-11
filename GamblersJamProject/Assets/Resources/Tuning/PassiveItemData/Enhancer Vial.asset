@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb32b729dbe4527987aed6115161531, type: 3}
+  m_Name: Enhancer Vial
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemData
+  itemName: Enhancer Vial
+  itemPath: InventoryIcons/item_onLowHealthBoostAll
+  isDroppable: 1
+  effectTriggersPerLevel:
+  - {fileID: 11400000, guid: 7b9ec8945174502468990c4a1243a485, type: 2}
+  - {fileID: 11400000, guid: dca4de3de01d81844b9b58b09a7faa19, type: 2}
+  - {fileID: 11400000, guid: 9d0e37b4bdf4c7143904d3219568eb81, type: 2}
+  - {fileID: 11400000, guid: e86b8a380c86b6346b705085510eb73c, type: 2}
+  - {fileID: 11400000, guid: 63f512c5dcef04145b4ef51a243ba1db, type: 2}
+  - {fileID: 11400000, guid: 222775c704bd4294887fe6b779bb1169, type: 2}
