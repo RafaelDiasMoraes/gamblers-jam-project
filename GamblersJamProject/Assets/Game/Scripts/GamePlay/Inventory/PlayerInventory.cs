@@ -61,7 +61,10 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_weapons.TryGetValue(weapon.itemName, out var item))
             {
-                item.LevelUp();
+                if (!item.LevelUp(GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved))
+                {
+                    return;
+                }
                 playerInventoryUI.UpdateWeapon(item);
                 return;
             }
@@ -89,7 +92,12 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
             {
-                item.LevelUp();
+                if (!item.LevelUp(GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved))
+                {
+                    return;
+                }
+
+                
                 playerInventoryUI.UpdatePassiveItem(item);
                 return;
             }

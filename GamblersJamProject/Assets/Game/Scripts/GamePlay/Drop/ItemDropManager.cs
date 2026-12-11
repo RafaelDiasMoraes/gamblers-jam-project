@@ -108,23 +108,32 @@ namespace Game.Scripts.GamePlay.Drop
                         IItem itemInInventory = currentWeapons.FirstOrDefault(item => item.Name == item1.itemName);
                         bool isNewItem = itemInInventory == null;
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
+                        bool isNextMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 2 == level + 1;
+                        bool isNextGlitchedMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 1 == level + 1;
+                        if (isNextGlitchedMaxLevel && !GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved)
+                        {
+                            continue;
+                        }
                         WeaponLevelData currentWeaponLevelData = isNewItem ? null : weaponData.weaponLevels[level]; 
                         WeaponLevelData nextItemWeaponLevelData = weaponData.weaponLevels.Length <= level + 1 ? null 
                             : weaponData.weaponLevels[level + 1];
                         string dropDescription = isNewItem ? 
                             WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(nextItemWeaponLevelData, null) :
                             WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(currentWeaponLevelData, nextItemWeaponLevelData);
+                        DropItem dropItem = new (droppableItem.itemName, dropItemSprite, level, dropDescription,
+                            isNextMaxLevel);
+                        dropItem.SetGlitched(isNextGlitchedMaxLevel);
                         if (maxWeaponEquipped)
                         {
                             if (!isNewItem && nextItemWeaponLevelData != null)
                             {
-                                tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level,dropDescription));
+                                tempDropItems.Add(dropItem);
                             }
                         }
                         else if ((isNewItem || !itemInInventory.IsMaxLevel) && nextItemWeaponLevelData != null )
                         {
 
-                            tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level, dropDescription, isNewItem));
+                            tempDropItems.Add(dropItem);
                         }
                         continue;
                     }
@@ -133,26 +142,32 @@ namespace Game.Scripts.GamePlay.Drop
                         IItem itemInInventory = currentPassiveItems.FirstOrDefault(item => item.Name == droppableItem.itemName);
                         bool isNewItem = itemInInventory == null;
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
-                        bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
+                        bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 2 == level + 1;
+                        bool isNextGlitchedMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
+                        if (isNextGlitchedMaxLevel && !GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved)
+                        {
+                            continue;
+                        }
                         PassiveItemEffectTriggerData currentPassiveItemTriggerData = isNewItem ? null : passiveItemData.effectTriggersPerLevel[level]; 
                         PassiveItemEffectTriggerData nextPassiveItemTriggerData = passiveItemData.effectTriggersPerLevel.Length <= level + 1 ? null 
                             : passiveItemData.effectTriggersPerLevel[level + 1];
                         string description = ItemDescriptionGeneratorUtils.GetComparativePassiveItemEffectTriggerDataText(
                             currentPassiveItemTriggerData, nextPassiveItemTriggerData);
+                        DropItem dropItem = new (droppableItem.itemName, dropItemSprite, level,
+                            description, isNextMaxLevel);
+                        dropItem.SetGlitched(isNextGlitchedMaxLevel);
                         if (maxPassiveEquipped)
                         {
                             if (!isNewItem && nextPassiveItemTriggerData != null)
                             {
-                                tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level, 
-                                    description, isNextMaxLevel));
+                                tempDropItems.Add(dropItem);
                             }
                         
                         }
                         else if ((isNewItem || !itemInInventory.IsMaxLevel) && nextPassiveItemTriggerData != null )
                         {
 
-                            tempDropItems.Add(new DropItem(droppableItem.itemName, dropItemSprite, level, 
-                                description, isNextMaxLevel));
+                            tempDropItems.Add(dropItem);
                         }
                         continue;
                     }

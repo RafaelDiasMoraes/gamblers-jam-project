@@ -15,6 +15,8 @@ public class GameplayManager : MonoBehaviour
     private float BossStageGameTimeMinutes = 900;
     [SerializeField]
     private float GlitchedBossScoreThreshold = 2500;
+    [SerializeField]
+    private float GlitchedLevelUpScoreThreshold = 700;
 
     public event Action<int> OnStageChanged;
 
@@ -35,6 +37,8 @@ public class GameplayManager : MonoBehaviour
         get => _pauseCount > 0; 
         set => _pauseCount = value ? _pauseCount + 1 : Mathf.Max(_pauseCount -1, 0);
     }
+
+    public bool GlitchedLevelUpScoreThresholdAchieved => GlitchScore >= GlitchedLevelUpScoreThreshold;
 
     private int _pauseCount = 0;
 

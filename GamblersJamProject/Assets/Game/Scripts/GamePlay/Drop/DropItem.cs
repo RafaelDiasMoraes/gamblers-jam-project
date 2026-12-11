@@ -1,4 +1,5 @@
-﻿using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
+﻿using System;
+using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
 using Game.Scripts.GamePlay.Stats;
 using UnityEngine;
 
@@ -23,7 +24,7 @@ namespace Game.Scripts.GamePlay.Drop
             IsGlitched = GlitchedEffect != null;
             int userFaceLevel = currentLevel + 1;
             int userFacingNextLevel = userFaceLevel + 1;
-            LevelText = IsGlitched ? string.Empty 
+            LevelText = IsGlitched ? "StackOverflowException" 
                 : currentLevel == -1 ? $"{TextGeneratorUtils.ImportantText("New Item")}" 
                 : isMaxLevel ? $"{TextGeneratorUtils.LoseText(userFaceLevel.ToString())} > {TextGeneratorUtils.GainText("MAX")}" 
                 : $"{TextGeneratorUtils.LoseText(userFaceLevel.ToString())} > {TextGeneratorUtils.GainText(userFacingNextLevel.ToString())}";

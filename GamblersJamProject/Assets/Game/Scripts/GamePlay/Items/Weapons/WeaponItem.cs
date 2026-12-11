@@ -19,15 +19,22 @@ namespace Game.Scripts.GamePlay.Weapons
         public string IconPath => WeaponData.itemPath;
         public int CurrentLevel { get; private set; }
         public bool IsMaxLevel => CurrentLevel == WeaponData.weaponLevels.Length - 1;
+        public bool IsNonGlitchedMaxLevel => CurrentLevel == WeaponData.weaponLevels.Length - 2;
         public int CurrentCooldown { get; private set; }
         
-        public void LevelUp()
+        public bool LevelUp(bool glitchedLevelUp)
         {
-            if (IsMaxLevel)
+            if (IsMaxLevel && !glitchedLevelUp)
             {
-                return;
+                return false;
             }
+            if (IsNonGlitchedMaxLevel)
+            {
+                return false;
+            }
+
             CurrentLevel++;
+            return true;
         }
 
         public void ReduceCooldown()

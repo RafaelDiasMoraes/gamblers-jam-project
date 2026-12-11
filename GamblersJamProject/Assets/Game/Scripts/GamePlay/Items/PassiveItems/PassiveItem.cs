@@ -24,20 +24,26 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
         public string IconPath => Data.itemPath;
         public int CurrentLevel { get; private set; }
         public bool IsMaxLevel => CurrentLevel == EffectTriggers.Length - 1;
-        public void LevelUp()
+        public bool IsNonGlitchedMaxLevel => CurrentLevel == EffectTriggers.Length - 2;
+        public bool LevelUp(bool glitchedLevelUp)
         {
+            if (IsMaxLevel && !glitchedLevelUp)
+            {
+                return false;
+            }
+            if (IsNonGlitchedMaxLevel)
+            {
+                return false;
+            }
             int previousLevel = CurrentLevel;
             if (previousLevel >= 0)
             {
                 EffectTriggers[previousLevel].RemoveEffects(_playerCharacterController);
                 
             }
-            if (IsMaxLevel)
-            {
-                return;
-            }
             CurrentLevel++;
             ApplyEffects(_playerCharacterController);
+            return true;
         }
         
 

@@ -6,7 +6,8 @@
         public string IconPath { get; }
         public int CurrentLevel { get; }
         public bool IsMaxLevel { get; }
+        public bool IsNonGlitchedMaxLevel { get; }
 
-        void LevelUp();
+        bool LevelUp(bool glitchedLevelUp);
     }
 }
