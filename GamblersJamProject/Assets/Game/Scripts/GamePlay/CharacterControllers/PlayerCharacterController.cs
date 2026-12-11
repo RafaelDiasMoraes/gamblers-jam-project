@@ -190,10 +190,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     {
         if(GameplayInputManager.Instance.MouseRaycastPosition(out var hitPoint, LayerMask.GetMask("GroundCollider")))
         {
-            var hitDirection = (hitPoint - projectileSpawnPoint.position).normalized;
             if (inventory?.Weapons.Count > 0)
             {
-                
                 foreach (var weapon in inventory.Weapons)
                 {
                     if (weapon is not WeaponItem weaponItem)
