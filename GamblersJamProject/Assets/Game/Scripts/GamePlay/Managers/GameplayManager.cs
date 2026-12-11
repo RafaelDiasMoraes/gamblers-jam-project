@@ -127,4 +127,15 @@ public class GameplayManager : MonoBehaviour
     {
         GlitchScore += value;
     }
+
+    public void PauseGame()
+    {
+        if (IsPaused || BasicUIManager.Instance.GetUI<DeathUI>().IsOpened)
+        {
+            return;
+        }
+        IsPaused = true;
+
+        StartCoroutine(BasicUIManager.Instance.GetUI<PauseUI>().Open());
+    }
 }

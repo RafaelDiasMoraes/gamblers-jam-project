@@ -15,8 +15,15 @@ public abstract class MonoBaseUI : MonoBehaviour, IBaseUI
     [SerializeField]
     protected float fadeOutDuration;
 
+    public bool IsOpened
+    {
+        get;
+        private set;
+    }
+
     protected virtual void Start()
     {
+        IsOpened = false;
         Disable();
         if(BasicUIManager.Instance)
             BasicUIManager.Instance.RegisterUI(this);
@@ -25,11 +32,13 @@ public abstract class MonoBaseUI : MonoBehaviour, IBaseUI
     
     public virtual IEnumerator Open()
     {
+        IsOpened = true;
         yield return FadeInAnimation();
     }
     
     public virtual IEnumerator Close()
     {
+        IsOpened = false;
         yield return FadeOutAnimation();
     }
 
