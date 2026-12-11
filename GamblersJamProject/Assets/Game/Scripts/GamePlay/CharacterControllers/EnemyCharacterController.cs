@@ -1,5 +1,6 @@
 using System.Collections;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Managers;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.TaskManager;
@@ -20,6 +21,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField]
     private BasicCharacterController characterController;
+
+    [SerializeField] private Collider collider;
     
     [SerializeField]
     private Animator animator;
@@ -136,6 +139,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     
     private void OnDeath()
     {
+        collider.enabled = false;
         StartCoroutine(DeathRoutine());
     }
 
@@ -148,8 +152,11 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         
         EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
 
-        if (Random.Range(0f, 1f) <= ChestDropChance)
+        var dropManager = ItemDropManager.Instance;
+        float dropModifierForDroppedItems = 0.1f / dropManager.TotalDropCount;
+        if (Random.Range(0f, 1f) <= ChestDropChance + dropModifierForDroppedItems)
         {
+            dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
             var chestPrefab = _isGlitched ? glitchedChestDropPrefab : chestDropPrefab;
             Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
@@ -191,7 +198,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         if (weaponData)
         {
             var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
-            ProjectileUtility.AttackWithProjectile(true, attackOriginPoint.position, player.transform.position,
+            ProjectileUtility.AttackWithProjectile(true, attackOriginPoint, player.transform.position,
                 weapon, destroyCancellationToken).Forget();
             return;
         }
@@ -249,7 +256,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
         gameObject.SetActive(true);
+        collider.enabled = true;
     }
-
-  
 }

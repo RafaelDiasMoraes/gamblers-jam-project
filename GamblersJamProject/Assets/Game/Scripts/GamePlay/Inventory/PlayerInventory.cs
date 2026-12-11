@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;

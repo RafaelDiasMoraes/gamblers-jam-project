@@ -16,10 +16,10 @@ namespace Game.Scripts.GamePlay.Projectile
         private const float ConeSpreadMaxAngle = 100f;
         private const float ConeSpreadDefaultAngle = 15f;
 
-        public static async UniTask AttackWithProjectile(bool isEnemyProjectile, Vector3 originPosition, 
+        public static async UniTask AttackWithProjectile(bool isEnemyProjectile, Transform originPositionTransform, 
             Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, CancellationToken cancellationToken)
         {
-            var hitDirection = (targetPosition - originPosition).normalized;
+            var hitDirection = (targetPosition - originPositionTransform.position).normalized;
             var weaponProjectileData = weaponCurrentLevelData.projectileData;
 
             if (weaponCurrentLevelData.spreadType is SpreadType.Linear)
@@ -27,7 +27,7 @@ namespace Game.Scripts.GamePlay.Projectile
                 for (int i = 0; i < weaponCurrentLevelData.baseMultishot; i++)
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
-                        originPosition, Quaternion.identity);
+                        originPositionTransform.position, Quaternion.identity);
                     projectile.InitializeProjectile(hitDirection, weaponProjectileData, isEnemyProjectile);
                     await UniTask.Delay(MultipleProjectileFireIntervalMs,
                         cancellationToken: cancellationToken);
@@ -36,7 +36,7 @@ namespace Game.Scripts.GamePlay.Projectile
             else
             {
                 var projectileSpreadData = CalculateProjectileSpread(weaponCurrentLevelData.spreadType,
-                    weaponCurrentLevelData.baseMultishot, originPosition, hitDirection);
+                    weaponCurrentLevelData.baseMultishot, originPositionTransform.position, hitDirection);
                 foreach (var (originPoint, targetDirection) in projectileSpreadData)
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab, originPoint,

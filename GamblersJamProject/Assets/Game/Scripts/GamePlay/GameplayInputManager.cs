@@ -61,7 +61,7 @@ public class GameplayInputManager : MonoBehaviour
         
         Ray ray = gameplayCamera.ViewportPointToRay(viewport);
 
-        return Physics.Raycast(ray, out hitPoint, layerMask);
+        return Physics.Raycast(ray, out hitPoint, 100, layerMask);
     }
 
     public bool MouseCameraRaycastHit(out RaycastHit hitPoint, LayerMask layerMask)

@@ -18,3 +18,7 @@ MonoBehaviour:
   weaponLevels:
   - {fileID: 11400000, guid: 0d0b7ffd57bf29243a12c733be18ad9d, type: 2}
   - {fileID: 11400000, guid: b87238784de4b694fa503751b28f615e, type: 2}
+  - {fileID: 11400000, guid: 29c33193479b71b4293c95f35da3a55d, type: 2}
+  - {fileID: 11400000, guid: ca1fb82a162e0ae4ba0030f5691fcce7, type: 2}
+  - {fileID: 11400000, guid: 14f5c975b5027f644b465867bedd6d9f, type: 2}
+  - {fileID: 11400000, guid: 7d15ac1cab500ac479639b017f4d3388, type: 2}

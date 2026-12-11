@@ -14,12 +14,10 @@ using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using Random = System.Random;
 
 namespace Game.Scripts.GamePlay.Drop
 {
-    public class ItemDropManager : MonoBehaviour
+    public class ItemDropManager : MonoBehaviour, IResetComponent
     {
         [SerializeField] 
         private ItemDropUI itemDropUI;
@@ -37,6 +35,8 @@ namespace Game.Scripts.GamePlay.Drop
         private bool _isDropping;
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
+        
+        public int TotalDropCount { get; private set; }
 
         private void Awake()
         {
@@ -50,8 +50,16 @@ namespace Game.Scripts.GamePlay.Drop
             CheckDropRequest(destroyCancellationToken).Forget();
         }
         
-        
+        public void Reset()
+        {
+            TotalDropCount = 0;
+        }
 
+        public void IncrementDropCount()
+        {
+            TotalDropCount++;
+        }
+        
         public void RequestDrop(bool isGlitchedChest = false)
         {
             _dropRequests.Enqueue(isGlitchedChest);
@@ -245,6 +253,5 @@ namespace Game.Scripts.GamePlay.Drop
 
             return glitchedItems;
         }
-        
     }
 }

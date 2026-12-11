@@ -67,12 +67,12 @@ namespace Game.Scripts.GamePlay
             }
             transform.position += Time.deltaTime * _cpuSpeedProjectileSpeedModifier * _trajectory;
 
-            int collisions = Physics.OverlapSphereNonAlloc(transform.position, 0.5f, _hitColliders);
+            int collisions = Physics.OverlapSphereNonAlloc(transform.position, transform.localScale.x, _hitColliders);
             if (collisions <= 0) return;
             for (int i = 0; i < collisions; i++)
             {
                 var hitCollider = _hitColliders[i];
-                if (!hitCollider.CompareTag(_isEnemyProjectile ? EnemyTag : PlayerTag))
+                if (hitCollider.enabled && !hitCollider.CompareTag(_isEnemyProjectile ? EnemyTag : PlayerTag))
                 {
                     OnHit(hitCollider.gameObject);
                 }

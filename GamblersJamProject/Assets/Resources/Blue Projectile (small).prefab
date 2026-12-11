@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8492824094837844087}
   - component: {fileID: 5068578601674384943}
   m_Layer: 0
-  m_Name: BaseProjectile2
+  m_Name: Blue Projectile (small)
   m_TagString: PlayerProjectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,8 +27,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7123082733800912512}
   m_Father: {fileID: 0}
@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb0b773b4bd24bc3a415b7bc1a9f2f35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.ProjectileController
-  collider: {fileID: 0}
 --- !u!1 &8857648975338438262
 GameObject:
   m_ObjectHideFlags: 0
@@ -112,7 +111,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f05684ebc3fa5b34bb1c4a59d573dae3, type: 2}
+  - {fileID: 2100000, guid: 448b5f43f926f9242b8084c7b7f746ec, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

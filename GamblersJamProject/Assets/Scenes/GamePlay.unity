@@ -202536,8 +202536,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
   DelayToIncrementStage: 10
-  BossStageGameTimeMinutes: 60
-  GlitchedBossScoreThreshold: 120
+  BossStageGameTimeMinutes: 900
+  GlitchedBossScoreThreshold: 4000
 --- !u!4 &1349760158
 Transform:
   m_ObjectHideFlags: 0

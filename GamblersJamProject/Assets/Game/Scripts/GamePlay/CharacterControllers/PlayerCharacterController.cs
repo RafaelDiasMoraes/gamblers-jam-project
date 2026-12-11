@@ -205,7 +205,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
                     var weaponData = weaponItem.WeaponData;
                     var weaponCurrentLevelData = weaponData.weaponLevels[weaponItem.CurrentLevel];
                     
-                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint.position, hitPoint,
+                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint, hitPoint,
                         weaponCurrentLevelData, cancellationToken: _projectileCancelationToken.Token);
                     
                     await UniTask.Delay(ProjectileUtility.MultipleProjectileFireIntervalMs,

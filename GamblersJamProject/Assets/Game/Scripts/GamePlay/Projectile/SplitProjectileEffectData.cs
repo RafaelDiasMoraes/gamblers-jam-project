@@ -2,7 +2,7 @@
 
 namespace Game.Scripts.GamePlay.Projectile
 {
-    [CreateAssetMenu(fileName = "SplitProjectileEffectData", menuName = "Projectiles/SplitProjectileEffectData")]
+    [CreateAssetMenu(fileName = "SplitProjectileEffectData", menuName = "Projectiles/ProjectileEffects/SplitProjectileEffectData")]
     public class SplitProjectileEffectData : ProjectileEffectData
     {
         public int quantity;

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8492824094837844087}
   - component: {fileID: 5068578601674384943}
   m_Layer: 0
-  m_Name: BaseProjectile3
+  m_Name: Red Projectile
   m_TagString: PlayerProjectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27,8 +27,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7123082733800912512}
   m_Father: {fileID: 0}

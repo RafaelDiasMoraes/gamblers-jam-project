@@ -45,7 +45,6 @@ GameObject:
   - component: {fileID: 7117854181294727410}
   - component: {fileID: 2612368781512492325}
   - component: {fileID: 275545201977884702}
-  - component: {fileID: 1795621921513757898}
   - component: {fileID: 3065315432754917658}
   m_Layer: 6
   m_Name: Hermit King
@@ -84,11 +83,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCharacterController
   characterController: {fileID: 7117854181294727410}
+  collider: {fileID: 3065315432754917658}
   animator: {fileID: 2120521300067864054}
   player: {fileID: 0}
   stats: {fileID: 4240016333120745698}
   animatorEvents: {fileID: 5641672504333234581}
   meshRenderer: {fileID: 2120521300071953206}
+  isBossEnemy: 0
+  isGlitchedBossEnemy: 0
   Damage: 5
   weaponData: {fileID: 0}
   attackOriginPoint: {fileID: 6523588903215592140}
@@ -203,29 +205,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &1795621921513757898
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8233543226138778366}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.07
-  m_Height: 2.68
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!143 &3065315432754917658
 CharacterController:
   m_ObjectHideFlags: 0
