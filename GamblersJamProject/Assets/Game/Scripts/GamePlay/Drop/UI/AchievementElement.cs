@@ -9,13 +9,13 @@ namespace Game.Scripts.GamePlay
     {
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private Image iconImage;
+        [SerializeField] private Image uncompletedOverlay;
 
-
-        public void SetData(string achievementName, Sprite sprite)
+        public void SetData(bool completed, string achievementName, Sprite sprite)
         {
             nameText.text = achievementName;
             iconImage.sprite = sprite;
-            
+            uncompletedOverlay.gameObject.SetActive(!completed);
         }
     }
 }

@@ -42,6 +42,7 @@ public class GameplayManager : MonoBehaviour
     public float GlitchedTime => _totalGameTime - BossStageGameTimeInSeconds;
     public float TotalGameTime => _totalGameTime;
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
+    public int PersonalScore => (int)_personalScore;
     private float _personalDuration, _personalScore;
 
     public bool IsPaused

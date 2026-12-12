@@ -46,11 +46,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AchievementsManager
   achievementsDefinitions:
   - AchievementName: Kill 20 Enemies
-    Icon: {fileID: 21300000, guid: 2524e6f5602fa4fb39fe0a7b1e172176, type: 3}
+    Icon: {fileID: 21300000, guid: 711e54b18d920433a89247353713f9a8, type: 3}
     AchievementsRules:
     - AchievementType: 0
-      AchivementComparationRuleType: 0
+      AchivementComparationRuleType: 3
       Goal: 20
+      AchievementBoolean: 0
+  - AchievementName: Kill 100 Enemies
+    Icon: {fileID: 21300000, guid: 711e54b18d920433a89247353713f9a8, type: 3}
+    AchievementsRules:
+    - AchievementType: 0
+      AchivementComparationRuleType: 3
+      Goal: 100
+      AchievementBoolean: 0
+  - AchievementName: Kill 500 Enemies
+    Icon: {fileID: 21300000, guid: 711e54b18d920433a89247353713f9a8, type: 3}
+    AchievementsRules:
+    - AchievementType: 0
+      AchivementComparationRuleType: 3
+      Goal: 500
       AchievementBoolean: 0
   achievementsDefaultValues:
   - key: 0
