@@ -45,8 +45,7 @@ namespace Game.Scripts.UI
 #if UNITY_WEBGL
             SceneManager.LoadScene("Main");
 #else
-            Application.Quit()
-
+            Application.Quit();
 #endif
         }
 
