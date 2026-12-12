@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
+  m_Name: WeaponData_black
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
+  itemName: Angelic Halo
+  itemPath: InventoryIcons/weapon_axe_2
+  isDroppable: 1
+  weaponLevels:
+  - {fileID: 11400000, guid: 0dbe5677852dbb94cbcbe7691a8c1623, type: 2}
+  - {fileID: 11400000, guid: 9550f290f48be2047b295cf6a0e58406, type: 2}
+  - {fileID: 11400000, guid: f9857c6970754254ebb6757b755849a0, type: 2}
+  - {fileID: 11400000, guid: a0fb505db861a0d4387998af7a77f572, type: 2}
+  - {fileID: 11400000, guid: 49905296af2fc9b4dba682d3a6ee8304, type: 2}
+  - {fileID: 11400000, guid: dd98e3fd0e44d3740a4e95d455cf25f4, type: 2}
