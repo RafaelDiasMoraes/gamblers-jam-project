@@ -34,10 +34,6 @@ public class BasicSceneManager : MonoBehaviour
          yield return null;
       }
       
-      var gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
-
-      yield return gameplayHUD.Open();
-
       var elapsedTime = Time.time - initialTime;
       
       yield return new WaitForSeconds(Math.Max(3 - elapsedTime, 0));

@@ -1,9 +1,15 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
+using Game.Scripts.GamePlay;
 using Game.Scripts.GamePlay.CharacterControllers;
 using Game.Scripts.GamePlay.Drop;
+using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
 using Game.Scripts.GamePlay.Inventory;
+using Game.Scripts.GamePlay.Items;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.Weapons;
@@ -29,15 +35,6 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     [SerializeField]
     private PlayerInventory inventory;
     
-    [SerializeField] 
-    private InputActionReference move;
-    
-    [SerializeField]
-    private InputActionReference attack;
-    
-    [SerializeField]
-    private InputActionReference escape;
-    
     [SerializeField]
     private AnimatorEvents animatorEvents;
     
@@ -46,11 +43,12 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     
     [SerializeField] private Transform projectileSpawnPoint;
 
-    [SerializeField] private WeaponData startingWeapon;
+    [SerializeField] private WeaponData[] startingWeapon;
     
-    [SerializeField] private PassiveItemData startingPassiveItem;
+    [SerializeField] private PassiveItemData[] startingPassiveItem;
     
     private CancellationTokenSource  _projectileCancelationToken = new CancellationTokenSource();
+    private CancellationTokenSource _starterItemCancellationToken = new CancellationTokenSource();
     public CharacterStats CharacterStats => stats;
     public PlayerInventory Inventory => inventory;
 
@@ -74,6 +72,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
+        GameplayManager.Instance.GameStarted += HandleOnGameStart;
         
         ResetComponent();
         animator.SetBool(CastSpell, false);
@@ -88,8 +87,6 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
         
         inventory.Initialize(this);
-        inventory.AddWeapon(startingWeapon);
-        inventory.AddPassiveItem(startingPassiveItem);
         
         float currentHealth = stats.CurrentHealth;
         OnHealthChange(currentHealth, currentHealth);
@@ -101,9 +98,23 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         transform.rotation = rotation;
         
         gameplayHUD.ToggleBossHud(false);
+        StartCoroutine(gameplayHUD.Close());
     }
-    
-    
+
+    private void HandleOnGameStart()
+    {
+        _starterItemCancellationToken?.Cancel();
+        _starterItemCancellationToken = new CancellationTokenSource();
+        CancellationTokenSource linkedTcs = 
+            CancellationTokenSource.CreateLinkedTokenSource(_starterItemCancellationToken.Token, destroyCancellationToken);
+        OnGameStart(linkedTcs.Token).Forget();
+    }
+
+    private async UniTask OnGameStart(CancellationToken token)
+    {
+        await ShowInitialItemsPicker(token);
+        await gameplayHUD.Open();
+    }
     
     private void OnDestroy()
     {
@@ -122,6 +133,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed -= TestDecreaseMaxHealth;
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed -= HandleTestDrop;
         }
+        GameplayManager.Instance.GameStarted -= HandleOnGameStart;
         
     }
     
@@ -227,6 +239,68 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
                 }
             }
         }
+    }
+
+    private async UniTask ShowInitialItemsPicker(CancellationToken token = default)
+    {
+        await GetStarterWeapon(token);
+        await GetStarterItem(token);
+
+    }
+
+    private async UniTask GetStarterWeapon(CancellationToken token = default)
+    {
+        if (startingWeapon.Length <= 0)
+        {
+            return;
+        }
+        int weaponMax = Math.Min(3, startingWeapon.Length);
+        List<WeaponData> pool = new (startingWeapon);
+        List<DropItem> weaponItems = new (weaponMax);
+        List<UniTask> weaponItemTask = new (weaponMax);
+        for (int i = 0; i < weaponMax; i++)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, pool.Count);
+            WeaponData randomWeapon = pool[randomIndex];
+            WeaponLevelData firstLevel = randomWeapon.weaponLevels[0];
+            pool.RemoveAt(randomIndex);
+            string description = WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(firstLevel, null);
+            weaponItemTask.Add(ItemDataToDropItemTask(randomWeapon, description, weaponItems));
+        }
+
+        await UniTask.WhenAll(weaponItemTask);
+        await ItemDropManager.Instance.ShowDropItemUI(weaponItems, token);
+    }
+
+    private async UniTask GetStarterItem(CancellationToken token = default)
+    {
+        if (startingPassiveItem.Length <= 0)
+        {
+            return;
+        }
+        int passiveItemMax = Math.Min(3, startingPassiveItem.Length);
+        List<PassiveItemData> pool = new (startingPassiveItem);
+        List<DropItem> passiveItems = new (passiveItemMax);
+        List<UniTask> passiveItemTask = new (passiveItemMax);
+        for (int i = 0; i < passiveItemMax; i++)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, pool.Count);
+            PassiveItemData randomItem = pool[randomIndex];
+            PassiveItemEffectTriggerData firstLevel = randomItem.effectTriggersPerLevel[0];
+            string description =
+                ItemDescriptionGeneratorUtils.GetComparativePassiveItemEffectTriggerDataText(firstLevel, null);
+            pool.RemoveAt(randomIndex);
+            passiveItemTask.Add(ItemDataToDropItemTask(randomItem, description, passiveItems));
+        }
+
+        await UniTask.WhenAll(passiveItemTask);
+        await ItemDropManager.Instance.ShowDropItemUI(passiveItems, token);
+    }
+
+    private async UniTask ItemDataToDropItemTask(BaseItemData baseItemData, string description, List<DropItem> sourceList)
+    {
+        Sprite iconSprite = await SpriteProvider.Instance.RequestSprite(baseItemData.itemPath);
+        sourceList.Add(new DropItem(baseItemData.itemName, iconSprite, -1, description));
     }
     
     private void TestDecreaseMaxHealth(InputAction.CallbackContext callbackContext)
