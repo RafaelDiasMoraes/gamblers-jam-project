@@ -139,7 +139,7 @@ public class GameplayManager : MonoBehaviour
                 OnStageChanged?.Invoke(Stage);
             }
 
-            if (!_bossStageStarted && _totalGameTime >= BossStageGameTimeMinutes)
+            if (!_bossStageStarted && _totalGameTime >= BossStageGameTimeInSeconds)
             {
                 _bossStageStarted = true;
                 DOTween.To(() => cinemachineFollow.FollowOffset, x => cinemachineFollow.FollowOffset = x,
