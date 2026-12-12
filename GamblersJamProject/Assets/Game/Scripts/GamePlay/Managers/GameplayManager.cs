@@ -1,14 +1,20 @@
 using System;
 using System.Collections;
 using System.Linq;
+using DG.Tweening;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.UI;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
 {
     public static GameplayManager Instance;
+    
+    [SerializeField] private CinemachineFollow cinemachineFollow;
+    [SerializeField] private Vector3 cinemachineFollowDefaultOffset;
+    [SerializeField] private Vector3 cinemachineFollowBossOffset;
 
     [SerializeField]
     private float DelayToIncrementStage = 30;
@@ -40,6 +46,7 @@ public class GameplayManager : MonoBehaviour
     
     private int _pauseCount = 0;
 
+    private bool _bossStageStarted = false;
     private float _totalGameTime = 0;
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
@@ -79,6 +86,9 @@ public class GameplayManager : MonoBehaviour
         _totalGameTime = 0;
         GlitchScore = 0;
         GlitchedBossStage = false;
+
+        _bossStageStarted = false;
+        cinemachineFollow.FollowOffset = cinemachineFollowDefaultOffset;
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item as IResetComponent);
        foreach (var reset in resetComponents)
@@ -120,6 +130,14 @@ public class GameplayManager : MonoBehaviour
                 Stage++;
                 Debug.Log($"Stage: {Stage}");
                 OnStageChanged?.Invoke(Stage);
+            }
+
+            if (!_bossStageStarted && _totalGameTime >= BossStageGameTimeMinutes)
+            {
+                _bossStageStarted = true;
+                DOTween.To(() => cinemachineFollow.FollowOffset, x => cinemachineFollow.FollowOffset = x,
+                        cinemachineFollowBossOffset, 1)
+                    .SetEase(Ease.InOutQuad);
             }
         }
     }

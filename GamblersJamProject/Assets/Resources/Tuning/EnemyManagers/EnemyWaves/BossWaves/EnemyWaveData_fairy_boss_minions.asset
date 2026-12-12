@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ecb6a75b2184d72b6d587f47a3becde, type: 3}
-  m_Name: EnemyWaveData_dummy_minions_boss
+  m_Name: EnemyWaveData_fairy_boss_minions
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
-  enemyCharacterController: {fileID: 606010843174126422, guid: f6cedf4bbfe331a4aa9afd8366e9dec2, type: 3}
+  enemyCharacterController: {fileID: 7264012219241433842, guid: 6b76ba0fa7359ce4da2db760782a8e56, type: 3}
   spawnChance: 80
-  poolSize: 10
-  spawnSize: 3
-  delayToSpawn: 5
+  poolSize: 6
+  spawnSize: 2
+  delayToSpawn: 4
   stageToSpawn: 30
   isBossWave: 0
   isGlitchedBossWave: 0

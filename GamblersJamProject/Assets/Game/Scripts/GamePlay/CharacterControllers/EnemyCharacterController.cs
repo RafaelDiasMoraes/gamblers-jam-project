@@ -140,6 +140,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             }
             return;
         }
+        UpdateEnemyRotation(player.transform.position);
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
@@ -147,7 +148,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             {
                 navMeshAgent.SetDestination(player.transform.position);
                 navMeshAgent.stoppingDistance = distanceToAttack; 
-                
             }
             else
             {
@@ -156,7 +156,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         else
         {
-            
             animator.SetBool(Attack, true);
         }
     }
@@ -208,6 +207,13 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
+    }
+
+    public void UpdateEnemyRotation(Vector3 targetPosition)
+    {
+        var direction = targetPosition - transform.position;
+        direction.y = 0;
+        characterController.UpdateRotationDirectly(direction);
     }
 
     public Vector3 GetValidatedDirection(Vector3 direction)
