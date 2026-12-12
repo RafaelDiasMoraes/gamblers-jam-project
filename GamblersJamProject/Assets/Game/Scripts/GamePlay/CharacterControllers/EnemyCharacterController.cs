@@ -50,6 +50,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField] 
     private int Damage = 5;
 
+    [SerializeField] 
+    private int EnemyScore = 2;
+
     [SerializeField] private WeaponData weaponData;
     [SerializeField] private Transform attackOriginPoint;
     
@@ -183,7 +186,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnDeath()
     {
         collider.enabled = false;
-        GameplayManager.Instance.AddScore(1);
+        GameplayManager.Instance.AddScore(_isGlitched ? EnemyScore * 2 : EnemyScore);
         StartCoroutine(DeathRoutine());
     }
 

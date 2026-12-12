@@ -33,7 +33,7 @@ public class GameplayManager : MonoBehaviour
     
     public int Stage { get; private set; }
     public float GlitchScore { get; private set; } = 0;
-    public float Score { get; private set; }
+    public int Score { get; private set; }
     public bool BossStage => _totalGameTime >= BossStageGameTimeInSeconds;
     public bool GlitchedBossStage { get; private set; } = false;
     public float TimeUntilBossStage => BossStageGameTimeInSeconds - _totalGameTime;
