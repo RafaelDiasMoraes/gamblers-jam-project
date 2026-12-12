@@ -22,4 +22,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7c1a87fd12b71ce40bf6f40e6e610b54, type: 2}
   - {fileID: 11400000, guid: e365ac2ae56b2204d85126772b052946, type: 2}
   - {fileID: 11400000, guid: f97b0e1241a35f944bc6387d3518b8ed, type: 2}
-  onTriggerSfx: {fileID: 0}
+  onTriggerSfx: {fileID: 8300000, guid: 505f8938dda528b4a867a6e3639a82d3, type: 3}

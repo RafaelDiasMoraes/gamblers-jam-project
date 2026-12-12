@@ -10,13 +10,13 @@ namespace Game.Scripts.GamePlay.Sound
         [SerializeField] private AudioSource footstepsAudioSource;
         [SerializeField] public float silenceBetweenClipsSeconds;
         [SerializeField] public float pitchVariance = 0.05f;
-        [SerializeField, Range(0, 1)] public float volumeCoefficient;
 
         public AudioSource AudioSource { get; private set; }
 
         private bool _play;
         private float _silenceTime;
         private float _pitch;
+        private float _originalVolume;
         
         public float Pitch
         {
@@ -27,6 +27,7 @@ namespace Game.Scripts.GamePlay.Sound
         private void Awake()
         {
             AudioSource = footstepsAudioSource;
+            _originalVolume = footstepsAudioSource.volume;
             _pitch = AudioSource.pitch;
         }
 
@@ -74,7 +75,7 @@ namespace Game.Scripts.GamePlay.Sound
             {
                 AudioSource.volume = 0;
                 gameObject.transform.DOKill();
-                DOTween.To(() => AudioSource.volume, x => AudioSource.volume = x, SoundManager.Instance.Volume * volumeCoefficient, 0.4f)
+                DOTween.To(() => AudioSource.volume, x => AudioSource.volume = x, _originalVolume, 0.4f)
                     .SetEase(Ease.InOutCubic)
                     .Play()
                     .SetTarget(gameObject)
