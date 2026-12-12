@@ -984,8 +984,10 @@ MonoBehaviour:
   fadeOutDuration: 0.25
   gameWindowUI: {fileID: 0}
   gameTaskManagerUI: {fileID: 0}
+  menuUI: {fileID: 0}
   soundContainer: {fileID: 744900755837290496}
   soundButton: {fileID: 7544678420931364845}
+  startMenuButton: {fileID: 857834820123290302}
   soundSlider: {fileID: 2871919153923287898}
   soundToggle: {fileID: 4060902567012293185}
 --- !u!225 &2635004935986541983
