@@ -32,14 +32,15 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
                 ? null
                 : GameplayManager.Instance.TotalGameTime + durationInSeconds;
             bool updated = false;
-            if (duration != null && effectId > 0)
+            StatModifierManager statsModifierManager = playerCharacterController.CharacterStats.StatModifierManager;
+            if (effectId > 0)
             {
-                updated = playerCharacterController.CharacterStats.StatModifierManager.UpdateStat(effectId, statsType, effectParam, duration);
+                updated = statsModifierManager.UpdateStat(effectId, statsType, effectParam, duration);
             }
 
             if (!updated)
             {
-                effectId = playerCharacterController.CharacterStats.StatModifierManager.AddStat(statsType, effectParam, modifierType, duration);
+                effectId = statsModifierManager.AddStat(statsType, effectParam, modifierType, duration);
             }
             return effectId;
         }

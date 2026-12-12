@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace Game.Scripts.GamePlay.Stats
 {
@@ -46,8 +47,13 @@ namespace Game.Scripts.GamePlay.Stats
                 if (indexToUpdate >= 0)
                 {
                     StatModifier updatedStats = _statsModifiers[type][indexToUpdate];
+                    float newTime = gameEndTimeInSeconds ?? 0L;
+                    if (Mathf.Approximately(updatedStats.Value, value) && Mathf.Approximately(updatedStats.EndTime, newTime))
+                    {
+                        return true;
+                    }
                     updatedStats.Value = value;
-                    updatedStats.EndTime = gameEndTimeInSeconds ?? 0L;
+                    updatedStats.EndTime = newTime;
                     _statsModifiers[type][indexToUpdate] = updatedStats;
                     OnStatModified?.Invoke(type);
                     return true;

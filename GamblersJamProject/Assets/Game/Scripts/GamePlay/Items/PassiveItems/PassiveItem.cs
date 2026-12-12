@@ -36,14 +36,8 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
                 return false;
             }
 
-            int previousLevel = CurrentLevel;
-            if (previousLevel >= 0)
-            {
-                EffectTriggers[previousLevel].RemoveEffects(_playerCharacterController);
-                
-            }
-            CurrentLevel++;
-            ApplyEffects(_playerCharacterController);
+            IPassiveItemEffectTrigger previousLevel = EffectTriggers[CurrentLevel++];
+            EffectTriggers[CurrentLevel].LevelUpEffects(_playerCharacterController, previousLevel);
             return true;
         }
         
