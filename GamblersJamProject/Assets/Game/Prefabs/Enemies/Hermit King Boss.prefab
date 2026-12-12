@@ -165,12 +165,20 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: baseSpeed
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseHealth
-      value: 2000
+      value: 10000
+      objectReference: {fileID: 0}
+    - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: baseAttackSpeed
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseHealthRegen
-      value: 20
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 3986333251560313533, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_LocalPosition.x
