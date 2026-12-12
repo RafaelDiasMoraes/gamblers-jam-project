@@ -150,7 +150,10 @@ namespace Game.Scripts.GamePlay
             }
             
             Instantiate(_projectileData.onHitVfxPrefab, hitObject.transform.position, Quaternion.identity);
-            SoundManager.Instance.PlayProjectileHitSound(transform, _projectileData);
+            if (!_isEnemyProjectile)
+            {
+                SoundManager.Instance.PlayProjectileHitSound(hitObject.transform, _projectileData);
+            }
             
             foreach (var effect in _projectileData.projectileEffects)
             {

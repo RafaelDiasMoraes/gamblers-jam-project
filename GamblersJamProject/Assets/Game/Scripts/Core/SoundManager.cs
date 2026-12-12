@@ -15,6 +15,7 @@ namespace Game.Scripts.Core
         [SerializeField] private RandomAudioSource footstepsAudioSource;
         [SerializeField] private AudioSource projectileAudioSource;
         [SerializeField] private AudioSource weaponAudioSource;
+        [SerializeField] private AudioSource playerDamageAudioSource;
 
         private const string VolumeKey =  nameof(VolumeKey);
         private const string MuteKey =  nameof(MuteKey);
@@ -55,7 +56,7 @@ namespace Game.Scripts.Core
             }
         }
         
-        private float _volume = 0.8f;
+        private float _volume = 0.5f;
         private AudioSource _music;
         private RandomAudioSource _footsteps;
         private AudioListener _listener;
@@ -145,6 +146,14 @@ namespace Game.Scripts.Core
             var audioSource = Instantiate(projectileAudioSource);
             audioSource.transform.position = projectileTransform.position;
             audioSource.clip = projectileData.onHitSfx;
+            audioSource.Play();
+            DestroySoundGameObject(audioSource).Forget();
+        }
+        
+        public void PlayPlayerDamageSound(Transform playerTransform)
+        {
+            var audioSource = Instantiate(playerDamageAudioSource);
+            audioSource.transform.position = playerTransform.position;
             audioSource.Play();
             DestroySoundGameObject(audioSource).Forget();
         }
