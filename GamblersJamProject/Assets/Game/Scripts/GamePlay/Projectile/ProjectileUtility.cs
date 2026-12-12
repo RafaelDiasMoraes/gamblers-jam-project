@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
@@ -36,7 +37,7 @@ namespace Game.Scripts.GamePlay.Projectile
         }
         
         public static async UniTask AttackWithProjectile(bool isEnemyProjectile, Transform originPositionTransform, 
-            Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs, CharacterStats characterStats,
+            Vector3 targetPosition, WeaponData weaponData, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs, CharacterStats characterStats,
             CancellationToken cancellationToken)
         {
             var hitDirection = weaponCurrentLevelData.useFixedRotation
@@ -56,6 +57,9 @@ namespace Game.Scripts.GamePlay.Projectile
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
                         originPositionTransform.position, Quaternion.FromToRotation(Vector3.forward, targetDirection));
                     projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
+                    
+                    SoundManager.Instance.PlayWeaponSound(characterStats.transform, weaponData);
+                    
                     await UniTask.Delay(projectileIntervalMs, cancellationToken: cancellationToken);
                 }
             }
@@ -69,6 +73,8 @@ namespace Game.Scripts.GamePlay.Projectile
                         Quaternion.FromToRotation(Vector3.forward, targetDirection));
                     projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                 }
+                
+                SoundManager.Instance.PlayWeaponSound(characterStats.transform, weaponData);
             }
         }
         
