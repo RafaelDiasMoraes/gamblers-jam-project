@@ -46,7 +46,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.006
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -149,4 +149,3 @@ MonoBehaviour:
   footstepsAudioSource: {fileID: -2624742292123814145}
   silenceBetweenClipsSeconds: 0.12
   pitchVariance: 0.05
-  volumeCoefficient: 0.07

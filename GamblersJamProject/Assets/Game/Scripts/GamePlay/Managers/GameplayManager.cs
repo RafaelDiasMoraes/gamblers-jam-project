@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.TaskManager;
+using Game.Scripts.UI;
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
@@ -20,6 +21,7 @@ public class GameplayManager : MonoBehaviour
 
     public event Action<EnemyCharacterController> OnEnemyTakeDamage;
     public event Action<EnemyCharacterController> OnEnemyDied;
+    public event Action GameStarted;
     
     public int Stage { get; private set; }
     public float GlitchScore { get; private set; } = 0;
@@ -50,20 +52,24 @@ public class GameplayManager : MonoBehaviour
     public void Initialize()
     {
         SoundManager.Instance.PlayMusic();
+        StartCoroutine(BasicUIManager.Instance.GetUI<GameplayHUD>().Open());
         ResetGame();
     }
 
     private IEnumerator InitializationRoutine()
     {
         yield return null;
-        
-        IsPaused = true;
 
-        yield return new WaitForSeconds(3);
+        GameplayHUD gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
+        yield return gameplayHUD.Close();
+        IsPaused = true;
+        GameplayMessageUI messageUI = BasicUIManager.Instance.GetUI<GameplayMessageUI>();
+        yield return messageUI.ShowMessage("SURVIVE", 2.5f, .5f, new Vector2(0, 100f), 200, Color.darkRed);
         
         _pauseCount = 0;
         
         _isInitialized = true;
+        GameStarted?.Invoke();
     }
 
     public void ResetGame(bool skipInitializationRoutine = false)

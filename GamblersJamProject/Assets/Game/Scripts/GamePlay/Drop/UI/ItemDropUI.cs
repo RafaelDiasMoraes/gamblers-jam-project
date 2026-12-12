@@ -10,6 +10,8 @@ namespace Game.Scripts.GamePlay.Drop.UI
     {
         [SerializeField] 
         private DropItemElement[] dropItemElements;
+
+        public event Action OnClose;
         
         public void Populate(List<DropItem> dropItems, Action<DropItem> onChoose)
         {
@@ -24,6 +26,12 @@ namespace Game.Scripts.GamePlay.Drop.UI
                 dropItemElements[i].SetData(dropItem, () => onChoose?.Invoke(dropItem), dropItem.IsGlitched);
                 dropItemElements[i].gameObject.SetActive(true);
             }
+        }
+
+        public override IEnumerator Close()
+        {
+            yield return base.Close();
+            OnClose?.Invoke();
         }
     }
 }

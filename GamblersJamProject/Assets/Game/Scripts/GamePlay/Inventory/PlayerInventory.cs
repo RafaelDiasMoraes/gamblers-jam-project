@@ -56,6 +56,7 @@ namespace Game.Scripts.GamePlay.Inventory
             Weapons = _weapons.Values;
             _passiveItems.Clear();
             PassiveItems = _passiveItems.Values;
+            UpdateUI();
         }
 
         public void AddWeapon(WeaponData weapon, bool isGlitched = false)

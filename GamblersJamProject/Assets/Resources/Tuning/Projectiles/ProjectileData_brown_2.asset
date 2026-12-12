@@ -20,4 +20,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2674686c6d6852d4bbab36eb67d9891b, type: 2}
   projectilePrefab: {fileID: 5068578601674384943, guid: 153bcdb15670726419d853734f49534f, type: 3}
   onHitVfxPrefab: {fileID: 1597686569084602476, guid: d51235444ddd96545a0dd3fb5cce28e7, type: 3}
-  onHitSfx: {fileID: 0}
+  onHitSfx: {fileID: 8300000, guid: bef692867533469468fe88faba43b3d3, type: 3}

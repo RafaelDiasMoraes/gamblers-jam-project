@@ -26,18 +26,18 @@ namespace Game.Scripts.Core
             get => _volume;
             set
             {
-                _music.volume = value; 
                 _volume = value;
                 PlayerPrefs.SetFloat(VolumeKey, value);
+                AudioListener.volume = value;
             }
         }
         
         public bool Mute 
         { 
-            get => _music.mute;
+            get => AudioListener.pause;
             set
             {
-                _music.mute = value;
+                AudioListener.pause = value;
                 PlayerPrefs.SetString(MuteKey, value.ToString());
             }
         }
@@ -58,6 +58,8 @@ namespace Game.Scripts.Core
         private float _volume = 0.8f;
         private AudioSource _music;
         private RandomAudioSource _footsteps;
+        private AudioListener _listener;
+        private float _originalVolume;
 
         private void Awake()
         {
@@ -71,6 +73,7 @@ namespace Game.Scripts.Core
             }
             
             _music = Instantiate(musicAudioSource, gameObject.transform);
+            _originalVolume = _music.volume;
             _footsteps = Instantiate(footstepsAudioSource, gameObject.transform);
 
             if (PlayerPrefs.HasKey(VolumeKey))
@@ -110,7 +113,7 @@ namespace Game.Scripts.Core
         {
             _music.volume = 0;
             _music.Play();
-            DOTween.To(() => _music.volume, x => _music.volume = x, Volume, 0.4f)
+            DOTween.To(() => _music.volume, x => _music.volume = x, _originalVolume, 0.4f)
                 .SetEase(Ease.InOutCubic)
                 .Play();
         }
@@ -118,6 +121,9 @@ namespace Game.Scripts.Core
         public void StopMusic()
         {
             _music.Stop();
+            DOTween.To(() => _music.volume, x => _music.volume = x, 0, 0.4f)
+                .SetEase(Ease.InOutCubic)
+                .Play();
         }
         
         private void OnClockUpdate(int _)
@@ -146,7 +152,10 @@ namespace Game.Scripts.Core
         private async UniTaskVoid DestroySoundGameObject(AudioSource audioSource)
         {
             await UniTask.WaitForSeconds(audioSource.clip.length);
-            Destroy(audioSource.gameObject);
+            if (audioSource.gameObject && !audioSource.gameObject.IsDestroying())
+            {
+                Destroy(audioSource.gameObject);
+            }
         }
     }
 }
