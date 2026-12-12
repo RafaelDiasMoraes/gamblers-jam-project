@@ -178,13 +178,16 @@ public class CharacterStats : MonoBehaviour
       {
          return;
       }
+      
       DamageTaken += damageResult.TotalDamage;
       OnDamageTaken?.Invoke(damageResult);
+      
       if (CurrentHealth <= 0)
       {
          OnDeath?.Invoke();
          isDead = true;
       }
+      
       UpdateHealthChangeEvent();
    }
 
