@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Cysharp.Threading.Tasks;
 using Game.Scripts.UI;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Managers;
@@ -40,8 +41,15 @@ public class BasicSceneManager : MonoBehaviour
 
       yield return windowsBootingUI.Close();
       
+
+      SoundManager.Instance.PlayMusic();
+      ShowTutorial().Forget();
+   }
+   
+   private async UniTask ShowTutorial()
+   {
+      await BasicUIManager.Instance.GetUI<TutorialUI>().OpenAndWaitCloseAsync();
       GameplayManager.Instance.Initialize();
       EnemiesManager.Instance.Initialize();
-      SoundManager.Instance.PlayMusic();
    }
 }

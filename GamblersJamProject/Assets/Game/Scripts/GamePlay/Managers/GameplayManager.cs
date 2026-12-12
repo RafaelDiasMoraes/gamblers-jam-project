@@ -66,12 +66,6 @@ public class GameplayManager : MonoBehaviour
     {
         _personalDuration = PlayerPrefs.GetFloat(_personalDurationKey, 0f);
         _personalScore = PlayerPrefs.GetFloat(_personalScoreKey, 0f);
-        ShowTutorial().Forget();
-    }
-
-    private async UniTask ShowTutorial()
-    {
-        await BasicUIManager.Instance.GetUI<TutorialUI>().OpenAndWaitCloseAsync();
         ResetGame();
     }
 
