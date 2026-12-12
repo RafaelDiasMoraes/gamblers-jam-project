@@ -149,7 +149,7 @@ MonoBehaviour:
   camera: {fileID: 0}
   indicatorComponent: {fileID: 5386194814796028302}
   rect: {fileID: 1315502012623669248}
-  indicatorOffset: {x: -25, y: 25}
+  indicatorOffset: {x: -25, y: 125}
 --- !u!1 &6469074316488083772
 GameObject:
   m_ObjectHideFlags: 0
