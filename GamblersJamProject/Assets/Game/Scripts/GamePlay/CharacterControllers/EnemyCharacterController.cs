@@ -312,7 +312,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
-        if(Random.Range(240, 2400) < GameplayManager.Instance.GlitchScore)
+        if(Random.Range(240, GameplayManager.Instance.GlitchedBossScoreThreshold) < GameplayManager.Instance.GlitchScore)
         {
             _isGlitched = true;
             meshRenderer.material = glitchedMaterial;

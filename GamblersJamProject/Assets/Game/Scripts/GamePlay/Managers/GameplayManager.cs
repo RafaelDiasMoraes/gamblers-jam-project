@@ -21,7 +21,7 @@ public class GameplayManager : MonoBehaviour
     [SerializeField]
     private float BossStageGameTimeMinutes = 900;
     [SerializeField]
-    private float GlitchedBossScoreThreshold = 2500;
+    public float GlitchedBossScoreThreshold = 2500;
 
     public event Action<int> OnStageChanged;
 
