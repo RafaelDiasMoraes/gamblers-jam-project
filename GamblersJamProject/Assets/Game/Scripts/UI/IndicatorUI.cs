@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Scripts.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,7 @@ public class IndicatorData
 {
     public Sprite sprite;
     public Transform transform;
-    public Image indicatorImage;
+    public IndicatorUIComponent indicatorComponent;
 }
 
 public enum IndicatorType
@@ -27,7 +28,7 @@ public class IndicatorUI : MonoBehaviour, IResetComponent
     private Camera camera;
     
     [SerializeField]
-    private Image indicatorImage;
+    private IndicatorUIComponent indicatorComponent;
     
     [SerializeField]
     private RectTransform rect;
@@ -50,7 +51,7 @@ public class IndicatorUI : MonoBehaviour, IResetComponent
         {
             foreach (var indicator in indicatorGroup.Value)
             {
-                Destroy(indicator.indicatorImage.gameObject);
+                Destroy(indicator.indicatorComponent.gameObject);
             }
         }
         
@@ -65,15 +66,15 @@ public class IndicatorUI : MonoBehaviour, IResetComponent
 
     public void AddIndicator(IndicatorType indicatorType, Transform indicatorTransform)
     {
-        var newImage = Instantiate(indicatorImage, rect);
+        var newImage = Instantiate(indicatorComponent, rect);
         newImage.gameObject.SetActive(true);
-        newImage.sprite = indicatorIcons[indicatorType];
+        newImage.indicatorImage.sprite = indicatorIcons[indicatorType];
         
         indicatorGroups[indicatorType].Add(new IndicatorData()
         {
             sprite = indicatorIcons[indicatorType],
             transform = indicatorTransform,
-            indicatorImage = newImage
+            indicatorComponent = newImage
         });
     }
     
@@ -86,30 +87,26 @@ public class IndicatorUI : MonoBehaviour, IResetComponent
                 var indicatorData = indicatorGroup.Value[i];
                 if (!indicatorData.transform)
                 {
-                    Destroy(indicatorData.indicatorImage.gameObject);
+                    Destroy(indicatorData.indicatorComponent.gameObject);
                     indicatorGroup.Value.RemoveAt(i);
                     continue;
                 }
                 if (InsideCamera(indicatorData.transform.position))
                 {
-                    indicatorData.indicatorImage.enabled = false;
-                    return;
+                    indicatorData.indicatorComponent.gameObject.SetActive(false);
+                    continue;
                 }
-                else
-                {
-                    indicatorData.indicatorImage.enabled = true;
-                }
+                indicatorData.indicatorComponent.gameObject.SetActive(true);
 
                 var point = GetScreenPosition(indicatorData.transform.position);
 
-                var rectWidth = (rect.rect.width / 2) - (indicatorImage.rectTransform.sizeDelta.x/2) + indicatorOffset.x;
-                point.x = Mathf.Clamp(point.x, -rectWidth  , rectWidth);
+                var rectWidth = (rect.rect.width / 2) - (indicatorComponent.rectTransform.sizeDelta.x/2) + indicatorOffset.x;
+                point.x = Mathf.Clamp(point.x, -rectWidth, rectWidth);
                 
-                var rectHeight = (rect.rect.height / 2) - (indicatorImage.rectTransform.sizeDelta.y/2) + indicatorOffset.y;
+                var rectHeight = (rect.rect.height / 2) - (indicatorComponent.rectTransform.sizeDelta.y/2) + indicatorOffset.y;
                 point.y = Mathf.Clamp(point.y, -rectHeight, rectHeight);
-                        
-                        
-                indicatorData.indicatorImage.rectTransform.localPosition = point;
+                
+                indicatorData.indicatorComponent.rectTransform.localPosition = point;
             }
         }
     }

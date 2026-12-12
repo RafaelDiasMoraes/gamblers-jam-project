@@ -520,8 +520,40 @@ PrefabInstance:
       value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.b
+      value: 0.14117648
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.g
+      value: 0.90588236
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.r
+      value: 0.15294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: progressBarTextFormat
       value: '{0} MB'
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.b
+      value: 0.13679248
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.g
+      value: 0.13679248
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchorMax.y
@@ -707,6 +739,38 @@ PrefabInstance:
     - target: {fileID: 2790995676716934225, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_Layer
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.b
+      value: 0.14117648
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.g
+      value: 0.90588236
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: normalUsageColor.r
+      value: 0.15294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.b
+      value: 0.13679248
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.g
+      value: 0.13679248
+      objectReference: {fileID: 0}
+    - target: {fileID: 2828244665909216214, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
+      propertyPath: overclockedUsageColor.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3700394940171834354, guid: 1ea64ea52405ce4479a2c7911ae0b8ab, type: 3}
       propertyPath: m_AnchorMax.y

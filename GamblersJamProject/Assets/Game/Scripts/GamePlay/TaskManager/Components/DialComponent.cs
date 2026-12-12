@@ -20,6 +20,8 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
         [SerializeField] private Image progressBar;
         [SerializeField] private TextMeshProUGUI progressBarText;
         [SerializeField] private string progressBarTextFormat;
+        [SerializeField] private Color normalUsageColor;
+        [SerializeField] private Color overclockedUsageColor;
         private CancellationTokenSource _progressVariationAnimationCts = new CancellationTokenSource();
         
         public event Action<int> OnDialFinished;
@@ -76,7 +78,6 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
 
         private void UpdateDial(float angle)
         {
-
             dialRoot.localEulerAngles = new Vector3(0, 0, angle);
             if (Mathf.Approximately(_previousDragRotation, angle))
             {
@@ -93,21 +94,25 @@ namespace Game.Scripts.GamePlay.TaskManager.Components
 
         private async UniTask PlayVariationAnimation(float startingValue, float variationRange, CancellationToken token)
         {
-            progressBar.fillAmount = startingValue;
+            float barNormalizedValue = startingValue / (_stepAmount - 1) * _stepAmount;
+            progressBar.color = barNormalizedValue > 1 ? overclockedUsageColor : normalUsageColor;
+            progressBar.fillAmount = barNormalizedValue;
+            
             float dialViewValue = Mathf.Lerp(dialMinMaxValues.x, dialMinMaxValues.y, startingValue);
+            progressBarText.color = barNormalizedValue > 1 ? overclockedUsageColor : normalUsageColor;
             progressBarText.text = string.Format(CultureInfo.InvariantCulture, progressBarTextFormat, (int)dialViewValue);
             float minVariationRange = Mathf.Max(0, startingValue - variationRange);
             float maxVariationRange = Mathf.Min(1, startingValue + variationRange);
             while (!token.IsCancellationRequested)
             {
                 float newNormalizedValue =  Random.Range(minVariationRange, maxVariationRange);
-                progressBar.fillAmount = newNormalizedValue;
                 float newDialValue = Mathf.Lerp(dialMinMaxValues.x, dialMinMaxValues.y, newNormalizedValue);
                 progressBarText.text = string.Format(CultureInfo.InvariantCulture, progressBarTextFormat, (int)newDialValue);
+                newNormalizedValue = newNormalizedValue / (_stepAmount - 1) * _stepAmount;
+                progressBar.fillAmount = newNormalizedValue;
                 await UniTask.WaitForSeconds(0.3f, true, cancellationToken: token);
-                
             }
-            progressBar.fillAmount = startingValue;
+            progressBar.fillAmount = barNormalizedValue;
             progressBarText.text = string.Format(CultureInfo.InvariantCulture, progressBarTextFormat, dialViewValue);
         }
     }
