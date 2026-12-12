@@ -35,6 +35,7 @@ namespace Game.Scripts.GamePlay.Drop
         private bool _isDropping;
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
+        private HashSet<GameObject> _chestGameObjects = new ();
         
         public int TotalDropCount { get; private set; }
 
@@ -50,14 +51,24 @@ namespace Game.Scripts.GamePlay.Drop
             CheckDropRequest(destroyCancellationToken).Forget();
         }
         
-        public void Reset()
+        public void ResetComponent()
         {
             TotalDropCount = 0;
+            foreach (GameObject chestGameObject in _chestGameObjects)
+            {
+                Destroy(chestGameObject);
+            }
+            _chestGameObjects.Clear();
         }
 
         public void IncrementDropCount()
         {
             TotalDropCount++;
+        }
+
+        public void RegisterChestGameObject(GameObject chestGameObject)
+        {
+            _chestGameObjects.Add(chestGameObject);
         }
         
         public void RequestDrop(bool isGlitchedChest = false)
@@ -110,7 +121,7 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved)
+                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
                         {
                             continue;
                         }
@@ -144,7 +155,7 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !GameplayManager.Instance.GlitchedLevelUpScoreThresholdAchieved)
+                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
                         {
                             continue;
                         }
@@ -210,7 +221,7 @@ namespace Game.Scripts.GamePlay.Drop
             {
                 return;
             }
-            
+            GameplayManager.Instance.IsPaused = false;
             if (item.IsGlitched && item.GlitchedEffect != null)
             {
                 GameplayManager.Instance.AddGlitchScore(100);
@@ -219,7 +230,6 @@ namespace Game.Scripts.GamePlay.Drop
                     glitchEffect.Value, glitchEffect.ModifierType);
                 return;
             }
-            GameplayManager.Instance.IsPaused = false;
             if (!ItemDataBase.Instance.ItemData.TryGetValue(item.ItemName, out BaseItemData itemData))
             {
                 Debug.LogWarning($"Failed to find Item: {item.ItemName} at ItemDataBase");
@@ -229,10 +239,10 @@ namespace Game.Scripts.GamePlay.Drop
             switch (itemData)
             {
                 case WeaponData weaponData:
-                    playerCharacterController.Inventory.AddWeapon(weaponData);
+                    playerCharacterController.Inventory.AddWeapon(weaponData, item.IsGlitched);
                     return;
                 case PassiveItemData passiveItemData:
-                    playerCharacterController.Inventory.AddPassiveItem(passiveItemData);
+                    playerCharacterController.Inventory.AddPassiveItem(passiveItemData, item.IsGlitched);
                     break;
                 default:
                     Debug.LogWarning($"Item type is not defined: {item.ItemName}");
@@ -252,7 +262,7 @@ namespace Game.Scripts.GamePlay.Drop
                 int randomSpriteIndex = UnityEngine.Random.Range(0, spriteOptions.Count);
                 int randomStatIndex = UnityEngine.Random.Range(0, allStatsType.Count);
                 int randomNameIndex = UnityEngine.Random.Range(0, nameOptions.Count);
-                float randomValue = UnityEngine.Random.Range(1, 21)/100f;
+                float randomValue = UnityEngine.Random.Range(1, 11)/100f;
                 Sprite randomSprite = spriteOptions[randomSpriteIndex];
                 string randomName = nameOptions[randomNameIndex];
                 StatsType randomEffect = allStatsType[randomStatIndex];

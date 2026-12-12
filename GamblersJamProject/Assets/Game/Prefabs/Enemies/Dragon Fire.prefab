@@ -111,7 +111,7 @@ PrefabInstance:
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: weaponData
       value: 
-      objectReference: {fileID: 11400000, guid: 0addb9492fa53e2448462f31a89bcfae, type: 2}
+      objectReference: {fileID: 11400000, guid: dea17f902ca0d0544ac338cadc6aa7c7, type: 2}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: meshRenderer
       value: 
@@ -122,7 +122,7 @@ PrefabInstance:
       objectReference: {fileID: 3678916949917410097}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: ChestDropChance
-      value: 0.2
+      value: 0.04
       objectReference: {fileID: 0}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: distanceToAttack
@@ -132,6 +132,10 @@ PrefabInstance:
       propertyPath: attackOriginPoint
       value: 
       objectReference: {fileID: 5084814788802736735}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: glitchedWeaponData
+      value: 
+      objectReference: {fileID: 11400000, guid: dea17f902ca0d0544ac338cadc6aa7c7, type: 2}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: projectileSpawnPoint
       value: 
@@ -166,7 +170,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseAttackSpeed
-      value: 0.8
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 3986333251560313533, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_LocalPosition.x

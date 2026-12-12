@@ -41,7 +41,7 @@ namespace Game.Scripts.GamePlay
             GameTaskManager.Instance.OnCPUClockUpdate += OnCpuClockUpdate;
         }
 
-        public void Reset()
+        public void ResetComponent()
         {
             Destroy(gameObject);
         }
@@ -83,7 +83,7 @@ namespace Game.Scripts.GamePlay
 
         public void InitializeProjectile(Vector3 direction, ProjectileData projectileData, bool isEnemyProjectile, CharacterStats characterStats)
         {
-            transform.position = new Vector3(transform.position.x, 1, transform.position.z);
+            transform.position = new Vector3(transform.position.x, 1.5f, transform.position.z);
             _projectileData = projectileData;
             _characterStats = characterStats;
             _isEnemyProjectile = isEnemyProjectile;
