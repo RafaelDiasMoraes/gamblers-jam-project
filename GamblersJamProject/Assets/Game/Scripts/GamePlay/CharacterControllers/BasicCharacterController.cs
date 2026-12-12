@@ -7,12 +7,6 @@ public class BasicCharacterController : MonoBehaviour
 
     [SerializeField] private CharacterController characterController;
     
-    [SerializeField]
-    private float[] _cpuSpeedCharacterSpeedModifier = new float[12]
-    {
-        1,1,1,1,1,1,1,1,1,1,1,1
-    };
-
     private float _frameIncrement = 0;
     
     private Vector3 _speed;

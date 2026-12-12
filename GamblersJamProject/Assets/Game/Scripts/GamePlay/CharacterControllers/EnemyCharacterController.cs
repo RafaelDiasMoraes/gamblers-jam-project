@@ -9,6 +9,7 @@ using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.UI;
 using UnityEngine;
+using UnityEngine.AI;
 using Random = UnityEngine.Random;
 
 public class EnemyCharacterController : MonoBehaviour, IResetComponent
@@ -23,6 +24,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField]
     private BasicCharacterController characterController;
+    
+    [SerializeField]
+    private NavMeshAgent navMeshAgent;
 
     [SerializeField] private Collider collider;
     
@@ -112,24 +116,47 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         if (GameplayManager.Instance.IsPaused)
         {
             animator.enabled = false;
+            if (navMeshAgent)
+            {
+                navMeshAgent.isStopped = true;
+            }
             return;
         }
         else
         {
+            if (navMeshAgent)
+            {
+                navMeshAgent.isStopped = false;
+            }
+
             animator.enabled = true;
         }
         
         if (stats.isDead)
         {
+            if (navMeshAgent)
+            {
+                navMeshAgent.isStopped = true;
+            }
             return;
         }
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
-            UpdateEnemyMovement(player.transform.position);
+            if (navMeshAgent)
+            {
+                navMeshAgent.SetDestination(player.transform.position);
+                navMeshAgent.stoppingDistance = distanceToAttack; 
+                
+            }
+            else
+            {
+                UpdateEnemyMovement(player.transform.position);
+            }
         }
         else
         {
+            
             animator.SetBool(Attack, true);
         }
     }
@@ -242,6 +269,10 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnSpeedChange(float current)
     {
         characterController.SetMaxSpeed(current);
+        if (navMeshAgent)
+        {
+            navMeshAgent.speed = current;
+        }
     }
     
     private void OnHealthChange(float current, float max)

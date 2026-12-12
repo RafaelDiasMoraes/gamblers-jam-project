@@ -81,6 +81,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCharacterController
   characterController: {fileID: 5020946191053891531}
+  navMeshAgent: {fileID: 0}
   collider: {fileID: 5900364782935431416}
   animator: {fileID: 2715391928775882267}
   player: {fileID: 0}
@@ -133,19 +134,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicCharacterController
   acceleration: 25
   characterController: {fileID: 5900364782935431416}
-  _cpuSpeedCharacterSpeedModifier:
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
 --- !u!143 &5900364782935431416
 CharacterController:
   m_ObjectHideFlags: 0
