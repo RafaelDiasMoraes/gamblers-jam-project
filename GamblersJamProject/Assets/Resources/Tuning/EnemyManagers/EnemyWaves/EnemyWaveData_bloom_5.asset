@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ecb6a75b2184d72b6d587f47a3becde, type: 3}
-  m_Name: EnemyWaveData_bomb_1
+  m_Name: EnemyWaveData_bloom_5
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
-  enemyCharacterController: {fileID: 8347875344333106803, guid: 799bb774f43d40a4cbedf96a1bf9aee2, type: 3}
-  spawnChance: 100
-  poolSize: 1
-  spawnSize: 1
+  enemyCharacterController: {fileID: 7264012219241433842, guid: 6b76ba0fa7359ce4da2db760782a8e56, type: 3}
+  spawnChance: 90
+  poolSize: 6
+  spawnSize: 2
   delayToSpawn: 5
-  stageToSpawn: 1
+  stageToSpawn: 5
   isBossWave: 0
   isGlitchedBossWave: 0

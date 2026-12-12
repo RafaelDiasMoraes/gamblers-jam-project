@@ -186295,7 +186295,7 @@ MonoBehaviour:
   spawnAreaCollider: {fileID: 903406403}
   damageNumbersUI: {fileID: 1965337674}
   gameWavesPool:
-  - {fileID: 11400000, guid: 625c5317d61d2624a9373edb1cad8a03, type: 2}
+  - {fileID: 11400000, guid: 34a4aa64f1414fa4da896630ea29a639, type: 2}
   enemySpawnDistance: 30
   bossSpawnDistance: 40.2
 --- !u!114 &1349760157
@@ -186310,7 +186310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44f810489a1d894885e323067a8bedd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
-  DelayToIncrementStage: 10
+  DelayToIncrementStage: 20
   BossStageGameTimeMinutes: 600
   GlitchedBossScoreThreshold: 2000
 --- !u!4 &1349760158
