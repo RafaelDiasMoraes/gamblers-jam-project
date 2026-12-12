@@ -173,6 +173,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnDeath()
     {
         collider.enabled = false;
+        GameplayManager.Instance.AddScore(1);
         StartCoroutine(DeathRoutine());
     }
 
