@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData_purple
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: Void Bean
-  itemPath: InventoryIcons/weapon_axe_green
+  itemPath: InventoryIcons/weapon_purple
   isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: 9bc16b1a101faae409ee8a302910736e, type: 2}

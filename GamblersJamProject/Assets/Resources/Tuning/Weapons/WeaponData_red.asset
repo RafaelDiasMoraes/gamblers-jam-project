@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData_red
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: Fireball
-  itemPath: InventoryIcons/weapon_magical_fish
+  itemPath: InventoryIcons/weapon_red
   isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: fda1ef51899b5a0489322a69c3a3f603, type: 2}

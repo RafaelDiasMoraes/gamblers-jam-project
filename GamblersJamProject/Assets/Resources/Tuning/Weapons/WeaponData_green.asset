@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponData_green
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: Acid Spit
-  itemPath: InventoryIcons/weapon_axe_green
+  itemPath: InventoryIcons/weapon_green
   isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: 5b93e3749a1a888429060516b44b322e, type: 2}
