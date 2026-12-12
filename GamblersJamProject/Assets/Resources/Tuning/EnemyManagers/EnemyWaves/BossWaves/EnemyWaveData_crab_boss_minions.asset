@@ -20,4 +20,4 @@ MonoBehaviour:
   stageToSpawn: 30
   isBossWave: 0
   isGlitchedBossWave: 0
-  canSpawnDuringBoss: 0
+  canSpawnDuringBoss: 1

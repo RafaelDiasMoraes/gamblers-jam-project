@@ -13,10 +13,11 @@ MonoBehaviour:
   m_Name: EnemyWaveData_crab_boss_glitched
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
   enemyCharacterController: {fileID: 4917798872366215757, guid: fcfe704957ced0c4bb550872ee780580, type: 3}
-  spawnChance: 90
-  poolSize: 10
-  spawnSize: 2
-  delayToSpawn: 5
-  stageToSpawn: 2
+  spawnChance: 1
+  poolSize: 1
+  spawnSize: 1
+  delayToSpawn: 999
+  stageToSpawn: 999
   isBossWave: 0
   isGlitchedBossWave: 1
+  canSpawnDuringBoss: 0
