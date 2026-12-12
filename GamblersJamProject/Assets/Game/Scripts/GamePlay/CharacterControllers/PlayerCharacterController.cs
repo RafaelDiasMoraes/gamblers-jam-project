@@ -1,5 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Core;
 using Game.Scripts.GamePlay.CharacterControllers;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Inventory;
@@ -179,6 +180,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         
         animator.SetBool(Run, direction.magnitude > 0);
         
+        SoundManager.Instance.PlayFootsteps(direction);
     }
 
     private void OnAttack()

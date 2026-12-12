@@ -7,5 +7,6 @@ namespace Game.Scripts.GamePlay.Weapons
     public class WeaponData : BaseItemData
     {
         public WeaponLevelData[] weaponLevels;
+        public AudioClip onTriggerSfx;
     }
 }
