@@ -43,6 +43,9 @@ namespace Game.Scripts.GamePlay.Projectile
             var hitDirection = weaponCurrentLevelData.useFixedRotation
                 ? Vector3.forward
                 : (targetPosition - originPositionTransform.position).normalized.ToXZPlane();
+            Vector3 playerProjectileOffset = isEnemyProjectile || weaponCurrentLevelData.useFixedRotation
+                ? Vector3.zero
+                : hitDirection * 0.5f;
             var weaponProjectileData = weaponCurrentLevelData.projectileData;
             if (weaponCurrentLevelData.spreadType is SpreadType.Linear or SpreadType.LinearWithSpread)
             {
@@ -55,7 +58,7 @@ namespace Game.Scripts.GamePlay.Projectile
                         targetDirection = Quaternion.AngleAxis(Random.Range(-spreadCoefficient, spreadCoefficient), Vector3.up) * hitDirection;
                     }
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab,
-                        originPositionTransform.position, Quaternion.FromToRotation(Vector3.forward, targetDirection));
+                        originPositionTransform.position + playerProjectileOffset, Quaternion.FromToRotation(Vector3.forward, targetDirection));
                     projectile.InitializeProjectile(targetDirection, weaponProjectileData, isEnemyProjectile, characterStats);
                     
                     SoundManager.Instance.PlayWeaponSound(characterStats.transform, weaponData);
@@ -66,7 +69,7 @@ namespace Game.Scripts.GamePlay.Projectile
             else
             {
                 var projectileSpreadData = CalculateProjectileSpread(weaponCurrentLevelData.spreadType,
-                    weaponCurrentLevelData.baseMultishot, originPositionTransform.position, hitDirection);
+                    weaponCurrentLevelData.baseMultishot, originPositionTransform.position + playerProjectileOffset, hitDirection);
                 foreach (var (originPoint, targetDirection) in projectileSpreadData)
                 {
                     var projectile = Object.Instantiate(weaponProjectileData.projectilePrefab, originPoint,

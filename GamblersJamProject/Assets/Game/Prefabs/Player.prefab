@@ -58,7 +58,7 @@ MonoBehaviour:
   inventory: {fileID: 4955878633976862505}
   animatorEvents: {fileID: 5574377751302007739}
   animator: {fileID: 7051646575320593826}
-  projectileSpawnPoint: {fileID: 7051646575310905866}
+  projectileSpawnPoint: {fileID: 5761829294172790019}
   startingWeapon:
   - {fileID: 11400000, guid: bcb29565be2a41d43ab7c3bbdd28ab90, type: 2}
   - {fileID: 11400000, guid: baf632de63f549f4eb336ddc92341cec, type: 2}
@@ -558,11 +558,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 5574377751302007739}
   m_SourcePrefab: {fileID: 100100000, guid: 095f8701f11782344b5a62f0fca6a1ae, type: 3}
---- !u!4 &7051646575310905866 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 449986, guid: 095f8701f11782344b5a62f0fca6a1ae, type: 3}
-  m_PrefabInstance: {fileID: 7051646575311290312}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7051646575310906992 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 448952, guid: 095f8701f11782344b5a62f0fca6a1ae, type: 3}
