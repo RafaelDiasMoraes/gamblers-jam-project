@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: WeaponLevelData_white_3
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponLevelData
   cooldown: 2
-  baseMultishot: 4
+  baseMultishot: 8
   spreadType: 3
-  projectileData: {fileID: 11400000, guid: 07532e81734276c4a96ed966117e796b, type: 2}
+  projectileData: {fileID: 11400000, guid: ef598fb8bf97e7d41976d8eee6e5b476, type: 2}

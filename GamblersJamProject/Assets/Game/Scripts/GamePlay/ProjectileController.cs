@@ -102,10 +102,8 @@ namespace Game.Scripts.GamePlay
         {
             try
             {
-                bool triggerOnHit = true;
                 if (duration <= 0)
                 {
-                    triggerOnHit = false;
                     duration = 10f;
                 }
 
@@ -120,7 +118,7 @@ namespace Game.Scripts.GamePlay
                     await UniTask.Yield();
                     token.ThrowIfCancellationRequested();
                 }
-                if (triggerOnHit)
+                if (_projectileData.triggerOnHitOnDurationEnd)
                 {
                     OnHit(gameObject);
                 }

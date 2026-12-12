@@ -10,6 +10,7 @@ namespace Game.Scripts.GamePlay.Weapons
         public int baseMultishot;
         public SpreadType spreadType;
         public ProjectileData projectileData;
+        public bool useFixedRotation;
     }
     
     public enum SpreadType
