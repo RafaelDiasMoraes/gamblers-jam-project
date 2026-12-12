@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Cysharp.Threading.Tasks.Linq;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Database;
 using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
@@ -74,6 +75,23 @@ namespace Game.Scripts.GamePlay.Drop
         public void RequestDrop(bool isGlitchedChest = false)
         {
             _dropRequests.Enqueue(isGlitchedChest);
+        }
+        
+        public async UniTask ShowDropItemUI(List<DropItem> dropItems, CancellationToken token = default)
+        {
+            _isDropping = true;
+            UniTaskCompletionSource tcs = new();
+            GameplayManager.Instance.IsPaused = true;
+            itemDropUI.Populate(dropItems, OnItemChosen);
+            await itemDropUI.Open().ToUniTask(cancellationToken: token);
+            itemDropUI.OnClose += OnCloseUI;
+            await tcs.Task;
+
+            void OnCloseUI()
+            {
+                tcs.TrySetResult();
+                itemDropUI.OnClose -= OnCloseUI;
+            }
         }
 
         private async UniTask CheckDropRequest(CancellationToken token = default)
@@ -202,10 +220,7 @@ namespace Game.Scripts.GamePlay.Drop
                 resultDropItems.AddRange(CreateGlitchedItems(max));
             }
             
-
-            GameplayManager.Instance.IsPaused = true;
-            itemDropUI.Populate(resultDropItems, OnItemChosen);
-            itemDropUI.Open().ToUniTask(cancellationToken: token).Forget();
+            ShowDropItemUI(resultDropItems, token).Forget();
         }
 
         private void OnItemChosen(DropItem dropItem)

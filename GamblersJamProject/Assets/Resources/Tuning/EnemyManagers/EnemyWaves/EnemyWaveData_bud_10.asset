@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ecb6a75b2184d72b6d587f47a3becde, type: 3}
-  m_Name: EnemyWaveData_crab_2
+  m_Name: EnemyWaveData_bud_10
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
-  enemyCharacterController: {fileID: 7302247710716623204, guid: dc89295a6dad9974a89478b9caa0487c, type: 3}
-  spawnChance: 90
-  poolSize: 10
-  spawnSize: 2
+  enemyCharacterController: {fileID: 7267995448316347813, guid: 92704b6b90bd67b4981bfe4d99d9f7c7, type: 3}
+  spawnChance: 30
+  poolSize: 8
+  spawnSize: 8
   delayToSpawn: 5
-  stageToSpawn: 2
+  stageToSpawn: 10
+  isBossWave: 0
+  isGlitchedBossWave: 0

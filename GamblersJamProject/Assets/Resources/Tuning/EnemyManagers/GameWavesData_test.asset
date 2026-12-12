@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70be898a90c44d40a955b8f5d5a6d7a3, type: 3}
-  m_Name: GameWavesData_hard
+  m_Name: GameWavesData_test
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.GameWavesData
-  waves: []
-  finalBoss: {fileID: 0}
+  waves:
+  - {fileID: 11400000, guid: abe8bd0d3038f4c4ca95c69223cbc96b, type: 2}

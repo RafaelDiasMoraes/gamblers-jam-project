@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfa009bb59b34c689a10f0634abc3c0e, type: 3}
   m_Name: ProjectileData_yellow_4
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
-  speed: 10
+  speed: 20
   pierceValue: 1
-  duration: 3
+  duration: 2
   triggerOnHitOnDurationEnd: 0
   projectileEffects:
   - {fileID: 11400000, guid: 7e8f3d8c9080da34a8ee9ec3629795cc, type: 2}

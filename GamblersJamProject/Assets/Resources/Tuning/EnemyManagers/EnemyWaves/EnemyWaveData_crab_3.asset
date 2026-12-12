@@ -17,4 +17,6 @@ MonoBehaviour:
   poolSize: 6
   spawnSize: 2
   delayToSpawn: 5
-  stageToSpawn: 2
+  stageToSpawn: 3
+  isBossWave: 0
+  isGlitchedBossWave: 0

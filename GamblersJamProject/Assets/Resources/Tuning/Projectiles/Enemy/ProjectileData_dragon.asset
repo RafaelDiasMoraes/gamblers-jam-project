@@ -15,8 +15,9 @@ MonoBehaviour:
   speed: 5
   pierceValue: 0
   duration: 1.5
-  triggerOnHitOnDurationEnd: 0
+  triggerOnHitOnDurationEnd: 1
   projectileEffects:
   - {fileID: 11400000, guid: bb76c5e161cf5994cbaa40509dbaf02b, type: 2}
   projectilePrefab: {fileID: 5068578601674384943, guid: 24b11caec37d72540b79398c75067652, type: 3}
   onHitVfxPrefab: {fileID: 1641839031538123451, guid: 08bc3173e3ac6af4d93f486bbcd594d5, type: 3}
+  onHitSfx: {fileID: 0}
