@@ -242,7 +242,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             );
             
             ProjectileUtility.AttackWithProjectile(true, attackOriginPoint, player.transform.position,
-                weapon, projectileIntervalMs, stats,destroyCancellationToken).Forget();
+                weaponData, weapon, projectileIntervalMs, stats,destroyCancellationToken).Forget();
             return;
         }
         

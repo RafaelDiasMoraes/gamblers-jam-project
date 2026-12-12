@@ -7,6 +7,7 @@ namespace Game.Scripts.GamePlay.Sound
     public class RandomAudioSource : MonoBehaviour
     {
         [SerializeField] public AudioClip[] clips;
+        [SerializeField] private AudioSource footstepsAudioSource;
         [SerializeField] public float silenceBetweenClipsSeconds;
         [SerializeField] public float pitchVariance = 0.05f;
         [SerializeField, Range(0, 1)] public float volumeCoefficient;
@@ -25,12 +26,7 @@ namespace Game.Scripts.GamePlay.Sound
 
         private void Awake()
         {
-            var audioSource = gameObject.AddComponent<AudioSource>();
-            
-            audioSource.playOnAwake = false;
-            
-            AudioSource = audioSource;
-            
+            AudioSource = footstepsAudioSource;
             _pitch = AudioSource.pitch;
         }
 

@@ -164,6 +164,9 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
             GameplayManager.Instance.PauseGame();
         }
         
+        var direction = CustomPlayerInputManager.Instance.PlayerInputActions.Player.Move.ReadValue<Vector2>();
+        SoundManager.Instance.PlayFootsteps(direction);
+        
         if (GameplayManager.Instance.IsPaused)
         {
             animator.enabled = false;
@@ -174,13 +177,13 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
             animator.enabled = true;
         }
         
-        var direction = CustomPlayerInputManager.Instance.PlayerInputActions.Player.Move.ReadValue<Vector2>();
+        
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
         
         animator.SetBool(Run, direction.magnitude > 0);
         
-        SoundManager.Instance.PlayFootsteps(direction);
+        
     }
 
     private void OnAttack()
@@ -220,7 +223,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
                         defaultProjectileIntervalMs
                     );
                     
-                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint, hitPoint,
+                    await ProjectileUtility.AttackWithProjectile(false, projectileSpawnPoint, hitPoint, weaponData,
                         weaponCurrentLevelData, projectileIntervalMs, stats, _projectileCancelationToken.Token);
                     
                     await UniTask.Delay(projectileIntervalMs, cancellationToken: _projectileCancelationToken.Token);

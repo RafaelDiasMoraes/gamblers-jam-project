@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.TaskManager;
@@ -138,6 +139,7 @@ namespace Game.Scripts.GamePlay
         private void OnHit(GameObject hitObject)
         {
             string hitObjectId = hitObject.GetEntityId().ToString();
+            
             if (!_collisionIgnoreList.TryAdd(hitObjectId, Time.time))
             {
                 if (Time.time - _collisionIgnoreList[hitObjectId] < SameTargetHitProtectionTimeSeconds)
@@ -146,7 +148,10 @@ namespace Game.Scripts.GamePlay
                 }
                 _collisionIgnoreList[hitObjectId] = Time.time;
             }
+            
             Instantiate(_projectileData.onHitVfxPrefab, hitObject.transform.position, Quaternion.identity);
+            SoundManager.Instance.PlayProjectileHitSound(transform, _projectileData);
+            
             foreach (var effect in _projectileData.projectileEffects)
             {
                 switch (effect)

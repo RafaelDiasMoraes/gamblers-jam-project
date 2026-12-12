@@ -1,16 +1,20 @@
 ﻿using System;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using Game.Scripts.GamePlay.CharacterControllers;
+using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Sound;
 using Game.Scripts.GamePlay.TaskManager;
+using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
 
 namespace Game.Scripts.Core
 {
     public class SoundManager : MonoBehaviour
     {
-        [SerializeField] private AudioSource music;
-        [SerializeField] private RandomAudioSource footsteps;
+        [SerializeField] private AudioSource musicAudioSource;
+        [SerializeField] private RandomAudioSource footstepsAudioSource;
+        [SerializeField] private AudioSource projectileAudioSource;
+        [SerializeField] private AudioSource weaponAudioSource;
 
         private const string VolumeKey =  nameof(VolumeKey);
         private const string MuteKey =  nameof(MuteKey);
@@ -22,7 +26,7 @@ namespace Game.Scripts.Core
             get => _volume;
             set
             {
-                music.volume = value; 
+                _music.volume = value; 
                 _volume = value;
                 PlayerPrefs.SetFloat(VolumeKey, value);
             }
@@ -30,10 +34,10 @@ namespace Game.Scripts.Core
         
         public bool Mute 
         { 
-            get => music.mute;
+            get => _music.mute;
             set
             {
-                music.mute = value;
+                _music.mute = value;
                 PlayerPrefs.SetString(MuteKey, value.ToString());
             }
         }
@@ -52,6 +56,8 @@ namespace Game.Scripts.Core
         }
         
         private float _volume = 0.8f;
+        private AudioSource _music;
+        private RandomAudioSource _footsteps;
 
         private void Awake()
         {
@@ -63,6 +69,9 @@ namespace Game.Scripts.Core
             {
                 return;
             }
+            
+            _music = Instantiate(musicAudioSource, gameObject.transform);
+            _footsteps = Instantiate(footstepsAudioSource, gameObject.transform);
 
             if (PlayerPrefs.HasKey(VolumeKey))
             {
@@ -87,34 +96,57 @@ namespace Game.Scripts.Core
 
         public void PlayFootsteps(Vector2 inputDirection)
         {
-            if (inputDirection.magnitude > 0)
+            if (inputDirection.magnitude > 0 && !GameplayManager.Instance.IsPaused)
             {
-                footsteps.Play();
+                _footsteps.Play();
             }
             else
             {
-                footsteps.Stop();
+                _footsteps.Stop();
             }
         }
 
         public void PlayMusic()
         {
-            music.volume = 0;
-            music.Play();
-            DOTween.To(() => music.volume, x => music.volume = x, Volume, 0.4f)
+            _music.volume = 0;
+            _music.Play();
+            DOTween.To(() => _music.volume, x => _music.volume = x, Volume, 0.4f)
                 .SetEase(Ease.InOutCubic)
                 .Play();
         }
 
         public void StopMusic()
         {
-            music.Stop();
+            _music.Stop();
         }
         
         private void OnClockUpdate(int _)
         {
-            music.pitch = Pitch;
-            footsteps.Pitch = Pitch;
+            _music.pitch = Pitch;
+            _footsteps.Pitch = Pitch;
+        }
+
+        public void PlayWeaponSound(Transform playerTransform, WeaponData weaponData)
+        {
+            var audioSource = Instantiate(weaponAudioSource, playerTransform);
+            audioSource.clip = weaponData.onTriggerSfx;
+            audioSource.Play();
+            DestroySoundGameObject(audioSource).Forget();
+        }
+
+        public void PlayProjectileHitSound(Transform projectileTransform, ProjectileData projectileData)
+        {
+            var audioSource = Instantiate(projectileAudioSource);
+            audioSource.transform.position = projectileTransform.position;
+            audioSource.clip = projectileData.onHitSfx;
+            audioSource.Play();
+            DestroySoundGameObject(audioSource).Forget();
+        }
+
+        private async UniTaskVoid DestroySoundGameObject(AudioSource audioSource)
+        {
+            await UniTask.WaitForSeconds(audioSource.clip.length);
+            Destroy(audioSource.gameObject);
         }
     }
 }
