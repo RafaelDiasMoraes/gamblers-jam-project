@@ -124,7 +124,7 @@ public class CharacterStats : MonoBehaviour
             }
             if (oldLife > _currentMaxHealthWithModifiers && DamageTaken > 0)
             {
-               float maxLifeLost = _currentMaxHealthWithModifiers - oldLife;
+               float maxLifeLost = oldLife - _currentMaxHealthWithModifiers;
                DamageTaken = Mathf.Max(DamageTaken - maxLifeLost, 0);
             }
             UpdateHealthChangeEvent();

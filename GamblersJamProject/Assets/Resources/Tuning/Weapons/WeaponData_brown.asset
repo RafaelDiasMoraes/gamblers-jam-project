@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
+  m_Name: WeaponData_brown
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
+  itemName: Rock
+  itemPath: InventoryIcons/weapon_axe_2
+  isDroppable: 1
+  weaponLevels:
+  - {fileID: 11400000, guid: 8e4873e616138ea4eb5b9ace6ef75bef, type: 2}
+  - {fileID: 11400000, guid: 7e3eb71b39faecd41a99d47a58783b32, type: 2}
+  - {fileID: 11400000, guid: c5c6f18fcd1ef3f41a4c2faf775ef178, type: 2}
+  - {fileID: 11400000, guid: 7c1a87fd12b71ce40bf6f40e6e610b54, type: 2}
+  - {fileID: 11400000, guid: e365ac2ae56b2204d85126772b052946, type: 2}
+  - {fileID: 11400000, guid: f97b0e1241a35f944bc6387d3518b8ed, type: 2}
+  onTriggerSfx: {fileID: 0}
