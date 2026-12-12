@@ -81,8 +81,15 @@ public class IndicatorUI : MonoBehaviour, IResetComponent
     {
         foreach (var indicatorGroup in indicatorGroups)
         {
-            foreach (var indicatorData in indicatorGroup.Value)
+            for (int i = indicatorGroup.Value.Count - 1; i >= 0; i--)
             {
+                var indicatorData = indicatorGroup.Value[i];
+                if (!indicatorData.transform)
+                {
+                    Destroy(indicatorData.indicatorImage.gameObject);
+                    indicatorGroup.Value.RemoveAt(i);
+                    continue;
+                }
                 if (InsideCamera(indicatorData.transform.position))
                 {
                     indicatorData.indicatorImage.enabled = false;
