@@ -33,7 +33,7 @@ public class CharacterStats : MonoBehaviour
    private float _currentMaxHealthWithModifiers;
    public float DamageTaken { get; private set; }
    public float CurrentMaxHealthWithModifiers => _currentMaxHealthWithModifiers;
-   public float CurrentHealth => _currentMaxHealthWithModifiers - DamageTaken;
+   public float CurrentHealth => Mathf.Max(_currentMaxHealthWithModifiers - DamageTaken, 0f);
    public float CurrentHealthRegen { get; private set; }
    public float CurrentMaxSpeed { get; private set; }
    public float CurrentPercentDamageModifier { get;  private set; }
@@ -178,13 +178,16 @@ public class CharacterStats : MonoBehaviour
       {
          return;
       }
+      
       DamageTaken += damageResult.TotalDamage;
       OnDamageTaken?.Invoke(damageResult);
+      
       if (CurrentHealth <= 0)
       {
          OnDeath?.Invoke();
          isDead = true;
       }
+      
       UpdateHealthChangeEvent();
    }
 

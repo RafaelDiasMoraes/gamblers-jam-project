@@ -1354,6 +1354,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.569
       objectReference: {fileID: 0}
+    - target: {fileID: 4589741260216597752, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750411880561642705, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536031641844172651, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26246,6 +26258,18 @@ PrefabInstance:
     - target: {fileID: 376409998567049486, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.82500005
+      objectReference: {fileID: 0}
+    - target: {fileID: 4589741260216597752, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750411880561642705, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536031641844172651, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63681,6 +63705,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3393045774948574965, guid: 8675a68ceb6c1e048a68267417757d73, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64452,6 +64480,10 @@ PrefabInstance:
     - target: {fileID: 2572049316255357064, guid: 5062d117c845e2d4cb71b7d2c03cef9c, type: 3}
       propertyPath: m_Name
       value: TFF_Wooden_Pole_01A
+      objectReference: {fileID: 0}
+    - target: {fileID: 6849789349967369140, guid: 5062d117c845e2d4cb71b7d2c03cef9c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -95528,6 +95560,10 @@ PrefabInstance:
     - target: {fileID: 585254840559764138, guid: 29895fc68bf1a914bacf5c4b16099cf0, type: 3}
       propertyPath: m_Name
       value: TFF_Gas_Lamp_01A
+      objectReference: {fileID: 0}
+    - target: {fileID: 4370333237854005566, guid: 29895fc68bf1a914bacf5c4b16099cf0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -127545,6 +127581,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8079157881372973829, guid: 7c627b7f786e3e04a86cd5a9f63a0c00, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -147708,6 +147748,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 5997600834769658883, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058721317487813130, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7122877113367674633, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
       propertyPath: m_Name
       value: TFF_Wooden_Fence_01A (1)
@@ -147767,6 +147815,10 @@ PrefabInstance:
     - target: {fileID: 7122877113367896873, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -2.5180001
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715082047532258565, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -169466,6 +169518,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 5997600834769658883, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058721317487813130, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7122877113367674633, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
       propertyPath: m_Name
       value: TFF_Wooden_Fence_01A (2)
@@ -169525,6 +169585,10 @@ PrefabInstance:
     - target: {fileID: 7122877113367896873, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -1.5220001
+      objectReference: {fileID: 0}
+    - target: {fileID: 8715082047532258565, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -171308,6 +171372,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 1425347476932691216, guid: b2eb1f15660df4f4bbcb07389f6a2806, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6720491052572833137, guid: b2eb1f15660df4f4bbcb07389f6a2806, type: 3}
       propertyPath: m_Name
       value: TFF_Wood_Plank_02A
@@ -182026,6 +182094,18 @@ PrefabInstance:
     - target: {fileID: 376409998567049486, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.569
+      objectReference: {fileID: 0}
+    - target: {fileID: 4589741260216597752, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5750411880561642705, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6536031641844172651, guid: 06c3f544f78664041b45dcbd733a1260, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -197956,6 +198036,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 5997600834769658883, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6058721317487813130, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7122877113367674633, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
       propertyPath: m_Name
       value: TFF_Wooden_Fence_01A
@@ -198016,6 +198104,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0.069000006
       objectReference: {fileID: 0}
+    - target: {fileID: 8715082047532258565, guid: 3d48c759a60c15047b0fbea5485be031, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -198034,6 +198126,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 1425347476932691216, guid: b2eb1f15660df4f4bbcb07389f6a2806, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6720491052572833137, guid: b2eb1f15660df4f4bbcb07389f6a2806, type: 3}
       propertyPath: m_Name
       value: TFF_Wood_Plank_02A
@@ -206813,6 +206909,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 3199246873248463465, guid: b8610f8963aff854cbb880464275e3fe, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6236000291581066176, guid: b8610f8963aff854cbb880464275e3fe, type: 3}
       propertyPath: m_RootOrder
       value: 10
@@ -216576,6 +216676,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6053961764888571623, guid: 122187dd37d5a5043af09b50a491bfcc, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6053961764888704101, guid: 122187dd37d5a5043af09b50a491bfcc, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6053961764888704106, guid: 122187dd37d5a5043af09b50a491bfcc, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6053961764888736455, guid: 122187dd37d5a5043af09b50a491bfcc, type: 3}
@@ -230327,6 +230435,10 @@ PrefabInstance:
     - target: {fileID: 6002270855294248649, guid: 7c627b7f786e3e04a86cd5a9f63a0c00, type: 3}
       propertyPath: m_Layer
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079157881372973829, guid: 7c627b7f786e3e04a86cd5a9f63a0c00, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -258588,6 +258700,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8442584473705525295, guid: 08247b667d61ebe4181b8c710324afda, type: 3}
   m_PrefabInstance: {fileID: 1886085454}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1886132364 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8512015389165810382, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+  m_PrefabInstance: {fileID: 1930960814}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1886132367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886132364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1886159085
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -265391,10 +265537,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6912907812556320153, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6912907812556320153, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      propertyPath: m_Color.r
+      value: 0.654902
+      objectReference: {fileID: 0}
+    - target: {fileID: 6912907812556320153, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      propertyPath: m_Intensity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8512015389165810382, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1886132367}
   m_SourcePrefab: {fileID: 100100000, guid: bc243b84a9df5fb45a074a5889d7cdfb, type: 3}
 --- !u!4 &1930960815 stripped
 Transform:
@@ -284943,6 +285104,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 3199246873248463465, guid: b8610f8963aff854cbb880464275e3fe, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6236000291581066176, guid: b8610f8963aff854cbb880464275e3fe, type: 3}
       propertyPath: m_RootOrder
       value: 9
@@ -291582,6 +291747,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1764135036}
     m_Modifications:
+    - target: {fileID: 1425347476932691216, guid: b2eb1f15660df4f4bbcb07389f6a2806, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6720491052572833137, guid: b2eb1f15660df4f4bbcb07389f6a2806, type: 3}
       propertyPath: m_Name
       value: TFF_Wood_Plank_02A

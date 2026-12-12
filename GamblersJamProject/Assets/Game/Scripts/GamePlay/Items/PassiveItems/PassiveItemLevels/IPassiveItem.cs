@@ -4,5 +4,6 @@
     {
         void ApplyEffects(PlayerCharacterController playerCharacterController);
         void RemoveEffects(PlayerCharacterController playerCharacterController);
+        void LevelUpEffects(PlayerCharacterController playerCharacterController, IPassiveItemEffectTrigger oldEffect);
     }
 }
