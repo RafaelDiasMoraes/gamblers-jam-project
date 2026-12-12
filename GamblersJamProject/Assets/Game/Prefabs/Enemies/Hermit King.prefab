@@ -93,6 +93,7 @@ MonoBehaviour:
   isBossEnemy: 0
   isGlitchedBossEnemy: 0
   Damage: 5
+  EnemyScore: 10
   weaponData: {fileID: 0}
   attackOriginPoint: {fileID: 6523588903215592140}
   distanceToAttack: 2

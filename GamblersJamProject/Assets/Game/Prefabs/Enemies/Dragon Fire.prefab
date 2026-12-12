@@ -109,6 +109,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5000088494884146540}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: EnemyScore
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: weaponData
       value: 
       objectReference: {fileID: 11400000, guid: dea17f902ca0d0544ac338cadc6aa7c7, type: 2}
