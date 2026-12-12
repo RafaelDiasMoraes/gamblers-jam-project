@@ -1,3 +1,4 @@
+using System.Collections;
 using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
 
@@ -58,16 +59,21 @@ public class BasicCharacterController : MonoBehaviour
                 
                 characterController.Move(_speed * (frameTime / 2));
                 _frameIncrement = 0;
-                UpdateRotation();
             }
             return;
         }
         
         characterController.SimpleMove(_speed);
-        UpdateRotation();
+
     }
 
-    private void UpdateRotation()
+    public void UpdateMovementInstant(Vector3 speed)
+    {
+        if(characterController)
+            characterController.SimpleMove(speed);
+    }
+
+    public void UpdateRotation()
     {
         var horizontalSpeed = new Vector3(_speed.x, 0, _speed.z);
         if (horizontalSpeed.magnitude > 0.5f)
@@ -75,4 +81,6 @@ public class BasicCharacterController : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(horizontalSpeed);
         }
     }
+    
+    
 }

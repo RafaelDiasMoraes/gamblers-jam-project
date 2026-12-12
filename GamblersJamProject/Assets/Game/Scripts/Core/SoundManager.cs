@@ -138,7 +138,7 @@ namespace Game.Scripts.Core
             var audioSource = Instantiate(weaponAudioSource, playerTransform);
             audioSource.clip = weaponData.onTriggerSfx;
             audioSource.Play();
-            DestroySoundGameObject(audioSource).Forget();
+            Destroy(audioSource.gameObject, audioSource.clip.length);
         }
 
         public void PlayProjectileHitSound(Transform projectileTransform, ProjectileData projectileData)
@@ -147,7 +147,7 @@ namespace Game.Scripts.Core
             audioSource.transform.position = projectileTransform.position;
             audioSource.clip = projectileData.onHitSfx;
             audioSource.Play();
-            DestroySoundGameObject(audioSource).Forget();
+            Destroy(audioSource.gameObject, audioSource.clip.length);
         }
         
         public void PlayPlayerDamageSound(Transform playerTransform)
@@ -155,16 +155,9 @@ namespace Game.Scripts.Core
             var audioSource = Instantiate(playerDamageAudioSource);
             audioSource.transform.position = playerTransform.position;
             audioSource.Play();
-            DestroySoundGameObject(audioSource).Forget();
+            Destroy(audioSource.gameObject, audioSource.clip.length);
         }
 
-        private async UniTaskVoid DestroySoundGameObject(AudioSource audioSource)
-        {
-            await UniTask.WaitForSeconds(audioSource.clip.length);
-            if (audioSource.gameObject && !audioSource.gameObject.IsDestroying())
-            {
-                Destroy(audioSource.gameObject);
-            }
-        }
+     
     }
 }

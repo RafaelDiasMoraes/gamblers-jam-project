@@ -201,6 +201,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         
         
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
+        characterController.UpdateRotation();
         
         animator.SetBool(Run, direction.magnitude > 0);
         

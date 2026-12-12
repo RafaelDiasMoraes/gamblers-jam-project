@@ -70,6 +70,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField]
     private bool stopToAttack;
     
+    private Coroutine _coroutine;
+    
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
@@ -146,6 +148,11 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             }
             return;
         }
+
+        if (_coroutine != null)
+        {
+            return;
+        }
         
         var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
         
@@ -211,7 +218,32 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         OnDie?.Invoke(this);
     }
-    
+
+    public void ApplyForce(Vector3 force)
+    {
+        if (_coroutine != null)
+        {
+            StopCoroutine(_coroutine);
+        }
+        _coroutine = StartCoroutine(ApplyForceRoutine(force));
+    }
+
+    public IEnumerator ApplyForceRoutine(Vector3 force)
+    {
+        float timer = 0;
+        while (timer < 0.5f)
+        {
+            if (stats.isDead || GameplayManager.Instance.IsPaused)
+            {
+                yield return null;
+                continue;
+            }
+            characterController.UpdateMovementInstant(force * Time.deltaTime);
+            yield return null;
+            timer += Time.deltaTime;
+        }
+        _coroutine = null;
+    }
     public void UpdateEnemyMovement(Vector3 targetPosition)
     {
         var direction = targetPosition - transform.position;
@@ -221,6 +253,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
+        characterController.UpdateRotation();
     }
 
     private Vector3 GetValidatedDirection(Vector3 direction)
