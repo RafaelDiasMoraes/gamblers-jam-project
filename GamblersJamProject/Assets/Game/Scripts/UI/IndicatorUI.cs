@@ -44,7 +44,7 @@ public class IndicatorUI : MonoBehaviour, IResetComponent
  
     }
     
-    public void Reset()
+    public void ResetComponent()
     {
         foreach (var indicatorGroup in indicatorGroups)
         {

@@ -164,8 +164,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
             var chestPrefab = _isGlitched ? glitchedChestDropPrefab : chestDropPrefab;
-            ItemDropManager.Instance.RegisterChestGameObject(Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
-                Quaternion.AngleAxis(chestRandomRotation, Vector3.up)));
+            var chest = Instantiate(chestPrefab, new Vector3(transform.position.x, 0, transform.position.z),
+                Quaternion.AngleAxis(chestRandomRotation, Vector3.up));
+            ItemDropManager.Instance.RegisterChestGameObject(chest);
    			IndicatorUI.Instance.AddIndicator(IndicatorType.Chest, chest.transform);
         }
         OnDie?.Invoke(this);
