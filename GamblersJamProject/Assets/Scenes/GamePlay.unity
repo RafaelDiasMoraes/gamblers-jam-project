@@ -186311,7 +186311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44f810489a1d894885e323067a8bedd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
-  DelayToIncrementStage: 10
+  DelayToIncrementStage: 20
   BossStageGameTimeMinutes: 600
   GlitchedBossScoreThreshold: 2000
 --- !u!4 &1349760158
