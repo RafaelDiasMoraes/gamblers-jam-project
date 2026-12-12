@@ -13,5 +13,6 @@ namespace Game.Scripts.GamePlay.Enemies
         public int stageToSpawn;
         public bool isBossWave;
         public bool isGlitchedBossWave;
+        public bool canSpawnDuringBoss;
     }
 }

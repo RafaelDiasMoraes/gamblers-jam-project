@@ -81,6 +81,9 @@ public class BasicCharacterController : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(horizontalSpeed);
         }
     }
-    
-    
+
+    public void UpdateRotationDirectly(Vector3 direction)
+    {
+        transform.rotation = Quaternion.LookRotation(direction);
+    }
 }

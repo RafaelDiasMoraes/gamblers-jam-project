@@ -103,8 +103,9 @@ namespace Game.Scripts.GamePlay.Managers
                _glitchedBossSpawned = true;
             }
             
-            if (!enemyWave.WaveData.isBossWave && !enemyWave.WaveData.isGlitchedBossWave && !_bossSpawned && 
-                !_glitchedBossSpawned && GameplayManager.Instance.Stage >= enemyWave.WaveData.stageToSpawn)
+            if (!enemyWave.WaveData.isBossWave && !enemyWave.WaveData.isGlitchedBossWave &&
+                (!_bossSpawned && !_glitchedBossSpawned && GameplayManager.Instance.Stage >= enemyWave.WaveData.stageToSpawn) ||
+                ((_bossSpawned || _glitchedBossSpawned) && enemyWave.WaveData.canSpawnDuringBoss))
             {
                float overclockTimeModifier = GameTaskManager.Instance.CurrentCPUClockValue > 5
                   ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient

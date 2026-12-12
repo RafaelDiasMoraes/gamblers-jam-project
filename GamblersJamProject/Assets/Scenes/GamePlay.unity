@@ -63865,7 +63865,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 10.54, z: -10}
+  FollowOffset: {x: 0, y: 10, z: -10}
 --- !u!114 &454195666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63917,8 +63917,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 454195663}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.39479175, y: -0.000000038723293, z: 0.000000016639229, w: 0.9187707}
-  m_LocalPosition: {x: 119.3, y: 11.67, z: 113.5609}
+  m_LocalRotation: {x: 0.3826834, y: 1.0820305e-27, z: -5.209336e-28, w: 0.9238796}
+  m_LocalPosition: {x: 119.3, y: 11.13, z: 113.5609}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67633,8 +67633,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 479260279}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.39479178, y: -0.0000000387233, z: 0.000000016639234, w: 0.9187706}
-  m_LocalPosition: {x: 119.3, y: 11.67, z: 113.5609}
+  m_LocalRotation: {x: 0.38268343, y: 1.0456596e-27, z: -4.331264e-28, w: 0.92387956}
+  m_LocalPosition: {x: 119.3, y: 11.13, z: 113.5609}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -186377,8 +186377,10 @@ MonoBehaviour:
   damageNumbersUI: {fileID: 1965337674}
   gameWavesPool:
   - {fileID: 11400000, guid: 34a4aa64f1414fa4da896630ea29a639, type: 2}
+  - {fileID: 11400000, guid: 8e429531796692f408abfcadca5630c3, type: 2}
+  - {fileID: 11400000, guid: 33270f50d85de0d4ba90a2526fde37d9, type: 2}
   enemySpawnDistance: 30
-  bossSpawnDistance: 40.2
+  bossSpawnDistance: 40
 --- !u!114 &1349760157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186391,6 +186393,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c44f810489a1d894885e323067a8bedd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameplayManager
+  cinemachineFollow: {fileID: 454195665}
+  cinemachineFollowDefaultOffset: {x: 0, y: 10, z: -10}
+  cinemachineFollowBossOffset: {x: 0, y: 18, z: -13}
   DelayToIncrementStage: 20
   BossStageGameTimeMinutes: 600
   GlitchedBossScoreThreshold: 2000

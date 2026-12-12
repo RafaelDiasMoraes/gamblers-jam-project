@@ -1,21 +1,29 @@
 using System;
 using System.Collections;
 using System.Linq;
+using DG.Tweening;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.UI;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class GameplayManager : MonoBehaviour
 {
+    private readonly string _personalDurationKey = "PersonalDuration";
+    private readonly string _personalScoreKey = "PersonalScore";
     public static GameplayManager Instance;
+    
+    [SerializeField] private CinemachineFollow cinemachineFollow;
+    [SerializeField] private Vector3 cinemachineFollowDefaultOffset;
+    [SerializeField] private Vector3 cinemachineFollowBossOffset;
 
     [SerializeField]
     private float DelayToIncrementStage = 30;
     [SerializeField]
-    private float BossStageGameTimeMinutes = 900;
+    private float BossStageGameTimeInSeconds = 900;
     [SerializeField]
-    private float GlitchedBossScoreThreshold = 2500;
+    public float GlitchedBossScoreThreshold = 2500;
 
     public event Action<int> OnStageChanged;
 
@@ -25,12 +33,14 @@ public class GameplayManager : MonoBehaviour
     
     public int Stage { get; private set; }
     public float GlitchScore { get; private set; } = 0;
-    public bool BossStage => _totalGameTime >= BossStageGameTimeMinutes;
+    public int Score { get; private set; }
+    public bool BossStage => _totalGameTime >= BossStageGameTimeInSeconds;
     public bool GlitchedBossStage { get; private set; } = false;
-    public float TimeUntilBossStage => BossStageGameTimeMinutes - _totalGameTime;
-    public float GlitchedTime => _totalGameTime - BossStageGameTimeMinutes;
+    public float TimeUntilBossStage => BossStageGameTimeInSeconds - _totalGameTime;
+    public float GlitchedTime => _totalGameTime - BossStageGameTimeInSeconds;
     public float TotalGameTime => _totalGameTime;
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
+    private float _personalDuration, _personalScore;
 
     public bool IsPaused
     {
@@ -40,6 +50,7 @@ public class GameplayManager : MonoBehaviour
     
     private int _pauseCount = 0;
 
+    private bool _bossStageStarted = false;
     private float _totalGameTime = 0;
     private float StageTimerCount = 0;
     private bool _isInitialized = false;
@@ -51,6 +62,8 @@ public class GameplayManager : MonoBehaviour
 
     public void Initialize()
     {
+        _personalDuration = PlayerPrefs.GetFloat(_personalDurationKey, 0f);
+        _personalScore = PlayerPrefs.GetFloat(_personalScoreKey, 0f);
         SoundManager.Instance.PlayMusic();
         StartCoroutine(BasicUIManager.Instance.GetUI<GameplayHUD>().Open());
         ResetGame();
@@ -78,7 +91,11 @@ public class GameplayManager : MonoBehaviour
         StageTimerCount = 0;
         _totalGameTime = 0;
         GlitchScore = 0;
+        Score = 0;
         GlitchedBossStage = false;
+
+        _bossStageStarted = false;
+        cinemachineFollow.FollowOffset = cinemachineFollowDefaultOffset;
         
        var resetComponents = FindObjectsByType<MonoBehaviour>().Select(item => item as IResetComponent);
        foreach (var reset in resetComponents)
@@ -121,6 +138,14 @@ public class GameplayManager : MonoBehaviour
                 Debug.Log($"Stage: {Stage}");
                 OnStageChanged?.Invoke(Stage);
             }
+
+            if (!_bossStageStarted && _totalGameTime >= BossStageGameTimeInSeconds)
+            {
+                _bossStageStarted = true;
+                DOTween.To(() => cinemachineFollow.FollowOffset, x => cinemachineFollow.FollowOffset = x,
+                        cinemachineFollowBossOffset, 1)
+                    .SetEase(Ease.InOutQuad);
+            }
         }
     }
 
@@ -128,14 +153,54 @@ public class GameplayManager : MonoBehaviour
     {
         IsPaused = true;
         EndGameUI endGameUI = BasicUIManager.Instance.GetUI<EndGameUI>();
+        endGameUI.Init();
+        SetDurationText(endGameUI);
+        SetScoreText(endGameUI);
         endGameUI.SetText("You Died!");
         StartCoroutine(endGameUI.Open());
+    }
+
+    private void SetDurationText(EndGameUI endGameUI)
+    {
+        float gameDuration = _totalGameTime;
+        bool isMaxTime = false;
+        if (gameDuration >= BossStageGameTimeInSeconds)
+        {
+            gameDuration = BossStageGameTimeInSeconds;
+            isMaxTime = true;
+        }
+        TimeSpan duration = TimeSpan.FromSeconds(gameDuration);
+        TimeSpan personalDuration = TimeSpan.FromSeconds(_personalDuration);
+        string durationText = isMaxTime ? "MAX" : $"Survived: {duration:mm\\:ss}";
+        bool newPersonalScore = false;
+        if (duration > personalDuration)
+        {
+            newPersonalScore = true;
+            _personalDuration = gameDuration;
+            PlayerPrefs.SetFloat(_personalDurationKey, _personalDuration);
+        }
+        endGameUI.SetDurationText(durationText, newPersonalScore);
+    }
+
+    private void SetScoreText(EndGameUI endGameUI)
+    {
+        bool newPersonalScore = false;
+        if (Score > _personalScore)
+        {
+            newPersonalScore = true;
+            _personalScore = Score;
+            PlayerPrefs.SetFloat(_personalScoreKey, _personalScore);
+        }
+        endGameUI.SetScoreText($"Score: {Score}", newPersonalScore);
     }
 
     public void OnPlayerWin()
     {
         IsPaused = true;
         EndGameUI endGameUI = BasicUIManager.Instance.GetUI<EndGameUI>();
+        endGameUI.Init();
+        SetDurationText(endGameUI);
+        SetScoreText(endGameUI);
         endGameUI.SetText("You Won!");
         StartCoroutine(endGameUI.Open());
     }
@@ -157,6 +222,11 @@ public class GameplayManager : MonoBehaviour
         {
             GlitchedBossStage = true;
         }
+    }
+
+    public void AddScore(int value)
+    {
+        Score += value;
     }
 
     public void PauseGame()

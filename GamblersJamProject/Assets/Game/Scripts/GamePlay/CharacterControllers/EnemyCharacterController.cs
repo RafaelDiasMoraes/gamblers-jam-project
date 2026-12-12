@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
-using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Managers;
@@ -45,11 +44,14 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField] private SkinnedMeshRenderer meshRenderer;
 
-    [SerializeField] private bool isBossEnemy;
-    [SerializeField] private bool isGlitchedBossEnemy;
+    [SerializeField] public bool isBossEnemy;
+    [SerializeField] public bool isGlitchedBossEnemy;
     
     [SerializeField] 
     private int Damage = 5;
+
+    [SerializeField] 
+    private int EnemyScore = 2;
 
     [SerializeField] private WeaponData weaponData;
     [SerializeField] private Transform attackOriginPoint;
@@ -156,6 +158,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         
         var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
         
+        UpdateEnemyRotation(player.transform.position);
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
@@ -176,7 +179,6 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         else
         {
-            
             animator.SetBool(Attack, true);
         }
     }
@@ -191,6 +193,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnDeath()
     {
         collider.enabled = false;
+        GameplayManager.Instance.AddScore(_isGlitched ? EnemyScore * 2 : EnemyScore);
         StartCoroutine(DeathRoutine());
     }
 
@@ -256,6 +259,13 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         characterController.UpdateRotation();
     }
 
+    public void UpdateEnemyRotation(Vector3 targetPosition)
+    {
+        var direction = targetPosition - transform.position;
+        direction.y = 0;
+        characterController.UpdateRotationDirectly(direction);
+    }
+
     private Vector3 GetValidatedDirection(Vector3 direction)
     {
         Vector3 normalizedDirection = direction.normalized;
@@ -271,19 +281,12 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
         return direction;
     }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.orange;
-        Gizmos.DrawSphere(transform.position + transform.forward, 1f);
-        Gizmos.DrawSphere(transform.position + transform.forward * 2, 1f);
-    }
-
+    
     public void OnAttack()
     {
         if (weaponData)
         {
-            var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
+            var weapon = _isGlitched ? glitchedWeaponData.weaponLevels[0] : weaponData.weaponLevels[0];
             int projectileIntervalMs = 
                 Mathf.FloorToInt(ProjectileUtility.MultipleProjectileFireTotalTime / stats.CurrentAttackSpeed);
             projectileIntervalMs = Mathf.Min(
@@ -338,7 +341,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
-        if(Random.Range(240, 2400) < GameplayManager.Instance.GlitchScore)
+        float maxGlitchScoreThreshold = GameplayManager.Instance.GlitchedBossScoreThreshold;
+        float minGlitchScoreThreshold = (maxGlitchScoreThreshold + 1) / 10f;
+        if(Random.Range(minGlitchScoreThreshold, maxGlitchScoreThreshold) < GameplayManager.Instance.GlitchScore)
         {
             _isGlitched = true;
             meshRenderer.material = glitchedMaterial;

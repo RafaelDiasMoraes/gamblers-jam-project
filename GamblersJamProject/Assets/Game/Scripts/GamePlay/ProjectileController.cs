@@ -227,7 +227,7 @@ namespace Game.Scripts.GamePlay
                     case KnockBackProjectileEffectData knockBack:
                         
                         var enemyCharacterController = hitObject.GetComponent<EnemyCharacterController>();
-                        if (!enemyCharacterController)
+                        if (!enemyCharacterController || enemyCharacterController.isBossEnemy || enemyCharacterController.isGlitchedBossEnemy)
                         {
                             continue;
                         }
