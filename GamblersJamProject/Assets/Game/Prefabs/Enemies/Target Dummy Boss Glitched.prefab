@@ -8,6 +8,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1639159592860097158, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: m_Radius
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639159592860097158, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: m_Center.y
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_Name
       value: Target Dummy Boss Glitched
@@ -42,7 +50,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: c2765941b9180db489e6691cb25489dc, type: 2}
     - target: {fileID: 3629631819662222883, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 8.5
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseSpeed

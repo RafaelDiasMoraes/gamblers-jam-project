@@ -18,6 +18,6 @@ MonoBehaviour:
   triggerOnHitOnDurationEnd: 1
   projectileEffects:
   - {fileID: 11400000, guid: 2085ecd5336433d47a6cd456eacda1ea, type: 2}
-  projectilePrefab: {fileID: 5068578601674384943, guid: 60d32a7e27a6c094b8cf922093d8cae5, type: 3}
+  projectilePrefab: {fileID: 5068578601674384943, guid: 3c6b3ddf9aa56374b90dbf8924a41c33, type: 3}
   onHitVfxPrefab: {fileID: 1641839031538123451, guid: 08bc3173e3ac6af4d93f486bbcd594d5, type: 3}
   onHitSfx: {fileID: 0}

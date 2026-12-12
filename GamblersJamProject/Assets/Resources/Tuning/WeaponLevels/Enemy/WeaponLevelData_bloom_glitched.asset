@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WeaponLevelData_bloom_glitched
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponLevelData
   cooldown: 0
-  baseMultishot: 12
+  baseMultishot: 6
   spreadType: 4
   projectileData: {fileID: 11400000, guid: 33bab54a5d7ace147806a5e033d2abc7, type: 2}
   useFixedRotation: 0
