@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ecb6a75b2184d72b6d587f47a3becde, type: 3}
+  m_Name: EnemyWaveData_bloom_15
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
+  enemyCharacterController: {fileID: 7264012219241433842, guid: 6b76ba0fa7359ce4da2db760782a8e56, type: 3}
+  spawnChance: 50
+  poolSize: 9
+  spawnSize: 3
+  delayToSpawn: 5
+  stageToSpawn: 10
+  isBossWave: 0
+  isGlitchedBossWave: 0
+  canSpawnDuringBoss: 0
