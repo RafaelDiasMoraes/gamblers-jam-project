@@ -224,6 +224,17 @@ namespace Game.Scripts.GamePlay
                         }
                         break;
                     }
+                    case KnockBackProjectileEffectData knockBack:
+                        
+                        var enemyCharacterController = hitObject.GetComponent<EnemyCharacterController>();
+                        if (!enemyCharacterController || enemyCharacterController.isBossEnemy || enemyCharacterController.isGlitchedBossEnemy)
+                        {
+                            continue;
+                        }
+                        
+                        enemyCharacterController.ApplyForce(knockBack.force * (hitObject.transform.position - transform.position).normalized);
+                        
+                        break;
                     case SplitProjectileEffectData splitEffect:
                     {
                         var splitDirection = -_trajectory.normalized.ToXZPlane();

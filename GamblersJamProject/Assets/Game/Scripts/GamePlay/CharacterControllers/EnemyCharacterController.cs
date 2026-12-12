@@ -44,8 +44,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField] private SkinnedMeshRenderer meshRenderer;
 
-    [SerializeField] private bool isBossEnemy;
-    [SerializeField] private bool isGlitchedBossEnemy;
+    [SerializeField] public bool isBossEnemy;
+    [SerializeField] public bool isGlitchedBossEnemy;
     
     [SerializeField] 
     private int Damage = 5;
@@ -71,6 +71,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField]
     private bool stopToAttack;
+    
+    private Coroutine _coroutine;
     
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
@@ -148,6 +150,11 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             }
             return;
         }
+
+        if (_coroutine != null)
+        {
+            return;
+        }
         
         var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
         
@@ -214,7 +221,32 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         OnDie?.Invoke(this);
     }
-    
+
+    public void ApplyForce(Vector3 force)
+    {
+        if (_coroutine != null)
+        {
+            StopCoroutine(_coroutine);
+        }
+        _coroutine = StartCoroutine(ApplyForceRoutine(force));
+    }
+
+    public IEnumerator ApplyForceRoutine(Vector3 force)
+    {
+        float timer = 0;
+        while (timer < 0.5f)
+        {
+            if (stats.isDead || GameplayManager.Instance.IsPaused)
+            {
+                yield return null;
+                continue;
+            }
+            characterController.UpdateMovementInstant(force * Time.deltaTime);
+            yield return null;
+            timer += Time.deltaTime;
+        }
+        _coroutine = null;
+    }
     public void UpdateEnemyMovement(Vector3 targetPosition)
     {
         var direction = targetPosition - transform.position;
@@ -224,6 +256,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
+        characterController.UpdateRotation();
     }
 
     public void UpdateEnemyRotation(Vector3 targetPosition)
