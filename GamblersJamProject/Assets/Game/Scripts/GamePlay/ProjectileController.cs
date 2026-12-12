@@ -74,7 +74,7 @@ namespace Game.Scripts.GamePlay
             for (int i = 0; i < collisions; i++)
             {
                 var hitCollider = _hitColliders[i];
-                if (hitCollider.enabled && !hitCollider.CompareTag(_isEnemyProjectile ? EnemyTag : PlayerTag))
+                if (!hitCollider.isTrigger && hitCollider.enabled && !hitCollider.CompareTag(_isEnemyProjectile ? EnemyTag : PlayerTag))
                 {
                     OnHit(hitCollider.gameObject);
                 }

@@ -24,6 +24,8 @@ namespace Game.Scripts.GamePlay.Managers
    {
       public static EnemiesManager Instance;
 
+      [SerializeField] private Collider spawnAreaCollider;
+
       [SerializeField] private DamageNumbersUI damageNumbersUI;
       [SerializeField] private GameWavesData[] gameWavesPool;
       [SerializeField] private float enemySpawnDistance = 30;
@@ -175,15 +177,24 @@ namespace Game.Scripts.GamePlay.Managers
             spawnPoint = circlePoints[index];
             circlePoints.RemoveAt(index);
             
-         } while (!IsInsideMap(spawnPoint) && circlePoints.Count > 0);
+         } while (!IsValidSpawnPoint(spawnPoint) && circlePoints.Count > 0);
          
          return spawnPoint;
       }
 
-      public bool IsInsideMap(Vector3 point)
+      private bool IsValidSpawnPoint(Vector3 point)
       {
-         RaycastHit hit;
-         return Physics.SphereCast(point, 0.1f, Vector3.zero, out hit, 0);
+         return !IsInsideObstacle(point) && IsInsideSpawnArea(point);
+      }
+
+      private bool IsInsideObstacle(Vector3 point)
+      {
+         return Physics.SphereCast(point, 0.5f, Vector3.zero, out _);
+      }
+
+      private bool IsInsideSpawnArea(Vector3 point)
+      {
+         return spawnAreaCollider.bounds.Contains(point);
       }
    
       public static List<Vector3> GetCirclePoints(Vector3 point, float radius, int segments = 36)
@@ -197,7 +208,7 @@ namespace Game.Scripts.GamePlay.Managers
             float x = point.x + (float)(radius * Math.Cos(angle));
             float z = point.z + (float)(radius * Math.Sin(angle));
         
-            points.Add(new Vector3(x, point.y, z));
+            points.Add(new Vector3(x, 1, z));
          }
 
          return points;
