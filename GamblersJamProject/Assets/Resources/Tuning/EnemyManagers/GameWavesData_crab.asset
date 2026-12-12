@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 70be898a90c44d40a955b8f5d5a6d7a3, type: 3}
-  m_Name: GameWavesData_easy_1
+  m_Name: GameWavesData_crab
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.GameWavesData
   waves:
   - {fileID: 11400000, guid: 88cb1b4302b9dac458fc2f16e5095738, type: 2}
@@ -29,5 +29,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8ac8bf40012737f4daa7dbb9c8567f1e, type: 2}
   - {fileID: 11400000, guid: a6041f3ed60672245a30eefd074c957f, type: 2}
   - {fileID: 11400000, guid: b87750df905a24e4f9e997529cde6ee7, type: 2}
+  - {fileID: 11400000, guid: afb773b16f5a4b042a3877d1d669399b, type: 2}
   - {fileID: 11400000, guid: 491ceeb279f31e1418c4dbc0c4127710, type: 2}
   - {fileID: 11400000, guid: b82c479b3b5f1404f8c83c37fe32a382, type: 2}

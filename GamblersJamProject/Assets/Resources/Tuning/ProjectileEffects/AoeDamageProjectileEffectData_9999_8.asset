@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: AoeDamageProjectileEffectData_9999_8
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.AoeDamageProjectileEffectData
   damage: 9999
-  radius: 5
+  radius: 8

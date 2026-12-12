@@ -66,6 +66,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField] private Material glitchedMaterial;
     [SerializeField] private WeaponData glitchedWeaponData;
 
+    [SerializeField]
+    private bool stopToAttack;
+    
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
@@ -142,23 +145,30 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             }
             return;
         }
+        
+        var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        
+        UpdateEnemyRotation(player.transform.position);
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
-            if (navMeshAgent)
+
+            if (!currentAnimatorStateInfo.IsName("Attacking") || !stopToAttack)
             {
-                navMeshAgent.SetDestination(player.transform.position);
-                navMeshAgent.stoppingDistance = distanceToAttack; 
+                if (navMeshAgent)
+                {
+                    navMeshAgent.SetDestination(player.transform.position);
+                    navMeshAgent.stoppingDistance = distanceToAttack; 
                 
-            }
-            else
-            {
-                UpdateEnemyMovement(player.transform.position);
+                }
+                else
+                {
+                    UpdateEnemyMovement(player.transform.position);
+                }
             }
         }
         else
         {
-            
             animator.SetBool(Attack, true);
         }
     }
@@ -213,6 +223,13 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         characterController.UpdateMovement(validatedDirection);
     }
 
+    public void UpdateEnemyRotation(Vector3 targetPosition)
+    {
+        var direction = targetPosition - transform.position;
+        direction.y = 0;
+        characterController.UpdateRotationDirectly(direction);
+    }
+
     private Vector3 GetValidatedDirection(Vector3 direction)
     {
         Vector3 normalizedDirection = direction.normalized;
@@ -233,7 +250,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     {
         if (weaponData)
         {
-            var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
+            var weapon = _isGlitched ? glitchedWeaponData.weaponLevels[0] : weaponData.weaponLevels[0];
             int projectileIntervalMs = 
                 Mathf.FloorToInt(ProjectileUtility.MultipleProjectileFireTotalTime / stats.CurrentAttackSpeed);
             projectileIntervalMs = Mathf.Min(
@@ -288,7 +305,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
-        if(Random.Range(240, 2400) < GameplayManager.Instance.GlitchScore)
+        float maxGlitchScoreThreshold = GameplayManager.Instance.GlitchedBossScoreThreshold;
+        float minGlitchScoreThreshold = (maxGlitchScoreThreshold + 1) / 10f;
+        if(Random.Range(minGlitchScoreThreshold, maxGlitchScoreThreshold) < GameplayManager.Instance.GlitchScore)
         {
             _isGlitched = true;
             meshRenderer.material = glitchedMaterial;

@@ -100,6 +100,7 @@ MonoBehaviour:
   DeathAnimationTime: 2
   glitchedMaterial: {fileID: 2100000, guid: cffcb62d78799494988a06eca5923cac, type: 2}
   glitchedWeaponData: {fileID: 0}
+  stopToAttack: 1
 --- !u!114 &-897403774770102237
 MonoBehaviour:
   m_ObjectHideFlags: 0

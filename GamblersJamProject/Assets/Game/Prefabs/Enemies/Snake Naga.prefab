@@ -1827,7 +1827,7 @@ PrefabInstance:
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: glitchedWeaponData
       value: 
-      objectReference: {fileID: 11400000, guid: a30fe086aba70cd4a870cefd52dc384a, type: 2}
+      objectReference: {fileID: 11400000, guid: b16a663764c8e994a88e0bc64bea4f6a, type: 2}
     - target: {fileID: 3629631819662222883, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_LocalPosition.z
       value: 3.3
