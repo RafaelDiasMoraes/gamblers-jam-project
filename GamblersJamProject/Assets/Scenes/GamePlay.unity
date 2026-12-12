@@ -186397,7 +186397,7 @@ MonoBehaviour:
   cinemachineFollowDefaultOffset: {x: 0, y: 10, z: -10}
   cinemachineFollowBossOffset: {x: 0, y: 18, z: -13}
   DelayToIncrementStage: 20
-  BossStageGameTimeInSeconds: 900
+  BossStageGameTimeInSeconds: 600
   GlitchedBossScoreThreshold: 2000
 --- !u!4 &1349760158
 Transform:
