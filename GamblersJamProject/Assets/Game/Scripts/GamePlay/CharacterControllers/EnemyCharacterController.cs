@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
+using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Managers;
@@ -256,6 +257,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
                 {
                     damageResult = stats.CalculateDamage(damageResult.TotalDamage);
                 }
+                
                 _hitColliders[i].GetComponent<CharacterStats>().TakeDamage(damageResult);
             }
         }

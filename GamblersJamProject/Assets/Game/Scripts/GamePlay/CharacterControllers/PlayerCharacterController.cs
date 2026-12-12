@@ -6,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay;
 using Game.Scripts.GamePlay.CharacterControllers;
+using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Drop.DescriptionGenerator;
 using Game.Scripts.GamePlay.Inventory;
@@ -46,6 +47,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     [SerializeField] private WeaponData[] startingWeapon;
     
     [SerializeField] private PassiveItemData[] startingPassiveItem;
+
+    [SerializeField] private ParticleSystem hitParticle;
     
     private CancellationTokenSource  _projectileCancelationToken = new CancellationTokenSource();
     private CancellationTokenSource _starterItemCancellationToken = new CancellationTokenSource();
@@ -60,11 +63,11 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         position = transform.position;
         rotation = transform.rotation;
         
-        
         stats.OnDeath += OnDeath;
         stats.OnHealthChange += OnHealthChange;
         stats.OnAttackSpeedChange += OnAttackSpeedChange;
         stats.OnSpeedChange += OnSpeedChange;
+        stats.OnDamageTaken += OnDamageTaken;
         animatorEvents.OnAttack += OnAttack;
         
       
@@ -150,6 +153,12 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     private void OnSpeedChange(float current)
     {
         characterController.SetMaxSpeed(current);
+    }
+    
+    private void OnDamageTaken(DamageResult _)
+    {
+        SoundManager.Instance.PlayPlayerDamageSound(characterController.transform);
+        hitParticle.Play(true);
     }
 
     private void OnDeath()

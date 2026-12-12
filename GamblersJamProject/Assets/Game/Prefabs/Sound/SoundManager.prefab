@@ -48,3 +48,4 @@ MonoBehaviour:
   footstepsAudioSource: {fileID: 832876054173969976, guid: 9c1d4ef1d7784aa4ba7d16a148995dde, type: 3}
   projectileAudioSource: {fileID: 3917702036460859710, guid: 70c07f8d5030830439845a42d87dd3aa, type: 3}
   weaponAudioSource: {fileID: 7980711921950314620, guid: 3601cb8dcfaae334baa8c7ce2982582c, type: 3}
+  playerDamageAudioSource: {fileID: 7980711921950314620, guid: 30aad1aae10dd8249ab87643e44961c1, type: 3}
