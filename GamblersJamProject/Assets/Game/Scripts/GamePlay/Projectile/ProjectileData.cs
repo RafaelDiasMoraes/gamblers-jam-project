@@ -13,5 +13,6 @@ namespace Game.Scripts.GamePlay.Projectile
         public List<ProjectileEffectData> projectileEffects;
         public ProjectileController projectilePrefab;
         public GameObject onHitVfxPrefab;
+        public AudioClip onHitSfx;
     }
 }

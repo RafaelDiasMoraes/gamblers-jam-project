@@ -1,5 +1,7 @@
 ﻿using System;
 using DG.Tweening;
+using Game.Scripts.GamePlay.CharacterControllers;
+using Game.Scripts.GamePlay.Sound;
 using Game.Scripts.GamePlay.TaskManager;
 using UnityEngine;
 
@@ -7,8 +9,8 @@ namespace Game.Scripts.Core
 {
     public class SoundManager : MonoBehaviour
     {
-        [SerializeField] private AudioClip music;
-        [SerializeField] private bool playOnAwake = false;
+        [SerializeField] private AudioSource music;
+        [SerializeField] private RandomAudioSource footsteps;
 
         private const string VolumeKey =  nameof(VolumeKey);
         private const string MuteKey =  nameof(MuteKey);
@@ -20,7 +22,7 @@ namespace Game.Scripts.Core
             get => _volume;
             set
             {
-                _musicAudioSource.volume = value; 
+                music.volume = value; 
                 _volume = value;
                 PlayerPrefs.SetFloat(VolumeKey, value);
             }
@@ -28,15 +30,27 @@ namespace Game.Scripts.Core
         
         public bool Mute 
         { 
-            get => _musicAudioSource.mute;
+            get => music.mute;
             set
             {
-                _musicAudioSource.mute = value;
+                music.mute = value;
                 PlayerPrefs.SetString(MuteKey, value.ToString());
             }
         }
 
-        private AudioSource _musicAudioSource;
+        public float Pitch
+        {
+            get
+            {
+                var clockRaw = GameTaskManager.Instance.CurrentCPUClockValue;
+                int clock = Mathf.Clamp(clockRaw, 0, 10);
+
+                var pitch = Mathf.Lerp(0.700f, 1.3f, clock / 10f);
+                var extraPitch = 0.1f;
+                return pitch + (clockRaw > 10 ? extraPitch : 0);
+            }
+        }
+        
         private float _volume = 0.8f;
 
         private void Awake()
@@ -49,13 +63,6 @@ namespace Game.Scripts.Core
             {
                 return;
             }
-            
-            var audioSource = gameObject.AddComponent<AudioSource>();
-            audioSource.playOnAwake = false;
-            audioSource.loop = true;
-            audioSource.clip = music;
-
-            _musicAudioSource = audioSource;
 
             if (PlayerPrefs.HasKey(VolumeKey))
             {
@@ -65,11 +72,6 @@ namespace Game.Scripts.Core
             if (PlayerPrefs.HasKey(MuteKey))
             {
                 Mute = Boolean.Parse(PlayerPrefs.GetString(MuteKey));
-            }
-            
-            if (playOnAwake)
-            {
-                PlayMusic();
             }
         }
 
@@ -83,27 +85,36 @@ namespace Game.Scripts.Core
             GameTaskManager.Instance.OnCPUClockUpdate += OnClockUpdate;
         }
 
+        public void PlayFootsteps(Vector2 inputDirection)
+        {
+            if (inputDirection.magnitude > 0)
+            {
+                footsteps.Play();
+            }
+            else
+            {
+                footsteps.Stop();
+            }
+        }
+
         public void PlayMusic()
         {
-            _musicAudioSource.volume = 0;
-            _musicAudioSource.Play();
-            DOTween.To(() => _musicAudioSource.volume, x => _musicAudioSource.volume = x, Volume, 0.4f)
+            music.volume = 0;
+            music.Play();
+            DOTween.To(() => music.volume, x => music.volume = x, Volume, 0.4f)
                 .SetEase(Ease.InOutCubic)
                 .Play();
         }
 
         public void StopMusic()
         {
-            _musicAudioSource.Stop();
+            music.Stop();
         }
         
-        private void OnClockUpdate(int clockRaw)
+        private void OnClockUpdate(int _)
         {
-            int clock = Mathf.Clamp(clockRaw, 0, 10);
-
-            var pitch = Mathf.Lerp(0.700f, 1.3f, clock / 10f);
-            var extraPitch = 0.1f;
-            _musicAudioSource.pitch = pitch + (clockRaw > 10 ? extraPitch : 0);
+            music.pitch = Pitch;
+            footsteps.Pitch = Pitch;
         }
     }
 }
