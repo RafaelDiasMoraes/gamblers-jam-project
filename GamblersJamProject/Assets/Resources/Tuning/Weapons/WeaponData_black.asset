@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: Angelic Halo
   itemPath: InventoryIcons/weapon_axe_2
-  isDroppable: 1
+  isDroppable: 0
   weaponLevels:
   - {fileID: 11400000, guid: 0dbe5677852dbb94cbcbe7691a8c1623, type: 2}
   - {fileID: 11400000, guid: 9550f290f48be2047b295cf6a0e58406, type: 2}
@@ -22,3 +22,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a0fb505db861a0d4387998af7a77f572, type: 2}
   - {fileID: 11400000, guid: 49905296af2fc9b4dba682d3a6ee8304, type: 2}
   - {fileID: 11400000, guid: dd98e3fd0e44d3740a4e95d455cf25f4, type: 2}
+  onTriggerSfx: {fileID: 0}
