@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Linq;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using Game.Scripts.Core;
 using Game.Scripts.GamePlay.TaskManager;
@@ -64,8 +66,12 @@ public class GameplayManager : MonoBehaviour
     {
         _personalDuration = PlayerPrefs.GetFloat(_personalDurationKey, 0f);
         _personalScore = PlayerPrefs.GetFloat(_personalScoreKey, 0f);
-        SoundManager.Instance.PlayMusic();
-        StartCoroutine(BasicUIManager.Instance.GetUI<GameplayHUD>().Open());
+        ShowTutorial().Forget();
+    }
+
+    private async UniTask ShowTutorial()
+    {
+        await BasicUIManager.Instance.GetUI<TutorialUI>().OpenAndWaitCloseAsync();
         ResetGame();
     }
 

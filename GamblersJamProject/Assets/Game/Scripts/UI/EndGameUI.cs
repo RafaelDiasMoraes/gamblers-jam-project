@@ -76,8 +76,8 @@ public class EndGameUI : MonoBaseUI
             .DOPunchPosition(Vector3.forward * 15, 0.3f , 8, 0.8f)
             .SetLoops(-1, LoopType.Yoyo)
             .SetAutoKill(false);
-        await UniTask.WhenAll(textTween.WithCancellation(token),
-            gameObjectTween.WithCancellation(token));
+        await UniTask.WhenAll(textTween.ToUniTask(TweenCancelBehaviour.Complete, token),
+            gameObjectTween.ToUniTask(TweenCancelBehaviour.Complete, token));
         
         textTween.Rewind();
         textTween.Kill();
