@@ -16,3 +16,4 @@ MonoBehaviour:
   baseMultishot: 4
   spreadType: 3
   projectileData: {fileID: 11400000, guid: 07532e81734276c4a96ed966117e796b, type: 2}
+  useFixedRotation: 1
