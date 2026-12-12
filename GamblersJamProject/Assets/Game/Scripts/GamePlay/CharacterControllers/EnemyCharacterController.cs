@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
-using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Managers;
@@ -184,6 +183,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnDeath()
     {
         collider.enabled = false;
+        GameplayManager.Instance.AddScore(1);
         StartCoroutine(DeathRoutine());
     }
 
@@ -245,14 +245,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
         return direction;
     }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.orange;
-        Gizmos.DrawSphere(transform.position + transform.forward, 1f);
-        Gizmos.DrawSphere(transform.position + transform.forward * 2, 1f);
-    }
-
+    
     public void OnAttack()
     {
         if (weaponData)
