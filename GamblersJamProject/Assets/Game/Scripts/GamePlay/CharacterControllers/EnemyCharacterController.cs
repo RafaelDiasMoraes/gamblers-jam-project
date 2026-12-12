@@ -257,7 +257,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     {
         if (weaponData)
         {
-            var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
+            var weapon = _isGlitched ? glitchedWeaponData.weaponLevels[0] : weaponData.weaponLevels[0];
             int projectileIntervalMs = 
                 Mathf.FloorToInt(ProjectileUtility.MultipleProjectileFireTotalTime / stats.CurrentAttackSpeed);
             projectileIntervalMs = Mathf.Min(
@@ -312,7 +312,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
-        if(Random.Range(240, GameplayManager.Instance.GlitchedBossScoreThreshold) < GameplayManager.Instance.GlitchScore)
+        float maxGlitchScoreThreshold = GameplayManager.Instance.GlitchedBossScoreThreshold;
+        float minGlitchScoreThreshold = (maxGlitchScoreThreshold + 1) / 10f;
+        if(Random.Range(minGlitchScoreThreshold, maxGlitchScoreThreshold) < GameplayManager.Instance.GlitchScore)
         {
             _isGlitched = true;
             meshRenderer.material = glitchedMaterial;

@@ -414,7 +414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2519676120326239316, guid: 6c514b6e16a7bd84aa36d0e540c8f6db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.8
       objectReference: {fileID: 0}
     - target: {fileID: 2519676120326239316, guid: 6c514b6e16a7bd84aa36d0e540c8f6db, type: 3}
       propertyPath: m_LocalPosition.z
@@ -812,10 +812,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
-      propertyPath: m_Name
-      value: Fairy Queen Boss
-      objectReference: {fileID: 0}
     - target: {fileID: 1639159592860097158, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_Radius
       value: 1
