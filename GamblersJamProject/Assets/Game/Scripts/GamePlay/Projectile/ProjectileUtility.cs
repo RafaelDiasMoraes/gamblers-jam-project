@@ -39,7 +39,9 @@ namespace Game.Scripts.GamePlay.Projectile
             Vector3 targetPosition, WeaponLevelData weaponCurrentLevelData, int projectileIntervalMs, CharacterStats characterStats,
             CancellationToken cancellationToken)
         {
-            var hitDirection = (targetPosition - originPositionTransform.position).normalized.ToXZPlane();
+            var hitDirection = weaponCurrentLevelData.useFixedRotation
+                ? Vector3.forward
+                : (targetPosition - originPositionTransform.position).normalized.ToXZPlane();
             var weaponProjectileData = weaponCurrentLevelData.projectileData;
             if (weaponCurrentLevelData.spreadType is SpreadType.Linear or SpreadType.LinearWithSpread)
             {
