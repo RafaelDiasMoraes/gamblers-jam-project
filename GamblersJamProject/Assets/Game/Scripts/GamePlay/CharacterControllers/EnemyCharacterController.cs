@@ -66,6 +66,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField] private Material glitchedMaterial;
     [SerializeField] private WeaponData glitchedWeaponData;
 
+    [SerializeField]
+    private bool stopToAttack;
+    
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
@@ -140,18 +143,25 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             }
             return;
         }
+        
+        var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
-            if (navMeshAgent)
+
+            if (!currentAnimatorStateInfo.IsName("Attacking") || !stopToAttack)
             {
-                navMeshAgent.SetDestination(player.transform.position);
-                navMeshAgent.stoppingDistance = distanceToAttack; 
+                if (navMeshAgent)
+                {
+                    navMeshAgent.SetDestination(player.transform.position);
+                    navMeshAgent.stoppingDistance = distanceToAttack; 
                 
-            }
-            else
-            {
-                UpdateEnemyMovement(player.transform.position);
+                }
+                else
+                {
+                    UpdateEnemyMovement(player.transform.position);
+                }
             }
         }
         else
