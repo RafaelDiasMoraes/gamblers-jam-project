@@ -14,5 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
   itemName: 
   itemPath: 
+  isDroppable: 0
   weaponLevels:
-  - {fileID: 11400000, guid: 811a408f1552e4e408b0e6dfde63528e, type: 2}
+  - {fileID: 11400000, guid: 4e3877c95a4f7b745a21f3519ef2ecae, type: 2}
+  onTriggerSfx: {fileID: 0}
