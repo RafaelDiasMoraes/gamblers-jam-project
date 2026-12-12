@@ -29,6 +29,7 @@ namespace Game.Scripts.GamePlay.Standalone
         private async UniTask LateStart()
         {
             await UniTask.WaitForEndOfFrame();
+            IndicatorUI.Instance.indicatorOffset = Vector2.zero;
             GameplayManager.Instance.ResetGame(true);
         }
     }
