@@ -52,10 +52,10 @@ namespace Game.Scripts.UI
 
         private void HandleOpenGameButton()
         {
+            CloseMenu();
             GameWindowUI gameWindowUI = BasicUIManager.Instance.GetUI<GameWindowUI>();
             if (gameWindowUI.IsOpened)
             {
-                CloseMenu();
                 return;
             }
 
@@ -64,10 +64,10 @@ namespace Game.Scripts.UI
 
         private void HandleOpenTaskManagerButton()
         {
+            CloseMenu();
             GameTaskManagerUI gameTaskManagerUI = BasicUIManager.Instance.GetUI<GameTaskManagerUI>();
             if (gameTaskManagerUI.IsOpened)
             {
-                CloseMenu();
                 return;
             }
             StartCoroutine(gameTaskManagerUI.Open());

@@ -41,8 +41,6 @@ public class BasicSceneManager : MonoBehaviour
 
       yield return windowsBootingUI.Close();
       
-
-      SoundManager.Instance.PlayMusic();
       ShowTutorial().Forget();
    }
    
@@ -51,5 +49,6 @@ public class BasicSceneManager : MonoBehaviour
       await BasicUIManager.Instance.GetUI<TutorialUI>().OpenAndWaitCloseAsync();
       GameplayManager.Instance.Initialize();
       EnemiesManager.Instance.Initialize();
+      SoundManager.Instance.PlayMusic();
    }
 }

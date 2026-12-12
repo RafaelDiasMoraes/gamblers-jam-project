@@ -60,6 +60,9 @@ namespace Game.Scripts.GamePlay.Drop
                 Destroy(chestGameObject);
             }
             _chestGameObjects.Clear();
+            _dropRequests.Clear();
+            StartCoroutine(itemDropUI.Close());
+            _isDropping = false;
         }
 
         public void IncrementDropCount()
