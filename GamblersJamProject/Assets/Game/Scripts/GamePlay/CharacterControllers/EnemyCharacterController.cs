@@ -15,7 +15,7 @@ using Random = UnityEngine.Random;
 public class EnemyCharacterController : MonoBehaviour, IResetComponent
 {
     private const int EnemyAttackMaxSimultaneousCollision = 5;
-    
+    private int _cullableLayerMask;
     private static readonly int Attack = Animator.StringToHash("Attack");
     private static readonly int Death = Animator.StringToHash("Death");
     private static readonly int AttackSpeed = Animator.StringToHash("AttackSpeed");
@@ -71,6 +71,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private DamageNumbersUI _damageNumbersUI;
     private Material _originalMaterial;
     private bool _isGlitched;
+    private RaycastHit[] _moveHits = new RaycastHit[5];
 
     public event Action<EnemyCharacterController> OnDie;
 
@@ -101,6 +102,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void Start()
     {
         _gameplayHUD = BasicUIManager.Instance.GetUI<GameplayHUD>();
+        _cullableLayerMask = LayerMask.GetMask("Cullable");
         gameObject.SetActive(false);
     }
     public void ResetComponent()
@@ -210,22 +212,27 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         characterController.UpdateMovement(validatedDirection);
     }
 
-    public Vector3 GetValidatedDirection(Vector3 direction)
+    private Vector3 GetValidatedDirection(Vector3 direction)
     {
-        RaycastHit[] hits = new RaycastHit[5];
-        var size = Physics.RaycastNonAlloc(transform.position ,direction.normalized, hits, 2);
+        Vector3 normalizedDirection = direction.normalized;
+        int size = Physics.SphereCastNonAlloc(transform.position + normalizedDirection, 1f, normalizedDirection, _moveHits, 2, _cullableLayerMask);
         for (int i = 0; i < size; i++)
         {
-            if (hits[i].point != Vector3.zero && 
-                hits[i].collider.gameObject != gameObject && 
-                hits[i].collider.gameObject.layer != LayerMask.NameToLayer("Enemy") &&
-                hits[i].collider.gameObject.layer != LayerMask.NameToLayer("Player") )
+            if (_moveHits[i].point != Vector3.zero && 
+                _moveHits[i].collider.gameObject != gameObject)
             {
                 return Vector3.Cross(direction, Vector3.up).normalized;
             }
         }
 
         return direction;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.orange;
+        Gizmos.DrawSphere(transform.position + transform.forward, 1f);
+        Gizmos.DrawSphere(transform.position + transform.forward * 2, 1f);
     }
 
     public void OnAttack()
