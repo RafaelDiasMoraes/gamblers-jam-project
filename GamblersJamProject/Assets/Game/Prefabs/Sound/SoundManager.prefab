@@ -50,3 +50,4 @@ MonoBehaviour:
   weaponAudioSource: {fileID: 7980711921950314620, guid: 3601cb8dcfaae334baa8c7ce2982582c, type: 3}
   playerDamageAudioSource: {fileID: 7980711921950314620, guid: 30aad1aae10dd8249ab87643e44961c1, type: 3}
   endgameAudioSource: {fileID: -6923771339489009035, guid: ce8fa568277e72c42a2040e9b5679533, type: 3}
+  victoryAudioSource: {fileID: -6923771339489009035, guid: 8f0e14f272c2f704c83c07e0b63f7d3d, type: 3}

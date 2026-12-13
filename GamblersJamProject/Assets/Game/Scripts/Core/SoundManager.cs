@@ -17,6 +17,7 @@ namespace Game.Scripts.Core
         [SerializeField] private AudioSource weaponAudioSource;
         [SerializeField] private AudioSource playerDamageAudioSource;
         [SerializeField] private AudioSource endgameAudioSource;
+        [SerializeField] private AudioSource victoryAudioSource;
 
         private const string VolumeKey =  nameof(VolumeKey);
         private const string MuteKey =  nameof(MuteKey);
@@ -163,6 +164,13 @@ namespace Game.Scripts.Core
         public void PlayEndGameSound()
         {
             var audioSource = Instantiate(endgameAudioSource);
+            audioSource.Play();
+            Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
+        }
+        
+        public void PlayVictorySound()
+        {
+            var audioSource = Instantiate(victoryAudioSource);
             audioSource.Play();
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }

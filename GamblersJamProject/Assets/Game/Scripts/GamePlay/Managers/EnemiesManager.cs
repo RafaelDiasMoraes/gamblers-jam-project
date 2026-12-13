@@ -40,6 +40,8 @@ namespace Game.Scripts.GamePlay.Managers
       private bool _bossSpawned;
       private bool _glitchedBossSpawned;
 
+      public Dictionary<EnemyWaveState, Stack<EnemyCharacterController>> EnemiesPool => enemiesPool;
+
       public void Awake()
       {
          Instance = this;

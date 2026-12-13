@@ -80,6 +80,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
     }
     
+    public CharacterStats Stats => stats;
+    
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;

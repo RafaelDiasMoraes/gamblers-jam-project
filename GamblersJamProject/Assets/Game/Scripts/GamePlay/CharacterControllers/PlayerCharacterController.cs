@@ -13,6 +13,7 @@ using Game.Scripts.GamePlay.Inventory;
 using Game.Scripts.GamePlay.Items;
 using Game.Scripts.GamePlay.Projectile;
 using Game.Scripts.GamePlay.Items.PassiveItems;
+using Game.Scripts.GamePlay.Managers;
 using Game.Scripts.GamePlay.Weapons;
 using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.UI;
@@ -77,6 +78,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
+        CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestBoss.performed += HandleTestBoss;
+        CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestKillAll.performed += HandleTestKillAll;
 #endif
         GameplayManager.Instance.GameStarted += HandleOnGameStart;
         ResetComponent();
@@ -340,6 +343,29 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         ItemDropManager.Instance.RequestDrop();
         ItemDropManager.Instance.RequestDrop();
     }
+
+    private void HandleTestBoss(InputAction.CallbackContext callbackContext)
+    {
+        GameplayManager.Instance.TotalGameTime += GameplayManager.Instance.TimeUntilBossStage;
+    }
+    
+    private void HandleTestKillAll(InputAction.CallbackContext callbackContext)
+    {
+        var enemies = FindObjectsByType<EnemyCharacterController>();
+        
+        foreach (var enemyCharacterController in enemies)
+        {
+            var characterStats = enemyCharacterController.Stats;
+            characterStats.TakeDamage(
+                new DamageResult
+                {
+                    CritTier = 0,
+                    TotalDamage = float.MaxValue
+                }
+            );
+        }
+    }
+    
     #endif
     
 }

@@ -1173,6 +1173,26 @@ namespace Game.Scripts.Core
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""TestBoss"",
+                    ""type"": ""Button"",
+                    ""id"": ""826010da-1a17-486f-ac02-2402d2649412"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""TestKillAll"",
+                    ""type"": ""Button"",
+                    ""id"": ""d8f70c0e-253c-4df3-86bd-2d0b895241fa"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -1296,6 +1316,72 @@ namespace Game.Scripts.Core
                     ""action"": ""TestDrop"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Ctrl + F"",
+                    ""id"": ""8dbd76bb-abd2-46d4-8d12-c189d8f92f0d"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestBoss"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""011a0b9e-bbe7-4f28-bd29-99b65619cd42"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestBoss"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""77f20b57-e227-44bc-8313-e059c4078dad"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestBoss"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""Ctrl + G"",
+                    ""id"": ""16fd8b21-e7a8-4b08-8d49-b4185af20e0b"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestKillAll"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""03f54b83-3cd8-47f3-a1fe-f8dc3d94bcfc"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestKillAll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""f048a346-547d-4c6e-84e1-8fa1ed0658e1"",
+                    ""path"": ""<Keyboard>/g"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""TestKillAll"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
                 }
             ]
         }
@@ -1394,6 +1480,8 @@ namespace Game.Scripts.Core
             m_Test_TestIncreaseMaxHealth = m_Test.FindAction("TestIncreaseMaxHealth", throwIfNotFound: true);
             m_Test_TestDecreaseMaxHealth = m_Test.FindAction("TestDecreaseMaxHealth", throwIfNotFound: true);
             m_Test_TestDrop = m_Test.FindAction("TestDrop", throwIfNotFound: true);
+            m_Test_TestBoss = m_Test.FindAction("TestBoss", throwIfNotFound: true);
+            m_Test_TestKillAll = m_Test.FindAction("TestKillAll", throwIfNotFound: true);
         }
 
         ~@PlayerInputActions()
@@ -1871,6 +1959,8 @@ namespace Game.Scripts.Core
         private readonly InputAction m_Test_TestIncreaseMaxHealth;
         private readonly InputAction m_Test_TestDecreaseMaxHealth;
         private readonly InputAction m_Test_TestDrop;
+        private readonly InputAction m_Test_TestBoss;
+        private readonly InputAction m_Test_TestKillAll;
         /// <summary>
         /// Provides access to input actions defined in input action map "Test".
         /// </summary>
@@ -1902,6 +1992,14 @@ namespace Game.Scripts.Core
             /// Provides access to the underlying input action "Test/TestDrop".
             /// </summary>
             public InputAction @TestDrop => m_Wrapper.m_Test_TestDrop;
+            /// <summary>
+            /// Provides access to the underlying input action "Test/TestBoss".
+            /// </summary>
+            public InputAction @TestBoss => m_Wrapper.m_Test_TestBoss;
+            /// <summary>
+            /// Provides access to the underlying input action "Test/TestKillAll".
+            /// </summary>
+            public InputAction @TestKillAll => m_Wrapper.m_Test_TestKillAll;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -1943,6 +2041,12 @@ namespace Game.Scripts.Core
                 @TestDrop.started += instance.OnTestDrop;
                 @TestDrop.performed += instance.OnTestDrop;
                 @TestDrop.canceled += instance.OnTestDrop;
+                @TestBoss.started += instance.OnTestBoss;
+                @TestBoss.performed += instance.OnTestBoss;
+                @TestBoss.canceled += instance.OnTestBoss;
+                @TestKillAll.started += instance.OnTestKillAll;
+                @TestKillAll.performed += instance.OnTestKillAll;
+                @TestKillAll.canceled += instance.OnTestKillAll;
             }
 
             /// <summary>
@@ -1969,6 +2073,12 @@ namespace Game.Scripts.Core
                 @TestDrop.started -= instance.OnTestDrop;
                 @TestDrop.performed -= instance.OnTestDrop;
                 @TestDrop.canceled -= instance.OnTestDrop;
+                @TestBoss.started -= instance.OnTestBoss;
+                @TestBoss.performed -= instance.OnTestBoss;
+                @TestBoss.canceled -= instance.OnTestBoss;
+                @TestKillAll.started -= instance.OnTestKillAll;
+                @TestKillAll.performed -= instance.OnTestKillAll;
+                @TestKillAll.canceled -= instance.OnTestKillAll;
             }
 
             /// <summary>
@@ -2265,6 +2375,20 @@ namespace Game.Scripts.Core
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnTestDrop(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "TestBoss" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnTestBoss(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "TestKillAll" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnTestKillAll(InputAction.CallbackContext context);
         }
     }
 }

@@ -40,7 +40,6 @@ public class EndGameUI : MonoBaseUI
         personalScoreRecordIcon.SetActive(false);
         _personalRecordCts?.Cancel();
         _personalRecordCts = new CancellationTokenSource();
-        SoundManager.Instance.PlayEndGameSound();
     }
 
     public void SetText(string text)

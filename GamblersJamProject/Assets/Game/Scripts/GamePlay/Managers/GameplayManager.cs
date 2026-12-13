@@ -40,7 +40,16 @@ public class GameplayManager : MonoBehaviour
     public bool GlitchedBossStage { get; private set; } = false;
     public float TimeUntilBossStage => BossStageGameTimeInSeconds - _totalGameTime;
     public float GlitchedTime => _totalGameTime - BossStageGameTimeInSeconds;
-    public float TotalGameTime => _totalGameTime;
+    public float TotalGameTime
+    {
+        get => _totalGameTime;
+        
+    #if UNITY_EDITOR
+        set => _totalGameTime = value;
+    #endif
+        
+    }
+
     public SimpleSnowflakeIdGenerator IdGenerator { get; private set; } = new ();
     public int PersonalScore => (int)_personalScore;
     private float _personalDuration, _personalScore;
@@ -167,6 +176,7 @@ public class GameplayManager : MonoBehaviour
         SetScoreText(endGameUI);
         endGameUI.SetText("You Died!");
         StartCoroutine(endGameUI.Open());
+        SoundManager.Instance.PlayEndGameSound();
     }
 
     private void SetDurationText(EndGameUI endGameUI)
@@ -212,6 +222,7 @@ public class GameplayManager : MonoBehaviour
         SetScoreText(endGameUI);
         endGameUI.SetText("You Won!");
         StartCoroutine(endGameUI.Open());
+        SoundManager.Instance.PlayVictorySound();
     }
 
     public void TriggerOnEnemyTakeDamage(EnemyCharacterController enemyCharacterController)
