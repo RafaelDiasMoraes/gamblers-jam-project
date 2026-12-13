@@ -25,7 +25,7 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
         public int CurrentLevel { get; private set; }
         public bool IsMaxLevel => CurrentLevel == EffectTriggers.Length - 1;
         public bool IsNonGlitchedMaxLevel => CurrentLevel == EffectTriggers.Length - 2;
-        public bool LevelUp(bool glitchedLevelUp)
+        public bool LevelUp(bool glitchedLevelUp, bool isDisabled = false)
         {
             if (IsNonGlitchedMaxLevel && !glitchedLevelUp)
             {
@@ -34,6 +34,12 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
             if (IsMaxLevel)
             {
                 return false;
+            }
+
+            if (isDisabled)
+            {
+                CurrentLevel++;
+                return true;
             }
 
             IPassiveItemEffectTrigger previousLevel = EffectTriggers[CurrentLevel++];

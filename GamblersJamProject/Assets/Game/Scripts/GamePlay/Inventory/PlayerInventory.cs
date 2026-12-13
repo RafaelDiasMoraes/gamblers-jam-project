@@ -65,7 +65,7 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_weapons.TryGetValue(weapon.itemName, out var item))
             {
-                if (!item.LevelUp(isGlitched))
+                if (!item.LevelUp(isGlitched, false))
                 {
                     return;
                 }
@@ -97,7 +97,8 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
             {
-                if (!item.LevelUp(isGlitched))
+                int index = _passiveItems.Values.ToList().IndexOf(item);
+                if (!item.LevelUp(isGlitched, index >= _maxItemCount))
                 {
                     return;
                 }
@@ -113,6 +114,10 @@ namespace Game.Scripts.GamePlay.Inventory
             PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
             _passiveItems.Add(passiveItem.itemName, newPassiveItem);
             PassiveItems = _passiveItems.Values;
+            if (expr)
+            {
+                
+            }
             newPassiveItem.ApplyEffects(_playerCharacterController);
             
             UpdateUI();
@@ -127,32 +132,28 @@ namespace Game.Scripts.GamePlay.Inventory
                 return;
             }
 
-            if (_maxItemCount < value)
+            if (_maxItemCount < value && _passiveItems.Count > _maxItemCount)
             {
-                int toEnableCount = Mathf.Min(_passiveItems.Count, value - _maxItemCount);
-                if (toEnableCount > 0)
+                int toEnableMax = Mathf.Min(_maxItemCount, _passiveItems.Count);
+                for (int i = _maxItemCount; i < toEnableMax; i++)
                 {
-                    for (int i = _maxItemCount; i < value; i++)
+                    if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
                     {
-                        if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
-                        {
-                            passiveItem.ApplyEffects(_playerCharacterController);
-                        }
+                        passiveItem.ApplyEffects(_playerCharacterController);
                     }
                 }
-            }else if (_maxItemCount > value)
+
+            }else if (_maxItemCount > value && _passiveItems.Count > value)
             {
-                int toDisableCount = Mathf.Min(_passiveItems.Count, _maxItemCount - value);
-                if (toDisableCount > 0)
+                int toDisableMax = Mathf.Min(_maxItemCount, _passiveItems.Count);
+                for (int i = value; i < toDisableMax; i++)
                 {
-                    for (int i = value; i < _maxItemCount; i++)
+                    if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
                     {
-                        if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
-                        {
-                            passiveItem.RemoveEffects(_playerCharacterController);
-                        }
+                        passiveItem.RemoveEffects(_playerCharacterController);
                     }
                 }
+
             }
             _maxItemCount = value;
             UpdateUI();

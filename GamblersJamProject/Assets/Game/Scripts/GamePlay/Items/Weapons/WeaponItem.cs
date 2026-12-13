@@ -22,7 +22,7 @@ namespace Game.Scripts.GamePlay.Weapons
         public bool IsNonGlitchedMaxLevel => CurrentLevel == WeaponData.weaponLevels.Length - 2;
         public int CurrentCooldown { get; private set; }
         
-        public bool LevelUp(bool glitchedLevelUp)
+        public bool LevelUp(bool glitchedLevelUp, bool isDisabled)
         {
             if (IsNonGlitchedMaxLevel && !glitchedLevelUp)
             {
