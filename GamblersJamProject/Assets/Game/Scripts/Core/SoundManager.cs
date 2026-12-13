@@ -140,6 +140,7 @@ namespace Game.Scripts.Core
         {
             var audioSource = Instantiate(weaponAudioSource, playerTransform);
             audioSource.clip = weaponData.onTriggerSfx;
+            audioSource.pitch = Pitch;
             audioSource.Play();
             
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
@@ -150,6 +151,7 @@ namespace Game.Scripts.Core
             var audioSource = Instantiate(projectileAudioSource);
             audioSource.transform.position = projectileTransform.position;
             audioSource.clip = projectileData.onHitSfx;
+            audioSource.pitch = Pitch;
             audioSource.Play();
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
@@ -158,6 +160,7 @@ namespace Game.Scripts.Core
         {
             var audioSource = Instantiate(playerDamageAudioSource);
             audioSource.transform.position = playerTransform.position;
+            audioSource.pitch = Pitch;
             audioSource.Play();
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
@@ -165,6 +168,7 @@ namespace Game.Scripts.Core
         public void PlayEndGameSound()
         {
             var audioSource = Instantiate(endgameAudioSource);
+            audioSource.pitch = Pitch;
             audioSource.Play();
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
@@ -172,6 +176,7 @@ namespace Game.Scripts.Core
         public void PlayVictorySound()
         {
             var audioSource = Instantiate(victoryAudioSource);
+            audioSource.pitch = Pitch;
             audioSource.Play();
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
@@ -179,6 +184,7 @@ namespace Game.Scripts.Core
         public void PlayPickupChestSound()
         {
             var audioSource = Instantiate(pickupChestAudioSource);
+            audioSource.pitch = Pitch;
             audioSource.Play();
             Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
