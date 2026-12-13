@@ -8,8 +8,10 @@ public class AchievementsDefinition
 {
     public string AchievementName;
     public Sprite Icon;
+    public bool glitched;
     
     public AchievementsRules[] AchievementsRules;
+    public AchievementsRules VisibilityRule;
 
     public bool IsCompleted
     {
@@ -34,7 +36,8 @@ public enum AchievementType
     SurviveForXTime,
     EquipXItemsInOneGame,
     Timer,
-    Equip
+    Equip,
+    HighestScore,
 }
 public enum AchievementBoolean
 {
@@ -111,6 +114,11 @@ public class AchievementsManager : MonoBehaviour, IResetComponent
                 achievementsDefinitions[i].IsCompleted = true;
             }
         }
+    }
+
+    public bool IsAchievementVisible(AchievementsDefinition achievement)
+    {
+        return achievement.VisibilityRule is null || VerifyRules(achievement.VisibilityRule);
     }
 
     bool VerifyAchievement(AchievementsDefinition achievementsDefinition)
