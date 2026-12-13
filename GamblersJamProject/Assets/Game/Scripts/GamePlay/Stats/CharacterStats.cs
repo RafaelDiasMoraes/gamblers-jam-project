@@ -69,6 +69,7 @@ public class CharacterStats : MonoBehaviour
    {
       _glitchedStats = glitchedStats;
       _invulnerabilityDuration = invulnerabilityDuration;
+      isDead = false;
       
       UpdateHealthChangeEvent();
 

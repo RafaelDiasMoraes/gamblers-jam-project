@@ -135,7 +135,7 @@ namespace Game.Scripts.GamePlay.Managers
 
       public void DisableEnemy(EnemyWaveState enemyWaveState, EnemyCharacterController enemyCharacterController)
       {
-      
+         
          enemyCharacterController.gameObject.SetActive(false);
          enemiesPool[enemyWaveState].Push(enemyCharacterController);
       }
