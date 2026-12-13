@@ -222,8 +222,13 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         {
             if (inventory?.Weapons.Count > 0)
             {
+                int index = 0;
                 foreach (var weapon in inventory.Weapons)
                 {
+                    if (index++ >= inventory.MaxItemCount)
+                    {
+                        continue;
+                    }
                     if (weapon is not WeaponItem weaponItem)
                     {
                         continue;
