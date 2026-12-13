@@ -178,6 +178,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
     {
         if (other.CompareTag("Chest") || other.CompareTag("ChestGlitched"))
         {
+            SoundManager.Instance.PlayPickupChestSound();
             characterController.UpdateMovement(Vector3.zero);
             ItemDropManager.Instance.RequestDrop(other.CompareTag("ChestGlitched"));
             Destroy(other.gameObject);

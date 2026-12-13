@@ -51,3 +51,4 @@ MonoBehaviour:
   playerDamageAudioSource: {fileID: 7980711921950314620, guid: 30aad1aae10dd8249ab87643e44961c1, type: 3}
   endgameAudioSource: {fileID: -6923771339489009035, guid: ce8fa568277e72c42a2040e9b5679533, type: 3}
   victoryAudioSource: {fileID: -6923771339489009035, guid: 8f0e14f272c2f704c83c07e0b63f7d3d, type: 3}
+  pickupChestAudioSource: {fileID: -6923771339489009035, guid: ec47fbbab253b7945b23a6b1751c1b42, type: 3}
