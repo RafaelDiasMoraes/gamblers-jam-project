@@ -94,6 +94,8 @@ public class GameplayManager : MonoBehaviour
         GlitchScore = 0;
         Score = 0;
         GlitchedBossStage = false;
+        StartCoroutine(BasicUIManager.Instance.GetUI<PauseUI>().Close());
+        StartCoroutine(BasicUIManager.Instance.GetUI<GameplayMessageUI>().Close());
 
         _bossStageStarted = false;
         cinemachineFollow.FollowOffset = cinemachineFollowDefaultOffset;
