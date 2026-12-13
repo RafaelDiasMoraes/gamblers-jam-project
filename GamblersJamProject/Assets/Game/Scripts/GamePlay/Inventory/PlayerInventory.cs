@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
@@ -125,9 +126,36 @@ namespace Game.Scripts.GamePlay.Inventory
             {
                 return;
             }
+
+            if (_maxItemCount < value)
+            {
+                int toEnableCount = Mathf.Min(_passiveItems.Count, value - _maxItemCount);
+                if (toEnableCount > 0)
+                {
+                    for (int i = _maxItemCount; i < value; i++)
+                    {
+                        if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
+                        {
+                            passiveItem.ApplyEffects(_playerCharacterController);
+                        }
+                    }
+                }
+            }else if (_maxItemCount > value)
+            {
+                int toDisableCount = Mathf.Min(_passiveItems.Count, _maxItemCount - value);
+                if (toDisableCount > 0)
+                {
+                    for (int i = value; i < _maxItemCount; i++)
+                    {
+                        if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
+                        {
+                            passiveItem.RemoveEffects(_playerCharacterController);
+                        }
+                    }
+                }
+            }
             _maxItemCount = value;
             UpdateUI();
-
         }
 
         private void UpdateUI()

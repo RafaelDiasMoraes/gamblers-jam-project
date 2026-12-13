@@ -241,7 +241,13 @@ public class CharacterStats : MonoBehaviour
          {
             continue;
          }
-         OnHeal(CurrentHealthRegen * Time.deltaTime);
+         float healthRegen = CurrentHealthRegen;
+         int cpuClockValue = GameTaskManager.Instance.CurrentCPUClockValue;
+         if (cpuClockValue > 5)
+         {
+            healthRegen *= GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
+         }
+         OnHeal(healthRegen * Time.deltaTime);
       }
    }
 
