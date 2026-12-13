@@ -31,6 +31,10 @@ namespace Game.Scripts.GamePlay
 
         public async UniTask<Sprite> RequestSprite(string address, CancellationToken token = default)
         {
+            if (string.IsNullOrEmpty(address))
+            {
+                return null;
+            }
             if (_sprites.TryGetValue(address, out Sprite sprite))
             {
                 return sprite;

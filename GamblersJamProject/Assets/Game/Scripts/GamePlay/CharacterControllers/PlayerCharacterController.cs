@@ -77,9 +77,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
-        GameplayManager.Instance.GameStarted += HandleOnGameStart;
 #endif
-        
+        GameplayManager.Instance.GameStarted += HandleOnGameStart;
         ResetComponent();
         animator.SetBool(CastSpell, false);
     }
