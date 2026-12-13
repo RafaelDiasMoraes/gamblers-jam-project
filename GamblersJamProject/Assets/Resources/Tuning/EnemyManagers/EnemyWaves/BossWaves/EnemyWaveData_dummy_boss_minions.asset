@@ -15,7 +15,7 @@ MonoBehaviour:
   enemyCharacterController: {fileID: 606010843174126422, guid: f6cedf4bbfe331a4aa9afd8366e9dec2, type: 3}
   spawnChance: 80
   poolSize: 10
-  spawnSize: 3
+  spawnSize: 4
   delayToSpawn: 3
   stageToSpawn: 30
   isBossWave: 0

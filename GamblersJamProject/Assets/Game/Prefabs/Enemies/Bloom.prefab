@@ -49,8 +49,12 @@ PrefabInstance:
       value: 0.529
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: baseSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseAttackSpeed
-      value: 0.6
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3986333251560313533, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_LocalPosition.x

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.EnemyWaveData
   enemyCharacterController: {fileID: 606010843174126422, guid: f6cedf4bbfe331a4aa9afd8366e9dec2, type: 3}
   spawnChance: 30
-  poolSize: 5
-  spawnSize: 2
+  poolSize: 3
+  spawnSize: 1
   delayToSpawn: 5
   stageToSpawn: 4
   isBossWave: 0
