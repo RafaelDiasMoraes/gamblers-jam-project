@@ -71,8 +71,14 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField]
     private bool stopToAttack;
-    
-    private Coroutine _coroutine;
+
+    private bool IsApplyingForce
+    {
+        get
+        {
+            return applyForceTime < 0.5f;
+        }
+    }
     
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
@@ -81,6 +87,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private bool _isGlitched;
     private RaycastHit[] _moveHits = new RaycastHit[5];
 
+    private float applyForceTime;
+    private Vector3 applyForceVector = Vector3.zero;
     public event Action<EnemyCharacterController> OnDie;
 
     public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
@@ -115,6 +123,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     }
     public void ResetComponent()
     {
+        applyForceTime = 100;
         if (gameObject.activeInHierarchy)
         {
             StopAllCoroutines();
@@ -151,7 +160,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             return;
         }
 
-        if (_coroutine != null)
+        if (ApplyForceUpdate())
         {
             return;
         }
@@ -159,6 +168,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
         
         UpdateEnemyRotation(player.transform.position);
+        
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
@@ -200,7 +210,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private IEnumerator DeathRoutine()
     {
         animator.SetTrigger(Death);
-        
+    
         float nextTime = Time.time + DeathAnimationTime;
         yield return new WaitUntil(() => Time.time > nextTime && !GameplayManager.Instance.IsPaused);
         
@@ -224,28 +234,32 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     public void ApplyForce(Vector3 force)
     {
-        if (_coroutine != null)
+        if (IsApplyingForce)
         {
-            StopCoroutine(_coroutine);
+            return;
         }
-        _coroutine = StartCoroutine(ApplyForceRoutine(force));
+        applyForceVector = force;
+        applyForceTime = 0;
+  
     }
 
-    public IEnumerator ApplyForceRoutine(Vector3 force)
+    public bool ApplyForceUpdate()
     {
-        float timer = 0;
-        while (timer < 0.5f)
+        if (stats.isDead || GameplayManager.Instance.IsPaused)
         {
-            if (stats.isDead || GameplayManager.Instance.IsPaused)
-            {
-                yield return null;
-                continue;
-            }
-            characterController.UpdateMovementInstant(force * Time.deltaTime);
-            yield return null;
-            timer += Time.deltaTime;
+            return false;
         }
-        _coroutine = null;
+        
+        if (applyForceTime < 0.5f)
+        {
+            characterController.UpdateMovementInstant(applyForceVector * Time.deltaTime);
+       
+            applyForceTime += Time.deltaTime;
+            
+            return true;
+        }
+        
+        return false;
     }
     public void UpdateEnemyMovement(Vector3 targetPosition)
     {
