@@ -218,9 +218,10 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
 
         var dropManager = ItemDropManager.Instance;
+        float earlyGameDropModifierHelp = dropManager.TotalDropCount < 6 ? 0.1f / dropManager.TotalDropCount : 0;
         float dropModifierForDroppedItems = ItemDropManager.ItemDropModifierRate /
                                             (ItemDropManager.ItemDropModifierRate - dropManager.TotalDropCount);
-        if (Random.Range(0f, 1f) <= ChestDropChance * dropModifierForDroppedItems)
+        if (Random.Range(0f, 1f) <= (ChestDropChance + earlyGameDropModifierHelp) * dropModifierForDroppedItems)
         {
             dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
