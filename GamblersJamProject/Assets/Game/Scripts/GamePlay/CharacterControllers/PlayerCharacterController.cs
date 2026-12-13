@@ -50,6 +50,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField] private ParticleSystem hitParticle;
     
+    [SerializeField] private float InvincibilityDuration = 0.5f;
+    
     private CancellationTokenSource  _projectileCancelationToken = new CancellationTokenSource();
     private CancellationTokenSource _starterItemCancellationToken = new CancellationTokenSource();
     public CharacterStats CharacterStats => stats;
@@ -86,7 +88,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         _projectileCancelationToken?.Cancel();
         
         _projectileCancelationToken = new CancellationTokenSource();
-        stats.Initialize(false);
+        stats.Initialize(false, InvincibilityDuration);
         characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
         
         inventory.Initialize(this);

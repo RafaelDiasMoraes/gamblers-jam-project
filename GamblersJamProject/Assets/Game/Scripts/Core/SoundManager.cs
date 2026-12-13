@@ -138,7 +138,8 @@ namespace Game.Scripts.Core
             var audioSource = Instantiate(weaponAudioSource, playerTransform);
             audioSource.clip = weaponData.onTriggerSfx;
             audioSource.Play();
-            Destroy(audioSource.gameObject, audioSource.clip.length);
+            
+            Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
 
         public void PlayProjectileHitSound(Transform projectileTransform, ProjectileData projectileData)
@@ -147,7 +148,7 @@ namespace Game.Scripts.Core
             audioSource.transform.position = projectileTransform.position;
             audioSource.clip = projectileData.onHitSfx;
             audioSource.Play();
-            Destroy(audioSource.gameObject, audioSource.clip.length);
+            Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
         
         public void PlayPlayerDamageSound(Transform playerTransform)
@@ -155,7 +156,7 @@ namespace Game.Scripts.Core
             var audioSource = Instantiate(playerDamageAudioSource);
             audioSource.transform.position = playerTransform.position;
             audioSource.Play();
-            Destroy(audioSource.gameObject, audioSource.clip.length);
+            Destroy(audioSource.gameObject, audioSource.clip ? audioSource.clip.length : 0);
         }
 
      
