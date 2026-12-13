@@ -78,7 +78,7 @@ public class GameplayManager : MonoBehaviour
         yield return gameplayHUD.Close();
         IsPaused = true;
         GameplayMessageUI messageUI = BasicUIManager.Instance.GetUI<GameplayMessageUI>();
-        yield return messageUI.ShowMessage("SURVIVE", 2.5f, .5f, new Vector2(0, 100f), 200, Color.darkRed);
+        yield return messageUI.ShowMessage("SURVIVE", 1.5f, .5f, new Vector2(0, 100f), 200, Color.darkRed);
         
         _pauseCount = 0;
         
@@ -145,6 +145,11 @@ public class GameplayManager : MonoBehaviour
             if (!_bossStageStarted && _totalGameTime >= BossStageGameTimeInSeconds)
             {
                 _bossStageStarted = true;
+                GameplayMessageUI messageUI = BasicUIManager.Instance.GetUI<GameplayMessageUI>();
+                float normalDuration = GlitchedBossStage ? 0 : 1;
+                float glitchedDuration = GlitchedBossStage ? 1 : 0;
+                StartCoroutine(messageUI.ShowMessage("BOSS INCOMING", normalDuration, glitchedDuration, 
+                    new Vector2(0, 200f), 150, Color.darkRed));
                 DOTween.To(() => cinemachineFollow.FollowOffset, x => cinemachineFollow.FollowOffset = x,
                         cinemachineFollowBossOffset, 1)
                     .SetEase(Ease.InOutQuad);
