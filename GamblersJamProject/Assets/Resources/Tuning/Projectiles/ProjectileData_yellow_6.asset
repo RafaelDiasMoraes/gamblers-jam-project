@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: ProjectileData_yellow_6
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
   speed: 20
-  pierceValue: -1
+  pierceValue: 1
   duration: 3
   triggerOnHitOnDurationEnd: 0
   projectileEffects:
-  - {fileID: 11400000, guid: c497ce459bbe12c44a25e21a7e6a792d, type: 2}
+  - {fileID: 11400000, guid: 7f54560e99bc48144af642dd340fc51c, type: 2}
   - {fileID: 11400000, guid: fad66ec8cca4df74094f1c81f66ce9dc, type: 2}
   projectilePrefab: {fileID: 5068578601674384943, guid: 1e2d55bc8e0352b4ab4b7a57ff086e15, type: 3}
   onHitVfxPrefab: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
