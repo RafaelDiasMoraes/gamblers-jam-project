@@ -21,10 +21,6 @@ public class PauseUI : MonoBaseUI
         for (int i = 0; i < AchievementsManager.Instance.achievementsDefinitions.Length; i++)
         {
             var achievement = AchievementsManager.Instance.achievementsDefinitions[i];
-            if (!achievement.IsCompleted)
-            {
-                continue;
-            }
             AchievementElement achievementElement = null;
             if (i >= _achievementElements.Count)
             {
@@ -35,7 +31,7 @@ public class PauseUI : MonoBaseUI
             {
                 achievementElement = _achievementElements[i];
             }
-            achievementElement.SetData(true, achievement.AchievementName, achievement.Icon);
+            achievementElement.SetData(achievement.IsCompleted, achievement.AchievementName, achievement.Icon);
             achievementElement.gameObject.SetActive(true);
         }
 

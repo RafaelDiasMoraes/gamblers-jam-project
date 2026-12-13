@@ -229,7 +229,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3741153756603241189
 RectTransform:
   m_ObjectHideFlags: 0
@@ -350,6 +350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.AchievementElement
   nameText: {fileID: 738868018305829083}
   iconImage: {fileID: 3400144898266531281}
+  uncompletedOverlay: {fileID: 3205739658815512364}
 --- !u!114 &5263400382295034329
 MonoBehaviour:
   m_ObjectHideFlags: 0
