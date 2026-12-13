@@ -25,6 +25,8 @@ namespace Game.Scripts.UI
     [SerializeField] private TextMeshProUGUI fakeFpsText;
     [SerializeField] private TextMeshProUGUI gameTimerText;
     [SerializeField] private TextMeshProUGUI glitchedGameTimerText;
+    [SerializeField] private TextMeshProUGUI gameScoreText;
+    [SerializeField] private TextMeshProUGUI glitchedGameScoreText;
     
     private int _currentFakeFps = 60;
 
@@ -75,6 +77,15 @@ namespace Game.Scripts.UI
       }
       gameTimerText.gameObject.SetActive(timeUntilBoss > 0 && !showGlitchTimer);
       glitchedGameTimerText.gameObject.SetActive(showGlitchTimer);
+
+      float score = GameplayManager.Instance.Score;
+      float glitchScore = GameplayManager.Instance.GlitchScore;
+      bool showGlitchedScore = glitchScore > GameplayManager.Instance.GlitchedBossScoreThreshold ||
+        (Random.value < (glitchScore / GameplayManager.Instance.GlitchedBossScoreThreshold) - 0.5f);
+      gameScoreText.text = score.ToString("0");
+      gameScoreText.gameObject.SetActive(!showGlitchedScore);
+      glitchedGameScoreText.text = score.ToString("0");
+      glitchedGameScoreText.gameObject.SetActive(showGlitchedScore);
     }
 
     private int GetFakeFps(int cpuValue)

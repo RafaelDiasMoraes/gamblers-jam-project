@@ -17,4 +17,4 @@ MonoBehaviour:
   isDroppable: 0
   weaponLevels:
   - {fileID: 11400000, guid: 836ab45357274b247a258abbd4e99cf9, type: 2}
-  onTriggerSfx: {fileID: 0}
+  onTriggerSfx: {fileID: 8300000, guid: c59587595c27b074aab9de4665c3bffb, type: 3}

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Game.Scripts.GamePlay.Items.PassiveItems;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
@@ -64,7 +65,7 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_weapons.TryGetValue(weapon.itemName, out var item))
             {
-                if (!item.LevelUp(isGlitched))
+                if (!item.LevelUp(isGlitched, false))
                 {
                     return;
                 }
@@ -96,7 +97,8 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_passiveItems.TryGetValue(passiveItem.itemName, out var item))
             {
-                if (!item.LevelUp(isGlitched))
+                int index = _passiveItems.Values.ToList().IndexOf(item);
+                if (!item.LevelUp(isGlitched, index >= _maxItemCount))
                 {
                     return;
                 }
@@ -125,9 +127,32 @@ namespace Game.Scripts.GamePlay.Inventory
             {
                 return;
             }
+
+            if (_maxItemCount < value && _passiveItems.Count > _maxItemCount)
+            {
+                int toEnableMax = Mathf.Min(_maxItemCount, _passiveItems.Count);
+                for (int i = _maxItemCount; i < toEnableMax; i++)
+                {
+                    if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
+                    {
+                        passiveItem.ApplyEffects(_playerCharacterController);
+                    }
+                }
+
+            }else if (_maxItemCount > value && _passiveItems.Count > value)
+            {
+                int toDisableMax = Mathf.Min(_maxItemCount, _passiveItems.Count);
+                for (int i = value; i < toDisableMax; i++)
+                {
+                    if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)
+                    {
+                        passiveItem.RemoveEffects(_playerCharacterController);
+                    }
+                }
+
+            }
             _maxItemCount = value;
             UpdateUI();
-
         }
 
         private void UpdateUI()

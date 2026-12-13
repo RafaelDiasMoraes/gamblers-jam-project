@@ -5,6 +5,7 @@ using Game.Scripts.GamePlay.Enemies;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.UI;
 using UnityEngine;
+using Object = System.Object;
 using Random = UnityEngine.Random;
 
 namespace Game.Scripts.GamePlay.Managers
@@ -25,6 +26,7 @@ namespace Game.Scripts.GamePlay.Managers
       public static EnemiesManager Instance;
 
       [SerializeField] private Collider spawnAreaCollider;
+      [SerializeField] private Transform enemiesParent;
 
       [SerializeField] private DamageNumbersUI damageNumbersUI;
       [SerializeField] private GameWavesData[] gameWavesPool;
@@ -60,7 +62,7 @@ namespace Game.Scripts.GamePlay.Managers
             var characterControllers = new Stack<EnemyCharacterController>();
             for (int j = 0; j < enemyWaves[i].WaveData.poolSize; j++)
             {
-               var enemyCharacterController = Instantiate(enemyWaves[i].WaveData.enemyCharacterController);
+               var enemyCharacterController = Instantiate(enemyWaves[i].WaveData.enemyCharacterController, enemiesParent);
                enemyCharacterController.Initialize(enemyWaves[i], playerCharacterController, damageNumbersUI);
             
                characterControllers.Push(enemyCharacterController);
@@ -72,6 +74,16 @@ namespace Game.Scripts.GamePlay.Managers
          _glitchedBossSpawned = false;
 
          StartCoroutine(SpawnEnemiesRoutine());
+      }
+      
+      public void ResetComponent()
+      {
+
+         foreach (Transform child in enemiesParent)
+         {
+            Destroy(child.gameObject);
+         }
+         Initialize();
       }
 
       public IEnumerator SpawnEnemiesRoutine()
@@ -103,8 +115,9 @@ namespace Game.Scripts.GamePlay.Managers
                _glitchedBossSpawned = true;
             }
             
-            if (!enemyWave.WaveData.isBossWave && !enemyWave.WaveData.isGlitchedBossWave && !_bossSpawned && 
-                !_glitchedBossSpawned && GameplayManager.Instance.Stage >= enemyWave.WaveData.stageToSpawn)
+            if (!enemyWave.WaveData.isBossWave && !enemyWave.WaveData.isGlitchedBossWave &&
+                (!_bossSpawned && !_glitchedBossSpawned && GameplayManager.Instance.Stage >= enemyWave.WaveData.stageToSpawn) ||
+                ((_bossSpawned || _glitchedBossSpawned) && enemyWave.WaveData.canSpawnDuringBoss))
             {
                float overclockTimeModifier = GameTaskManager.Instance.CurrentCPUClockValue > 5
                   ? GameTaskManager.Instance.CurrentCpuSpeedCoefficient
@@ -134,7 +147,7 @@ namespace Game.Scripts.GamePlay.Managers
 
       public void DisableEnemy(EnemyWaveState enemyWaveState, EnemyCharacterController enemyCharacterController)
       {
-      
+         
          enemyCharacterController.gameObject.SetActive(false);
          enemiesPool[enemyWaveState].Push(enemyCharacterController);
       }
@@ -212,11 +225,6 @@ namespace Game.Scripts.GamePlay.Managers
          }
 
          return points;
-      }
-
-      public void ResetComponent()
-      {
-         Initialize();
       }
    }
 }

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
   m_Name: WeaponData_brown
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
-  itemName: Rock
-  itemPath: InventoryIcons/weapon_axe_2
+  itemName: Boulder
+  itemPath: InventoryIcons/weapon_brown
   isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: 8e4873e616138ea4eb5b9ace6ef75bef, type: 2}

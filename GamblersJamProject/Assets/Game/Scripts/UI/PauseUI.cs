@@ -2,10 +2,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Game.Scripts.GamePlay;
+using TMPro;
 using UnityEngine;
 
 public class PauseUI : MonoBaseUI
 {
+    [SerializeField] private TextMeshProUGUI _highestScoreText;
     [SerializeField]
     private Transform achievementsContainer;
     [SerializeField]
@@ -19,10 +21,6 @@ public class PauseUI : MonoBaseUI
         for (int i = 0; i < AchievementsManager.Instance.achievementsDefinitions.Length; i++)
         {
             var achievement = AchievementsManager.Instance.achievementsDefinitions[i];
-            if (!achievement.IsCompleted)
-            {
-                continue;
-            }
             AchievementElement achievementElement = null;
             if (i >= _achievementElements.Count)
             {
@@ -33,7 +31,7 @@ public class PauseUI : MonoBaseUI
             {
                 achievementElement = _achievementElements[i];
             }
-            achievementElement.SetData(achievement.AchievementName, achievement.Icon);
+            achievementElement.SetData(achievement.IsCompleted, achievement.AchievementName, achievement.Icon);
             achievementElement.gameObject.SetActive(true);
         }
 
@@ -41,6 +39,11 @@ public class PauseUI : MonoBaseUI
         {
             _achievementElements[i].gameObject.SetActive(false);
         }
+    }
+
+    private void UpdateHighestScore()
+    {
+        _highestScoreText.text = GameplayManager.Instance.PersonalScore.ToString();
     }
     
     public void ClosePauseUI()
@@ -57,6 +60,7 @@ public class PauseUI : MonoBaseUI
     public override IEnumerator Open()
     {
         UpdateAchievements();
+        UpdateHighestScore();
         return base.Open();
     }
 

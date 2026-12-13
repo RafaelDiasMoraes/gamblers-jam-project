@@ -337,6 +337,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4904151310704431261}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: EnemyScore
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: meshRenderer
       value: 
       objectReference: {fileID: 4904151310700129885}

@@ -15,6 +15,7 @@ using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Game.Scripts.GamePlay.Drop
 {
@@ -37,6 +38,11 @@ namespace Game.Scripts.GamePlay.Drop
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
         private HashSet<GameObject> _chestGameObjects = new ();
+
+        private const float WeaponGlitchLevelDropChanceModifier = 0.1f;
+        private const float ItemsGlitchLevelDropChanceModifier = 0.2f;
+
+        public static float ItemDropModifierRate = 24f;
         
         public int TotalDropCount { get; private set; }
 
@@ -60,6 +66,9 @@ namespace Game.Scripts.GamePlay.Drop
                 Destroy(chestGameObject);
             }
             _chestGameObjects.Clear();
+            _dropRequests.Clear();
+            StartCoroutine(itemDropUI.Close());
+            _isDropping = false;
         }
 
         public void IncrementDropCount()
@@ -123,6 +132,10 @@ namespace Game.Scripts.GamePlay.Drop
                 {
                     continue;
                 }
+                if (droppableItem.isGlitchItem && !isGlitchedChest)
+                {
+                    continue;
+                }
                 Sprite dropItemSprite = await SpriteProvider.Instance.RequestSprite(droppableItem.itemPath, token);
                 if (token.IsCancellationRequested)
                 {
@@ -139,9 +152,11 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
+                        switch (isNextGlitchedMaxLevel)
                         {
-                            continue;
+                            case true when !isGlitchedChest:
+                            case true when Random.value > WeaponGlitchLevelDropChanceModifier:
+                                continue;
                         }
                         WeaponLevelData currentWeaponLevelData = isNewItem ? null : weaponData.weaponLevels[level]; 
                         WeaponLevelData nextItemWeaponLevelData = weaponData.weaponLevels.Length <= level + 1 ? null 
@@ -151,7 +166,7 @@ namespace Game.Scripts.GamePlay.Drop
                             WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(currentWeaponLevelData, nextItemWeaponLevelData);
                         DropItem dropItem = new (droppableItem.itemName, dropItemSprite, level, dropDescription,
                             isNextMaxLevel);
-                        dropItem.SetGlitched(isNextGlitchedMaxLevel);
+                        dropItem.SetGlitched(isNextGlitchedMaxLevel || weaponData.isGlitchItem);
                         if (maxWeaponEquipped)
                         {
                             if (!isNewItem && nextItemWeaponLevelData != null)
@@ -173,9 +188,11 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
+                        switch (isNextGlitchedMaxLevel)
                         {
-                            continue;
+                            case true when !isGlitchedChest:
+                            case true when Random.value > ItemsGlitchLevelDropChanceModifier:
+                                continue;
                         }
                         PassiveItemEffectTriggerData currentPassiveItemTriggerData = isNewItem ? null : passiveItemData.effectTriggersPerLevel[level]; 
                         PassiveItemEffectTriggerData nextPassiveItemTriggerData = passiveItemData.effectTriggersPerLevel.Length <= level + 1 ? null 
@@ -205,12 +222,16 @@ namespace Game.Scripts.GamePlay.Drop
 
             int max = memoryClockMap.ClockIntMap[GameTaskManager.Instance.CurrentMemoryClockValue];
             List<DropItem> resultDropItems = new ();
+            if (isGlitchedChest)
+            {
+                tempDropItems.AddRange(CreateGlitchedItems(max));
+            }
             int count = Mathf.Min(max, tempDropItems.Count);
             for (int i = 0; i < count; i++)
             {
                 int randomIndex = UnityEngine.Random.Range(0, tempDropItems.Count);
                 DropItem selectedDropItem = tempDropItems[randomIndex];
-                selectedDropItem.SetGlitched(i == 3);
+                selectedDropItem.SetGlitched(selectedDropItem.IsGlitched || i == 3);
                 resultDropItems.Add(selectedDropItem);
                 tempDropItems.RemoveAt(randomIndex);
             }

@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7817129395020021028, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7817129395020021028, guid: dbcc8d6ff0d6aa1439146455fea9d413, type: 3}
       propertyPath: m_LocalPosition.z
@@ -129,8 +129,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1639159592860097158, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: m_Radius
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639159592860097158, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1639159592860097158, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: m_Center.y
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: m_Name
@@ -138,12 +146,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: Damage
-      value: 9999999
+      value: 999999
       objectReference: {fileID: 0}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: animator
       value: 
       objectReference: {fileID: 6780188001128917488}
+    - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: EnemyScore
+      value: 999999
+      objectReference: {fileID: 0}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: meshRenderer
       value: 
@@ -162,7 +174,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: distanceToAttack
-      value: 5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2558083275071653851, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: isGlitchedBossEnemy
@@ -177,8 +189,12 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      propertyPath: baseSpeed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseHealth
-      value: 9999999
+      value: 100000000
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseHealthRegen
@@ -236,13 +252,13 @@ PrefabInstance:
       addedObject: {fileID: -879663900729322463}
     - targetCorrespondingSourceObject: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7870570868883233998}
-    - targetCorrespondingSourceObject: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 4146492333624695745}
     - targetCorrespondingSourceObject: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       insertIndex: -1
       addedObject: {fileID: -9159491494889909928}
+    - targetCorrespondingSourceObject: {fileID: 2473235158932785842, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3517556123777032786}
   m_SourcePrefab: {fileID: 100100000, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
 --- !u!1 &5038711519719063332 stripped
 GameObject:
@@ -258,7 +274,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 5038711519719063332}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 5.32
+  m_Radius: 6
   m_Speed: 8
   m_Acceleration: 8
   avoidancePriority: 99
@@ -268,32 +284,9 @@ NavMeshAgent:
   m_AutoBraking: 1
   m_AutoRepath: 1
   m_Height: 4.84
-  m_BaseOffset: 1.33
+  m_BaseOffset: 0
   m_WalkableMask: 1
   m_ObstacleAvoidanceType: 4
---- !u!136 &7870570868883233998
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5038711519719063332}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 3.45
-  m_Height: 15.29
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 2.19}
 --- !u!114 &4146492333624695745
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -333,6 +326,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!136 &3517556123777032786
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5038711519719063332}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 6
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 6, z: 0}
 --- !u!4 &5831571987602040619 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3986333251560313533, guid: e7039b5430ad42a4693eedff03001d29, type: 3}

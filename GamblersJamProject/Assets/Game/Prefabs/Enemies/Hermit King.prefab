@@ -83,6 +83,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCharacterController
   characterController: {fileID: 7117854181294727410}
+  navMeshAgent: {fileID: 0}
   collider: {fileID: 3065315432754917658}
   animator: {fileID: 2120521300067864054}
   player: {fileID: 0}
@@ -92,6 +93,7 @@ MonoBehaviour:
   isBossEnemy: 0
   isGlitchedBossEnemy: 0
   Damage: 5
+  EnemyScore: 10
   weaponData: {fileID: 0}
   attackOriginPoint: {fileID: 6523588903215592140}
   distanceToAttack: 2
@@ -101,6 +103,7 @@ MonoBehaviour:
   DeathAnimationTime: 2
   glitchedMaterial: {fileID: 2100000, guid: cffcb62d78799494988a06eca5923cac, type: 2}
   glitchedWeaponData: {fileID: 0}
+  stopToAttack: 1
 --- !u!114 &4240016333120745698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,19 +138,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicCharacterController
   acceleration: 25
   characterController: {fileID: 3065315432754917658}
-  _cpuSpeedCharacterSpeedModifier:
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
 --- !u!33 &2612368781512492325
 MeshFilter:
   m_ObjectHideFlags: 0

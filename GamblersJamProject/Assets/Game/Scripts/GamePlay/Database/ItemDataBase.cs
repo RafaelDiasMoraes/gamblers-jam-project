@@ -25,6 +25,10 @@ namespace Game.Scripts.GamePlay.Database
             BaseItemData[] items = Resources.LoadAll<BaseItemData>("Tuning");
             foreach (BaseItemData item in items)
             {
+                if (!item.isDroppable)
+                {
+                    continue;
+                }
                 if (!_items.TryAdd(item.itemName, item))
                 {
                     Debug.LogError($"Item {item.itemName} already exists!");

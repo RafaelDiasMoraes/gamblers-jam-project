@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using Cysharp.Threading.Tasks;
-using Game.Scripts.Core;
 using Game.Scripts.GamePlay.Damage;
 using Game.Scripts.GamePlay.Drop;
 using Game.Scripts.GamePlay.Managers;
@@ -45,11 +44,14 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField] private SkinnedMeshRenderer meshRenderer;
 
-    [SerializeField] private bool isBossEnemy;
-    [SerializeField] private bool isGlitchedBossEnemy;
+    [SerializeField] public bool isBossEnemy;
+    [SerializeField] public bool isGlitchedBossEnemy;
     
     [SerializeField] 
     private int Damage = 5;
+
+    [SerializeField] 
+    private int EnemyScore = 2;
 
     [SerializeField] private WeaponData weaponData;
     [SerializeField] private Transform attackOriginPoint;
@@ -67,6 +69,17 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     [SerializeField] private Material glitchedMaterial;
     [SerializeField] private WeaponData glitchedWeaponData;
 
+    [SerializeField]
+    private bool stopToAttack;
+
+    private bool IsApplyingForce
+    {
+        get
+        {
+            return applyForceTime < 0.5f;
+        }
+    }
+    
     private GameplayHUD _gameplayHUD;
     private EnemyWaveState _enemyWaveState;
     private DamageNumbersUI _damageNumbersUI;
@@ -74,6 +87,8 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private bool _isGlitched;
     private RaycastHit[] _moveHits = new RaycastHit[5];
 
+    private float applyForceTime;
+    private Vector3 applyForceVector = Vector3.zero;
     public event Action<EnemyCharacterController> OnDie;
 
     public void Initialize(EnemyWaveState enemyWaveState, PlayerCharacterController player, DamageNumbersUI damageNumbersUI)
@@ -108,6 +123,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     }
     public void ResetComponent()
     {
+        applyForceTime = 100;
         if (gameObject.activeInHierarchy)
         {
             StopAllCoroutines();
@@ -143,23 +159,36 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
             }
             return;
         }
+
+        if (ApplyForceUpdate())
+        {
+            return;
+        }
+        
+        var currentAnimatorStateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        
+        UpdateEnemyRotation(player.transform.position);
+        
         if (Vector3.Distance(transform.position, player.transform.position) > distanceToAttack)
         {
             animator.SetBool(Attack, false);
-            if (navMeshAgent)
+
+            if (!currentAnimatorStateInfo.IsName("Attacking") || !stopToAttack)
             {
-                navMeshAgent.SetDestination(player.transform.position);
-                navMeshAgent.stoppingDistance = distanceToAttack; 
+                if (navMeshAgent)
+                {
+                    navMeshAgent.SetDestination(player.transform.position);
+                    navMeshAgent.stoppingDistance = distanceToAttack; 
                 
-            }
-            else
-            {
-                UpdateEnemyMovement(player.transform.position);
+                }
+                else
+                {
+                    UpdateEnemyMovement(player.transform.position);
+                }
             }
         }
         else
         {
-            
             animator.SetBool(Attack, true);
         }
     }
@@ -174,13 +203,14 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     private void OnDeath()
     {
         collider.enabled = false;
+        GameplayManager.Instance.AddScore(_isGlitched ? EnemyScore * 2 : EnemyScore);
         StartCoroutine(DeathRoutine());
     }
 
     private IEnumerator DeathRoutine()
     {
         animator.SetTrigger(Death);
-        
+    
         float nextTime = Time.time + DeathAnimationTime;
         yield return new WaitUntil(() => Time.time > nextTime && !GameplayManager.Instance.IsPaused);
         
@@ -188,8 +218,10 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
 
         var dropManager = ItemDropManager.Instance;
-        float dropModifierForDroppedItems = 0.1f / dropManager.TotalDropCount;
-        if (Random.Range(0f, 1f) <= ChestDropChance + dropModifierForDroppedItems)
+        float earlyGameDropModifierHelp = dropManager.TotalDropCount < 6 ? 0.1f / (1 + dropManager.TotalDropCount) : 0;
+        float itemDropModifier = 0.5f + (ItemDropManager.ItemDropModifierRate /
+                                         (ItemDropManager.ItemDropModifierRate + dropManager.TotalDropCount));
+        if (Random.value <= (ChestDropChance + earlyGameDropModifierHelp) * itemDropModifier)
         {
             dropManager.IncrementDropCount();
             float chestRandomRotation = Random.Range(-35, 35);
@@ -201,7 +233,36 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         OnDie?.Invoke(this);
     }
-    
+
+    public void ApplyForce(Vector3 force)
+    {
+        if (IsApplyingForce)
+        {
+            return;
+        }
+        applyForceVector = force;
+        applyForceTime = 0;
+  
+    }
+
+    public bool ApplyForceUpdate()
+    {
+        if (stats.isDead || GameplayManager.Instance.IsPaused)
+        {
+            return false;
+        }
+        
+        if (applyForceTime < 0.5f)
+        {
+            characterController.UpdateMovementInstant(applyForceVector * Time.deltaTime);
+       
+            applyForceTime += Time.deltaTime;
+            
+            return true;
+        }
+        
+        return false;
+    }
     public void UpdateEnemyMovement(Vector3 targetPosition)
     {
         var direction = targetPosition - transform.position;
@@ -211,6 +272,14 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         var validatedDirection = GetValidatedDirection(direction);
         
         characterController.UpdateMovement(validatedDirection);
+        characterController.UpdateRotation();
+    }
+
+    public void UpdateEnemyRotation(Vector3 targetPosition)
+    {
+        var direction = targetPosition - transform.position;
+        direction.y = 0;
+        characterController.UpdateRotationDirectly(direction);
     }
 
     private Vector3 GetValidatedDirection(Vector3 direction)
@@ -228,19 +297,12 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
 
         return direction;
     }
-
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = Color.orange;
-        Gizmos.DrawSphere(transform.position + transform.forward, 1f);
-        Gizmos.DrawSphere(transform.position + transform.forward * 2, 1f);
-    }
-
+    
     public void OnAttack()
     {
         if (weaponData)
         {
-            var weapon = _isGlitched ? weaponData.weaponLevels[0] : glitchedWeaponData.weaponLevels[0];
+            var weapon = _isGlitched ? glitchedWeaponData.weaponLevels[0] : weaponData.weaponLevels[0];
             int projectileIntervalMs = 
                 Mathf.FloorToInt(ProjectileUtility.MultipleProjectileFireTotalTime / stats.CurrentAttackSpeed);
             projectileIntervalMs = Mathf.Min(
@@ -295,7 +357,9 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
     public void Spawn(Vector3 spawnPoint)
     {
         transform.position = spawnPoint;
-        if(Random.Range(240, 2400) < GameplayManager.Instance.GlitchScore)
+        float maxGlitchScoreThreshold = GameplayManager.Instance.GlitchedBossScoreThreshold;
+        float minGlitchScoreThreshold = (maxGlitchScoreThreshold + 1) / 10f;
+        if(Random.Range(minGlitchScoreThreshold, maxGlitchScoreThreshold) < GameplayManager.Instance.GlitchScore)
         {
             _isGlitched = true;
             meshRenderer.material = glitchedMaterial;
@@ -317,6 +381,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
+        
         gameObject.SetActive(true);
         collider.enabled = true;
     }

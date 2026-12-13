@@ -101,6 +101,7 @@ namespace Game.Scripts.GamePlay
 
         private async UniTaskVoid ProjectileAutoDestroyTask(float duration, CancellationToken token)
         {
+            Vector3 startPosition = transform.position;
             try
             {
                 if (duration <= 0)
@@ -115,9 +116,19 @@ namespace Game.Scripts.GamePlay
                         await UniTask.Yield();
                         continue;
                     }
+                    token.ThrowIfCancellationRequested();
+                    if (gameObject == null || Vector3.Distance(transform.position, startPosition) > 50f)
+                    {
+                        break;
+                    }
                     duration -= Time.unscaledDeltaTime;
                     await UniTask.Yield();
                     token.ThrowIfCancellationRequested();
+                }
+
+                if (gameObject == null)
+                {
+                    return;
                 }
                 if (_projectileData.triggerOnHitOnDurationEnd)
                 {
@@ -224,6 +235,17 @@ namespace Game.Scripts.GamePlay
                         }
                         break;
                     }
+                    case KnockBackProjectileEffectData knockBack:
+                        
+                        var enemyCharacterController = hitObject.GetComponent<EnemyCharacterController>();
+                        if (!enemyCharacterController || enemyCharacterController.isBossEnemy || enemyCharacterController.isGlitchedBossEnemy)
+                        {
+                            continue;
+                        }
+                        
+                        enemyCharacterController.ApplyForce(knockBack.force * (hitObject.transform.position - transform.position).normalized);
+                        
+                        break;
                     case SplitProjectileEffectData splitEffect:
                     {
                         var splitDirection = -_trajectory.normalized.ToXZPlane();

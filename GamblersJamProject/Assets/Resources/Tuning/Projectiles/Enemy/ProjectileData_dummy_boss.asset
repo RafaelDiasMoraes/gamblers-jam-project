@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
   speed: 5
   pierceValue: -1
-  duration: 1.5
+  duration: 2.5
   triggerOnHitOnDurationEnd: 0
   projectileEffects:
   - {fileID: 11400000, guid: 7e8f3d8c9080da34a8ee9ec3629795cc, type: 2}
   projectilePrefab: {fileID: 5068578601674384943, guid: 24b11caec37d72540b79398c75067652, type: 3}
   onHitVfxPrefab: {fileID: 4021103657954561961, guid: 5c755f9bc5253ea418e919994537dcc7, type: 3}
-  onHitSfx: {fileID: 0}
+  onHitSfx: {fileID: 8300000, guid: 058e384ea2a123a41964576e83fed3c5, type: 3}

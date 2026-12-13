@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70be898a90c44d40a955b8f5d5a6d7a3, type: 3}
+  m_Name: GameWavesData_crab
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Enemies.GameWavesData
+  waves:
+  - {fileID: 11400000, guid: 88cb1b4302b9dac458fc2f16e5095738, type: 2}
+  - {fileID: 11400000, guid: 1c8871573a1770044a6c4c9bf64d5e68, type: 2}
+  - {fileID: 11400000, guid: 450bd525c33756249a3bb423fd734e4a, type: 2}
+  - {fileID: 11400000, guid: 431432dbfa92a0348b7c7d39eaefdb2e, type: 2}
+  - {fileID: 11400000, guid: eb1fedd35742df8479f55de6e214a05e, type: 2}
+  - {fileID: 11400000, guid: 8cea3423a132bae4c96b6ad5c924c48e, type: 2}
+  - {fileID: 11400000, guid: abe8bd0d3038f4c4ca95c69223cbc96b, type: 2}
+  - {fileID: 11400000, guid: b771d77f4e11b1f4e8f30c0596c63bca, type: 2}
+  - {fileID: 11400000, guid: 85a4397950c743a44ae0109c0599bd6c, type: 2}
+  - {fileID: 11400000, guid: e679ba7cf5f2ae149a5e38c626d70425, type: 2}
+  - {fileID: 11400000, guid: 01ad9fb47c1b4c1499327b6e2318bc9c, type: 2}
+  - {fileID: 11400000, guid: b5359a373d3015844b31a30245418426, type: 2}
+  - {fileID: 11400000, guid: 5102e1044a35553449f1adacbcfedfb9, type: 2}
+  - {fileID: 11400000, guid: 8ac8bf40012737f4daa7dbb9c8567f1e, type: 2}
+  - {fileID: 11400000, guid: a6041f3ed60672245a30eefd074c957f, type: 2}
+  - {fileID: 11400000, guid: b87750df905a24e4f9e997529cde6ee7, type: 2}
+  - {fileID: 11400000, guid: afb773b16f5a4b042a3877d1d669399b, type: 2}
+  - {fileID: 11400000, guid: 491ceeb279f31e1418c4dbc0c4127710, type: 2}
+  - {fileID: 11400000, guid: b82c479b3b5f1404f8c83c37fe32a382, type: 2}
+  - {fileID: 11400000, guid: 166863d2037e91c44875108a00f66d00, type: 2}
+  - {fileID: 11400000, guid: 2c463e646bd5f8540b962133b05e2506, type: 2}
+  - {fileID: 11400000, guid: 59846557b703a714db29bbadfd23521c, type: 2}
+  - {fileID: 11400000, guid: abe1655c1439c1b4e9eac38bf5f2f5d8, type: 2}

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Game.Scripts.GamePlay.Damage;
@@ -40,6 +41,18 @@ public class CharacterStats : MonoBehaviour
    public float CurrentPercentCritChance { get; private set; }
    public float CurrentCritDamageMultiplier { get; private set; }
    public float CurrentAttackSpeed {get; private set; }
+
+   public bool IsInvulnerable
+   {
+      get
+      {
+         return _invulnerabilityTime <= _invulnerabilityDuration;
+      }
+   }
+
+   private float _invulnerabilityTime;
+   
+   private float _invulnerabilityDuration;
    
    private StatModifierManager _statModifierManager;
    private IDamageCalculator _damageCalculator;
@@ -52,10 +65,12 @@ public class CharacterStats : MonoBehaviour
 
    public bool isDead;
 
-   public void Initialize(bool glitchedStats)
+   public void Initialize(bool glitchedStats, float invulnerabilityDuration = 0)
    {
       _glitchedStats = glitchedStats;
-
+      _invulnerabilityDuration = invulnerabilityDuration;
+      isDead = false;
+      
       UpdateHealthChangeEvent();
 
       _cancellationTokenSource.Cancel();
@@ -67,7 +82,12 @@ public class CharacterStats : MonoBehaviour
       
       Reset();
    }
-   
+
+   private void Update()
+   {
+      _invulnerabilityTime += Time.deltaTime;
+   }
+
    public void Reset()
    {
       _statModifierManager = new StatModifierManager();
@@ -80,6 +100,9 @@ public class CharacterStats : MonoBehaviour
          _statModifierManager.AddStat(StatsType.AttackSpeed, 0.5f, ModifierType.BasePercent);
          _statModifierManager.AddStat(StatsType.PercentDamage, 1f, ModifierType.BasePercent);
       }
+      
+      _invulnerabilityTime = 0;
+      
       isDead = false;
       DamageTaken = 0;
       _currentMaxHealthWithModifiers = baseHealth;
@@ -106,7 +129,7 @@ public class CharacterStats : MonoBehaviour
       _cancellationTokenSource?.Cancel();
       _cancellationTokenSource = null;
    }
-
+   
    private void HandleOnStatModified(StatsType statusType)
    {
       switch (statusType)
@@ -165,7 +188,7 @@ public class CharacterStats : MonoBehaviour
          
       }
    }
-
+   
    public DamageResult CalculateDamage(float weaponDamage)
    {
       return _damageCalculator.Calculate(weaponDamage, CurrentPercentDamageModifier, CurrentPercentCritChance,
@@ -174,10 +197,12 @@ public class CharacterStats : MonoBehaviour
 
    public void TakeDamage(DamageResult damageResult)
    {
-      if (isDead)
+      if (isDead || IsInvulnerable)
       {
          return;
       }
+
+      _invulnerabilityTime = 0;
       
       DamageTaken += damageResult.TotalDamage;
       OnDamageTaken?.Invoke(damageResult);
@@ -216,7 +241,13 @@ public class CharacterStats : MonoBehaviour
          {
             continue;
          }
-         OnHeal(CurrentHealthRegen * Time.deltaTime);
+         float healthRegen = CurrentHealthRegen;
+         int cpuClockValue = GameTaskManager.Instance.CurrentCPUClockValue;
+         if (cpuClockValue > 5)
+         {
+            healthRegen *= GameTaskManager.Instance.CurrentCpuSpeedCoefficient;
+         }
+         OnHeal(healthRegen * Time.deltaTime);
       }
    }
 

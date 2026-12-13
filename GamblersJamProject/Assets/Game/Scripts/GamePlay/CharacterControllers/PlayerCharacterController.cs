@@ -50,6 +50,8 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
     [SerializeField] private ParticleSystem hitParticle;
     
+    [SerializeField] private float InvincibilityDuration = 0.5f;
+    
     private CancellationTokenSource  _projectileCancelationToken = new CancellationTokenSource();
     private CancellationTokenSource _starterItemCancellationToken = new CancellationTokenSource();
     public CharacterStats CharacterStats => stats;
@@ -70,13 +72,13 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         stats.OnDamageTaken += OnDamageTaken;
         animatorEvents.OnAttack += OnAttack;
         
-      
+#if UNITY_EDITOR
         //test events
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
+#endif
         GameplayManager.Instance.GameStarted += HandleOnGameStart;
-        
         ResetComponent();
         animator.SetBool(CastSpell, false);
     }
@@ -86,7 +88,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         _projectileCancelationToken?.Cancel();
         
         _projectileCancelationToken = new CancellationTokenSource();
-        stats.Initialize(false);
+        stats.Initialize(false, InvincibilityDuration);
         characterController.SetMaxSpeed(stats.CurrentMaxSpeed);
         
         inventory.Initialize(this);
@@ -132,9 +134,11 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
         if (CustomPlayerInputManager.Instance.PlayerInputActions != null)
         {
+#if UNITY_EDITOR
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed -= TestIncreaseMaxHealth;
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed -= TestDecreaseMaxHealth;
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed -= HandleTestDrop;
+#endif
         }
         GameplayManager.Instance.GameStarted -= HandleOnGameStart;
         
@@ -197,14 +201,10 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         {
             animator.enabled = true;
         }
-        
-        
-        
         characterController.UpdateMovement(new Vector3(direction.x, 0, direction.y));
+        characterController.UpdateRotation();
         
         animator.SetBool(Run, direction.magnitude > 0);
-        
-        
     }
 
     private void OnAttack()
@@ -314,7 +314,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         Sprite iconSprite = await SpriteProvider.Instance.RequestSprite(baseItemData.itemPath);
         sourceList.Add(new DropItem(baseItemData.itemName, iconSprite, -1, description));
     }
-    
+    #if UNITY_EDITOR
     private void TestDecreaseMaxHealth(InputAction.CallbackContext callbackContext)
     {
         if (stats == null)
@@ -340,5 +340,6 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         ItemDropManager.Instance.RequestDrop();
         ItemDropManager.Instance.RequestDrop();
     }
+    #endif
     
 }

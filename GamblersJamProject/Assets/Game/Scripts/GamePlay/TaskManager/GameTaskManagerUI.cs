@@ -2,6 +2,7 @@
 using System.Collections;
 using Game.Scripts.GamePlay.TaskManager.Components;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Scripts.GamePlay.TaskManager
 {
@@ -10,7 +11,13 @@ namespace Game.Scripts.GamePlay.TaskManager
         [SerializeField] private Canvas canvas;
         [SerializeField] private DialComponent cpuDial;
         [SerializeField] private DialComponent memoryDial;
-        
+        [SerializeField] private Button closeButton;
+
+
+        private void Awake()
+        {
+            closeButton.onClick.AddListener(() => StartCoroutine(Close()));
+        }
 
         public override IEnumerator Open()
         {

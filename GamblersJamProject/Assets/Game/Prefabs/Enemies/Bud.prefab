@@ -91,6 +91,7 @@ MonoBehaviour:
   isBossEnemy: 0
   isGlitchedBossEnemy: 0
   Damage: 5
+  EnemyScore: 5
   weaponData: {fileID: 0}
   attackOriginPoint: {fileID: 7568303294108553726}
   distanceToAttack: 2
@@ -100,6 +101,7 @@ MonoBehaviour:
   DeathAnimationTime: 2
   glitchedMaterial: {fileID: 2100000, guid: cffcb62d78799494988a06eca5923cac, type: 2}
   glitchedWeaponData: {fileID: 0}
+  stopToAttack: 1
 --- !u!114 &-897403774770102237
 MonoBehaviour:
   m_ObjectHideFlags: 0

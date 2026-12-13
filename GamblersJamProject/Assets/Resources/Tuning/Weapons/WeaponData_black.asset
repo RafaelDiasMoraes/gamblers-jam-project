@@ -12,14 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
   m_Name: WeaponData_black
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
-  itemName: Black Hole
-  itemPath: InventoryIcons/weapon_axe_2
-  isDroppable: 0
+  itemName: "D\u0337\u0300\u0355e\u0335\u031A\u0347v\u0338\u0350\u034D \u0338\u0304\u0324W\u0335\u0341\u0356e\u0336\u0308\u0328a\u0334\u0352\u0325p\u0338\u0309\u0328o\u0336\u0301\u0330n\u0335\u0351\u031E"
+  itemPath: InventoryIcons/weapon_black
+  isDroppable: 1
+  isGlitchItem: 1
   weaponLevels:
-  - {fileID: 11400000, guid: 0dbe5677852dbb94cbcbe7691a8c1623, type: 2}
-  - {fileID: 11400000, guid: 9550f290f48be2047b295cf6a0e58406, type: 2}
-  - {fileID: 11400000, guid: f9857c6970754254ebb6757b755849a0, type: 2}
-  - {fileID: 11400000, guid: a0fb505db861a0d4387998af7a77f572, type: 2}
-  - {fileID: 11400000, guid: 49905296af2fc9b4dba682d3a6ee8304, type: 2}
-  - {fileID: 11400000, guid: dd98e3fd0e44d3740a4e95d455cf25f4, type: 2}
+  - {fileID: 11400000, guid: 83823e6240083834ea93e1ae1e9f14b9, type: 2}
   onTriggerSfx: {fileID: 8300000, guid: 058e384ea2a123a41964576e83fed3c5, type: 3}

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
   m_Name: WeaponData_yellow
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
-  itemName: Shotgun
-  itemPath: InventoryIcons/weapon_axe_2
+  itemName: Fishgun
+  itemPath: InventoryIcons/weapon_yellow
   isDroppable: 1
   weaponLevels:
   - {fileID: 11400000, guid: 37e9a638acfea0c42b9cfafa87a0be37, type: 2}
