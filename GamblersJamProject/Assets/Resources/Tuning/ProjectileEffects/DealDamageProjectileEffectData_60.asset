@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b1376dfd6c843d7838492ead1cc6c66, type: 3}
   m_Name: DealDamageProjectileEffectData_60
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.DealDamageProjectileEffectData
-  damage: 40
+  damage: 60

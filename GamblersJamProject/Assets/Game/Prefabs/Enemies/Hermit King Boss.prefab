@@ -182,7 +182,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseHealth
-      value: 10000
+      value: 100000
       objectReference: {fileID: 0}
     - target: {fileID: 3807494901939372637, guid: e7039b5430ad42a4693eedff03001d29, type: 3}
       propertyPath: baseAttackSpeed

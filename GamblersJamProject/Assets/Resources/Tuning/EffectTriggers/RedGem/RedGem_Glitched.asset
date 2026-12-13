@@ -17,13 +17,13 @@ MonoBehaviour:
   effects:
   - effect: {fileID: 11400000, guid: 3f6f25490ef82504bbfeed125e3e827d, type: 2}
     modifierType: 0
-    effectParam: 254.65
+    effectParam: 314.15
     durationInSeconds: 0
   - effect: {fileID: 11400000, guid: b98bf94e421e2124fa12dc321f234d84, type: 2}
     modifierType: 0
-    effectParam: 2.02
+    effectParam: 3.14
     durationInSeconds: 0
   - effect: {fileID: 11400000, guid: 3f6f25490ef82504bbfeed125e3e827d, type: 2}
     modifierType: 2
-    effectParam: 0.39
+    effectParam: 0.314
     durationInSeconds: 0
