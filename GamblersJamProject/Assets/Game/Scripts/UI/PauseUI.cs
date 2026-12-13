@@ -21,7 +21,7 @@ public class PauseUI : MonoBaseUI
         for (int i = 0; i < AchievementsManager.Instance.achievementsDefinitions.Length; i++)
         {
             var achievement = AchievementsManager.Instance.achievementsDefinitions[i];
-            if (!AchievementsManager.Instance.IsAchievementVisible(achievement))
+            if (!achievement.IsVisible)
             {
                 continue;
             }

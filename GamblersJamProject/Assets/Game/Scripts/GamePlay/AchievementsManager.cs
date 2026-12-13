@@ -18,6 +18,12 @@ public class AchievementsDefinition
         get => PlayerPrefs.GetInt(AchievementName) != 0;
         set => PlayerPrefs.SetInt(AchievementName, value ? 1 : 0);
     }
+    
+    public bool IsVisible
+    {
+        get => PlayerPrefs.GetInt(AchievementName + "Visible") != 0;
+        set => PlayerPrefs.SetInt(AchievementName + "Visible", value ? 1 : 0);
+    }
 }
 
 [Serializable]
@@ -75,6 +81,8 @@ public class AchievementsManager : MonoBehaviour, IResetComponent
     private void Start()
     {
         GameplayManager.Instance.OnEnemyDied += OnEnemyDiedEvent;
+        ResetComponent();
+        VerifyAchievements();
     }
 
     private void OnEnemyDiedEvent(EnemyCharacterController enemyCharacterController)
@@ -113,12 +121,17 @@ public class AchievementsManager : MonoBehaviour, IResetComponent
             {
                 achievementsDefinitions[i].IsCompleted = true;
             }
+
+            if (VerifyAchievementVisible(achievementsDefinitions[i]))
+            {
+                achievementsDefinitions[i].IsVisible = true;
+            }
         }
     }
 
-    public bool IsAchievementVisible(AchievementsDefinition achievement)
+    bool VerifyAchievementVisible(AchievementsDefinition achievement)
     {
-        return achievement.VisibilityRule is null || VerifyRules(achievement.VisibilityRule);
+        return VerifyRules(achievement.VisibilityRule);
     }
 
     bool VerifyAchievement(AchievementsDefinition achievementsDefinition)
