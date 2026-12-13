@@ -15,6 +15,7 @@ using Game.Scripts.GamePlay.Stats;
 using Game.Scripts.GamePlay.TaskManager;
 using Game.Scripts.GamePlay.Weapons;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Game.Scripts.GamePlay.Drop
 {
@@ -37,6 +38,9 @@ namespace Game.Scripts.GamePlay.Drop
         public static ItemDropManager Instance;
         private PlayerInputActions _playerInputActions;
         private HashSet<GameObject> _chestGameObjects = new ();
+
+        private const float WeaponGlitchLevelDropChanceModifier = 0.1f;
+        private const float ItemsGlitchLevelDropChanceModifier = 0.2f;
         
         public int TotalDropCount { get; private set; }
 
@@ -146,9 +150,11 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && weaponData.weaponLevels.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
+                        switch (isNextGlitchedMaxLevel)
                         {
-                            continue;
+                            case true when !isGlitchedChest:
+                            case true when Random.value > WeaponGlitchLevelDropChanceModifier:
+                                continue;
                         }
                         WeaponLevelData currentWeaponLevelData = isNewItem ? null : weaponData.weaponLevels[level]; 
                         WeaponLevelData nextItemWeaponLevelData = weaponData.weaponLevels.Length <= level + 1 ? null 
@@ -180,9 +186,11 @@ namespace Game.Scripts.GamePlay.Drop
                         int level = isNewItem ? -1 : itemInInventory.CurrentLevel;
                         bool isNextMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 2 == level + 1;
                         bool isNextGlitchedMaxLevel = !isNewItem && passiveItemData.effectTriggersPerLevel.Length - 1 == level + 1;
-                        if (isNextGlitchedMaxLevel && !isGlitchedChest)
+                        switch (isNextGlitchedMaxLevel)
                         {
-                            continue;
+                            case true when !isGlitchedChest:
+                            case true when Random.value > ItemsGlitchLevelDropChanceModifier:
+                                continue;
                         }
                         PassiveItemEffectTriggerData currentPassiveItemTriggerData = isNewItem ? null : passiveItemData.effectTriggersPerLevel[level]; 
                         PassiveItemEffectTriggerData nextPassiveItemTriggerData = passiveItemData.effectTriggersPerLevel.Length <= level + 1 ? null 

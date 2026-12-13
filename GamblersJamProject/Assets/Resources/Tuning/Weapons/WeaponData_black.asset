@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 788b51ddbe284d5487af7bd0780d2784, type: 3}
   m_Name: WeaponData_black
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Weapons.WeaponData
-  itemName: "N\u0337\u033E\u0317u\u0336\u0341\u0348l\u0338\u0343\u032Dl\u0335\u030B\u0353"
+  itemName: "D\u0337\u0300\u0355e\u0335\u031A\u0347v\u0338\u0350\u034D \u0338\u0304\u0324W\u0335\u0341\u0356e\u0336\u0308\u0328a\u0334\u0352\u0325p\u0338\u0309\u0328o\u0336\u0301\u0330n\u0335\u0351\u031E"
   itemPath: InventoryIcons/weapon_black
   isDroppable: 1
   isGlitchItem: 1

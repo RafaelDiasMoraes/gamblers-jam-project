@@ -57,7 +57,8 @@ namespace Game.Scripts.GamePlay.Drop.DescriptionGenerator
 
         private static bool IsPercentageValue(StatsType statsType)
         {
-            return statsType == StatsType.PercentDamage || statsType == StatsType.CriticalChance || statsType == StatsType.AttackSpeed;
+            return statsType is StatsType.PercentDamage or StatsType.CriticalChance or StatsType.CriticalDamage
+                or StatsType.AttackSpeed;
         }
 
         public static string GetComparePassiveItemEffectData(PassiveItemEffectDataValues data1,
