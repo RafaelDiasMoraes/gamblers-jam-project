@@ -1,6 +1,7 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Game.Scripts.Core;
 using TMPro;
 using UnityEngine;
 
@@ -39,6 +40,7 @@ public class EndGameUI : MonoBaseUI
         personalScoreRecordIcon.SetActive(false);
         _personalRecordCts?.Cancel();
         _personalRecordCts = new CancellationTokenSource();
+        SoundManager.Instance.PlayEndGameSound();
     }
 
     public void SetText(string text)
