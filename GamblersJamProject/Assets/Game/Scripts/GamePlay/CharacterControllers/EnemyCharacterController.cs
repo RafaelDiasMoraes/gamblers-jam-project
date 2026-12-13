@@ -365,6 +365,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         }
         OnSpeedChange(GameTaskManager.Instance.CurrentCPUClockValue);
         OnAttackSpeedChange(stats.CurrentMaxSpeed);
+        
         gameObject.SetActive(true);
         collider.enabled = true;
     }
