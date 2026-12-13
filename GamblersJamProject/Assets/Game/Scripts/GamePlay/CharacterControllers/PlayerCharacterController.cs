@@ -72,12 +72,13 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         stats.OnDamageTaken += OnDamageTaken;
         animatorEvents.OnAttack += OnAttack;
         
-      
+#if UNITY_EDITOR
         //test events
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed += TestIncreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed += TestDecreaseMaxHealth;
         CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed += HandleTestDrop;
         GameplayManager.Instance.GameStarted += HandleOnGameStart;
+#endif
         
         ResetComponent();
         animator.SetBool(CastSpell, false);
@@ -134,9 +135,11 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
 
         if (CustomPlayerInputManager.Instance.PlayerInputActions != null)
         {
+#if UNITY_EDITOR
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestIncreaseMaxHealth.performed -= TestIncreaseMaxHealth;
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDecreaseMaxHealth.performed -= TestDecreaseMaxHealth;
             CustomPlayerInputManager.Instance.PlayerInputActions.Test.TestDrop.performed -= HandleTestDrop;
+#endif
         }
         GameplayManager.Instance.GameStarted -= HandleOnGameStart;
         
@@ -312,7 +315,7 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         Sprite iconSprite = await SpriteProvider.Instance.RequestSprite(baseItemData.itemPath);
         sourceList.Add(new DropItem(baseItemData.itemName, iconSprite, -1, description));
     }
-    
+    #if UNITY_EDITOR
     private void TestDecreaseMaxHealth(InputAction.CallbackContext callbackContext)
     {
         if (stats == null)
@@ -338,5 +341,6 @@ public class PlayerCharacterController : MonoBehaviour, IResetComponent
         ItemDropManager.Instance.RequestDrop();
         ItemDropManager.Instance.RequestDrop();
     }
+    #endif
     
 }
