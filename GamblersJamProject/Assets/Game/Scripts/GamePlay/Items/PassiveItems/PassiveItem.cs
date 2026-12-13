@@ -46,5 +46,10 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems
         {
             EffectTriggers[CurrentLevel].ApplyEffects(playerCharacterController);
         }
+
+        public void RemoveEffects(PlayerCharacterController playerCharacterController)
+        {
+            EffectTriggers[CurrentLevel].RemoveEffects(playerCharacterController);
+        }
     }
 }

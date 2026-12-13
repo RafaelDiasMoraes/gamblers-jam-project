@@ -208,12 +208,16 @@ namespace Game.Scripts.GamePlay.Drop
 
             int max = memoryClockMap.ClockIntMap[GameTaskManager.Instance.CurrentMemoryClockValue];
             List<DropItem> resultDropItems = new ();
+            if (isGlitchedChest)
+            {
+                tempDropItems.AddRange(CreateGlitchedItems(max));
+            }
             int count = Mathf.Min(max, tempDropItems.Count);
             for (int i = 0; i < count; i++)
             {
                 int randomIndex = UnityEngine.Random.Range(0, tempDropItems.Count);
                 DropItem selectedDropItem = tempDropItems[randomIndex];
-                selectedDropItem.SetGlitched(i == 3);
+                selectedDropItem.SetGlitched(selectedDropItem.IsGlitched || i == 3);
                 resultDropItems.Add(selectedDropItem);
                 tempDropItems.RemoveAt(randomIndex);
             }

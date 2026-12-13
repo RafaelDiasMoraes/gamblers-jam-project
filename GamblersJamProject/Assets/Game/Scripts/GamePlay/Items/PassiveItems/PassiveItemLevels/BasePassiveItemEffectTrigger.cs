@@ -35,7 +35,7 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels
                 return;
             }
             long[] oldEffectsIds = oldEffect.EffectsIDs;
-            int maxOld = Math.Max(oldEffectsIds.Length, EffectsIDs.Length);
+            int maxOld = Math.Min(oldEffectsIds.Length, EffectsIDs.Length);
             for (int i = 0; i < maxOld; i++)
             {
                 EffectsIDs[i] = oldEffectsIds[i];

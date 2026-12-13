@@ -25,5 +25,5 @@ MonoBehaviour:
     durationInSeconds: 0
   - effect: {fileID: 11400000, guid: 325509f1a434f834e952a53d196d38ac, type: 2}
     modifierType: 0
-    effectParam: 0.3
+    effectParam: 0.5
     durationInSeconds: 0
