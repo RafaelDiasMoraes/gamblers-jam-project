@@ -21,7 +21,7 @@ MonoBehaviour:
     durationInSeconds: 0
   - effect: {fileID: 11400000, guid: 3f6f25490ef82504bbfeed125e3e827d, type: 2}
     modifierType: 0
-    effectParam: 50
+    effectParam: 20
     durationInSeconds: 0
   - effect: {fileID: 11400000, guid: 9c8c8600aa0341b478af15c98c67b5b2, type: 2}
     modifierType: 0

@@ -17,5 +17,5 @@ MonoBehaviour:
   effects:
   - effect: {fileID: 11400000, guid: 3f6f25490ef82504bbfeed125e3e827d, type: 2}
     modifierType: 1
-    effectParam: 90
+    effectParam: 60
     durationInSeconds: 0
