@@ -26,9 +26,11 @@ namespace Game.Scripts.UI
     [SerializeField] private TextMeshProUGUI gameTimerText;
     [SerializeField] private TextMeshProUGUI glitchedGameTimerText;
     [SerializeField] private TextMeshProUGUI gameScoreText;
-    [SerializeField] private TextMeshProUGUI glitchedGameScoreText;
+    [SerializeField] private Material glitchedTextMaterialSource;
     
     private int _currentFakeFps = 60;
+    private Material _originalTextMaterial, _glitchedTextMaterial;
+    private bool _isGlitched;
 
     private static readonly Dictionary<int, int> FakeFpsValues = new()
     {
@@ -45,6 +47,12 @@ namespace Game.Scripts.UI
       { 10, 654 },
       { 11, 1111 },
     };
+
+    private void Awake()
+    {
+      _originalTextMaterial = gameScoreText.fontMaterial;
+      _glitchedTextMaterial = new Material(glitchedTextMaterialSource);
+    }
 
     private void Update()
     {
@@ -80,12 +88,16 @@ namespace Game.Scripts.UI
 
       float score = GameplayManager.Instance.Score;
       float glitchScore = GameplayManager.Instance.GlitchScore;
-      bool showGlitchedScore = glitchScore > GameplayManager.Instance.GlitchedBossScoreThreshold ||
-        (Random.value < (glitchScore / GameplayManager.Instance.GlitchedBossScoreThreshold) - 0.5f);
-      gameScoreText.text = score.ToString("0");
-      gameScoreText.gameObject.SetActive(!showGlitchedScore);
-      glitchedGameScoreText.text = score.ToString("0");
-      glitchedGameScoreText.gameObject.SetActive(showGlitchedScore);
+      if (_isGlitched && glitchScore < GameplayManager.Instance.GlitchedBossScoreThreshold)
+      {
+        gameScoreText.fontMaterial = _originalTextMaterial;
+        _isGlitched = false;
+      }else if (!_isGlitched && glitchScore > GameplayManager.Instance.GlitchedBossScoreThreshold)
+      {
+        gameScoreText.fontMaterial = _glitchedTextMaterial;
+        _isGlitched = true;
+      }
+      gameScoreText.text = $"Score: {score:0}";
     }
 
     private int GetFakeFps(int cpuValue)

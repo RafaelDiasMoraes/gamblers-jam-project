@@ -361,15 +361,22 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         transform.position = spawnPoint;
         float maxGlitchScoreThreshold = GameplayManager.Instance.GlitchedBossScoreThreshold;
         float minGlitchScoreThreshold = (maxGlitchScoreThreshold + 1) / 10f;
-        if(Random.Range(minGlitchScoreThreshold, maxGlitchScoreThreshold) < GameplayManager.Instance.GlitchScore)
+        if (isBossEnemy || isGlitchedBossEnemy)
         {
-            _isGlitched = true;
-            meshRenderer.material = glitchedMaterial;
+            _isGlitched = false;
         }
         else
         {
-            _isGlitched = false;
-            meshRenderer.material = _originalMaterial;
+            if(Random.Range(minGlitchScoreThreshold, maxGlitchScoreThreshold) < GameplayManager.Instance.GlitchScore)
+            {
+                _isGlitched = true;
+                meshRenderer.material = glitchedMaterial;
+            }
+            else
+            {
+                _isGlitched = false;
+                meshRenderer.material = _originalMaterial;
+            }
         }
         
         stats.Initialize(_isGlitched);
