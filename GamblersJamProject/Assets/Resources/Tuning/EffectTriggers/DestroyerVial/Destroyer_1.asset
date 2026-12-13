@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevelData
   triggerType: 3
   triggerParams:
-  - 0.2
+  - 0.5
   - 2
   effects:
   - effect: {fileID: 11400000, guid: a47708d58e377a948986f02752beed24, type: 2}
