@@ -170,7 +170,7 @@ namespace Game.Scripts.GamePlay.Stats
                 float timeNow = GameplayManager.Instance.TotalGameTime;
                 foreach (KeyValuePair<StatsType, List<StatModifier>> keyValuePair in _statsModifiers)
                 {
-                    List<int> toRemove = new ();
+                    HashSet<int> toRemove = new ();
                     for (int index = 0; index < keyValuePair.Value.Count; index++)
                     {
                         StatModifier statModifier = keyValuePair.Value[index];
@@ -180,9 +180,12 @@ namespace Game.Scripts.GamePlay.Stats
                         }
                     }
 
-                    foreach (int statModifierIndex in toRemove)
+                    for (int i = _statsModifiers[keyValuePair.Key].Count - 1; i >= 0; i--)
                     {
-                        _statsModifiers[keyValuePair.Key].RemoveAt(statModifierIndex);
+                        if (toRemove.Contains(i))
+                        {
+                            _statsModifiers[keyValuePair.Key].RemoveAt(i);
+                        }
                     }
                 }
             }
