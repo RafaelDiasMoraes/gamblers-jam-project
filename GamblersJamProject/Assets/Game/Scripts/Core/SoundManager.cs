@@ -160,6 +160,16 @@ namespace Game.Scripts.Core
 
         private async UniTaskVoid DestroySoundGameObject(AudioSource audioSource)
         {
+            if (!audioSource)
+            {
+                return;
+            }
+
+            if (!audioSource.clip)
+            {
+                return;
+            }
+            
             await UniTask.WaitForSeconds(audioSource.clip.length);
             if (audioSource.gameObject && !audioSource.gameObject.IsDestroying())
             {
