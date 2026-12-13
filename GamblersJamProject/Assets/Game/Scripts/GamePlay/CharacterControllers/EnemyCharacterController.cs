@@ -208,7 +208,7 @@ public class EnemyCharacterController : MonoBehaviour, IResetComponent
         EnemiesManager.Instance.DisableEnemy(_enemyWaveState, this);
 
         var dropManager = ItemDropManager.Instance;
-        float dropModifierForDroppedItems = 0.1f / dropManager.TotalDropCount;
+        float dropModifierForDroppedItems = 0.2f / dropManager.TotalDropCount;
         if (Random.Range(0f, 1f) <= ChestDropChance + dropModifierForDroppedItems)
         {
             dropManager.IncrementDropCount();
