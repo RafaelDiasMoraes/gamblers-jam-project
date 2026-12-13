@@ -18660,6 +18660,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8826354705480527198, guid: 11a8891e8a0172a42859fb2c9cb4aae8, type: 3}
   m_PrefabInstance: {fileID: 1505916968}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &129365481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 129365482}
+  m_Layer: 0
+  m_Name: EnemySpawnRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &129365482
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 129365481}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 142.52722, y: 37.82247, z: 235.64404}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &129901049
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -186374,6 +186405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemiesManager
   spawnAreaCollider: {fileID: 903406403}
+  enemiesParent: {fileID: 129365482}
   damageNumbersUI: {fileID: 1965337674}
   gameWavesPool:
   - {fileID: 11400000, guid: 34a4aa64f1414fa4da896630ea29a639, type: 2}
@@ -294440,3 +294472,4 @@ SceneRoots:
   - {fileID: 43770413}
   - {fileID: 1859428763}
   - {fileID: 903406404}
+  - {fileID: 129365482}
