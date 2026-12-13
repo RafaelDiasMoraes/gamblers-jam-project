@@ -7,5 +7,6 @@ namespace Game.Scripts.GamePlay.Items
         public string itemName;
         public string itemPath;
         public bool isDroppable;
+        public bool isGlitchItem;
     }
 }

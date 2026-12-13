@@ -126,6 +126,10 @@ namespace Game.Scripts.GamePlay.Drop
                 {
                     continue;
                 }
+                if (droppableItem.isGlitchItem && !isGlitchedChest)
+                {
+                    continue;
+                }
                 Sprite dropItemSprite = await SpriteProvider.Instance.RequestSprite(droppableItem.itemPath, token);
                 if (token.IsCancellationRequested)
                 {
@@ -154,7 +158,7 @@ namespace Game.Scripts.GamePlay.Drop
                             WeaponDescriptionGeneratorUtils.GetWeaponLevelDataDescription(currentWeaponLevelData, nextItemWeaponLevelData);
                         DropItem dropItem = new (droppableItem.itemName, dropItemSprite, level, dropDescription,
                             isNextMaxLevel);
-                        dropItem.SetGlitched(isNextGlitchedMaxLevel);
+                        dropItem.SetGlitched(isNextGlitchedMaxLevel || weaponData.isGlitchItem);
                         if (maxWeaponEquipped)
                         {
                             if (!isNewItem && nextItemWeaponLevelData != null)
