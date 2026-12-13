@@ -41,6 +41,8 @@ namespace Game.Scripts.GamePlay.Drop
 
         private const float WeaponGlitchLevelDropChanceModifier = 0.1f;
         private const float ItemsGlitchLevelDropChanceModifier = 0.2f;
+
+        public static float ItemDropModifierRate = 24f;
         
         public int TotalDropCount { get; private set; }
 
