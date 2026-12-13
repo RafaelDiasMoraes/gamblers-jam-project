@@ -114,10 +114,6 @@ namespace Game.Scripts.GamePlay.Inventory
             PassiveItem newPassiveItem = new (passiveItem, _playerCharacterController);
             _passiveItems.Add(passiveItem.itemName, newPassiveItem);
             PassiveItems = _passiveItems.Values;
-            if (expr)
-            {
-                
-            }
             newPassiveItem.ApplyEffects(_playerCharacterController);
             
             UpdateUI();
