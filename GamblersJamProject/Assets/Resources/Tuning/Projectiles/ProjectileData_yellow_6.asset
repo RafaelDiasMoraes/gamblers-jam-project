@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ProjectileData_yellow_6
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.ProjectileData
   speed: 20
-  pierceValue: 1
+  pierceValue: 0
   duration: 3
   triggerOnHitOnDurationEnd: 0
   projectileEffects:

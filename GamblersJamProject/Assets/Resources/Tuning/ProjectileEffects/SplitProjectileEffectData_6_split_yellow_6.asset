@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d12c7ab34d44a19893e624dc9673a4, type: 3}
-  m_Name: SplitProjectileEffectData_12_split_yellow_6
+  m_Name: SplitProjectileEffectData_6_split_yellow_6
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Projectile.SplitProjectileEffectData
-  quantity: 12
+  quantity: 6
   splitProjectile: {fileID: 11400000, guid: 99b4165e1d5290b41ad071c20ca91834, type: 2}
