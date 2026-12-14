@@ -55,6 +55,13 @@ namespace Game.Scripts.GamePlay.Inventory
         {
             _weapons.Clear();
             Weapons = _weapons.Values;
+            foreach (IItem item in _passiveItems.Values)
+            {
+                if (item is PassiveItem passiveItem)
+                {
+                    passiveItem.RemoveEffects(_playerCharacterController);
+                }
+            }  
             _passiveItems.Clear();
             PassiveItems = _passiveItems.Values;
             UpdateUI();
@@ -130,7 +137,7 @@ namespace Game.Scripts.GamePlay.Inventory
 
             if (_maxItemCount < value && _passiveItems.Count > _maxItemCount)
             {
-                int toEnableMax = Mathf.Min(_maxItemCount, _passiveItems.Count);
+                int toEnableMax = Mathf.Min(value, _passiveItems.Count);
                 for (int i = _maxItemCount; i < toEnableMax; i++)
                 {
                     if (_passiveItems.ElementAt(i).Value is PassiveItem passiveItem)

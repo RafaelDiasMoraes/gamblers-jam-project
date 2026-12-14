@@ -64,6 +64,7 @@ namespace Game.Scripts.GamePlay.Items.PassiveItems.PassiveItemLevels
 
         public override void RemoveEffects(PlayerCharacterController playerCharacterController)
         {
+            _isOnThreshold = false;
             playerCharacterController.CharacterStats.OnHealthChange -= HandleOnHealthChanged;
             BaseRemove(playerCharacterController);
         }
