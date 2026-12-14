@@ -299,6 +299,7 @@ GameObject:
   - component: {fileID: 5724035808735083106}
   - component: {fileID: 102282943828887475}
   - component: {fileID: 5263400382295034329}
+  - component: {fileID: 3656703656990414712}
   m_Layer: 5
   m_Name: AchievementItem
   m_TagString: Untagged
@@ -351,6 +352,7 @@ MonoBehaviour:
   nameText: {fileID: 738868018305829083}
   iconImage: {fileID: 3400144898266531281}
   uncompletedOverlay: {fileID: 3205739658815512364}
+  glitchEffect: {fileID: 3656703656990414712}
 --- !u!114 &5263400382295034329
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -381,3 +383,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 0.75
+--- !u!114 &3656703656990414712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6466037061202013445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a6a76fd55b4752b412169207348400, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.GamePlay.Drop.UI.DropItemGlitchEffect
+  imageElements:
+  - {fileID: 5263400382295034329}
+  - {fileID: 3400144898266531281}
+  - {fileID: 3205739658815512364}
+  textElements:
+  - {fileID: 738868018305829083}
+  glitchMaterial: {fileID: 2100000, guid: b887547d510260249a848a423a73453c, type: 2}
+  textMeshProMaterial: {fileID: 2100000, guid: fb9d7706840f0d5468e60a9317e47c99, type: 2}
+  glitchDriftImageAmount: 0.2
+  glitchDriftTextAmount: 1

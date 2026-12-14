@@ -208,6 +208,7 @@ public class GameplayManager : MonoBehaviour
         {
             newPersonalScore = true;
             _personalScore = Score;
+            AchievementsManager.Instance.UpdateGoal(AchievementType.HighestScore, Score);
             PlayerPrefs.SetFloat(_personalScoreKey, _personalScore);
         }
         endGameUI.SetScoreText($"Score: {Score}", newPersonalScore);

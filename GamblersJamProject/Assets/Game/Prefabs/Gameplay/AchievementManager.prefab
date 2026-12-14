@@ -45,26 +45,57 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AchievementsManager
   achievementsDefinitions:
-  - AchievementName: Kill 20 Enemies
-    Icon: {fileID: 21300000, guid: 711e54b18d920433a89247353713f9a8, type: 3}
+  - AchievementName: Reach score 1000
+    Icon: {fileID: 21300000, guid: b28f32d5b36ac40a2bc54ab9e8c18309, type: 3}
+    glitched: 0
     AchievementsRules:
-    - AchievementType: 0
+    - AchievementType: 6
       AchivementComparationRuleType: 3
-      Goal: 20
+      Goal: 1000
       AchievementBoolean: 0
-  - AchievementName: Kill 100 Enemies
-    Icon: {fileID: 21300000, guid: 711e54b18d920433a89247353713f9a8, type: 3}
-    AchievementsRules:
-    - AchievementType: 0
-      AchivementComparationRuleType: 3
-      Goal: 100
+    VisibilityRule:
+      AchievementType: 0
+      AchivementComparationRuleType: 0
+      Goal: 0
       AchievementBoolean: 0
-  - AchievementName: Kill 500 Enemies
-    Icon: {fileID: 21300000, guid: 711e54b18d920433a89247353713f9a8, type: 3}
+  - AchievementName: Reach score 5000
+    Icon: {fileID: 21300000, guid: 8140bc0c6fa1d4757b076e71f379b255, type: 3}
+    glitched: 0
     AchievementsRules:
-    - AchievementType: 0
+    - AchievementType: 6
       AchivementComparationRuleType: 3
-      Goal: 500
+      Goal: 5000
+      AchievementBoolean: 0
+    VisibilityRule:
+      AchievementType: 0
+      AchivementComparationRuleType: 0
+      Goal: 0
+      AchievementBoolean: 0
+  - AchievementName: Reach score 10000
+    Icon: {fileID: 21300000, guid: b20fe124770704f798b4cb1fd82971dc, type: 3}
+    glitched: 0
+    AchievementsRules:
+    - AchievementType: 6
+      AchivementComparationRuleType: 3
+      Goal: 10000
+      AchievementBoolean: 0
+    VisibilityRule:
+      AchievementType: 0
+      AchivementComparationRuleType: 0
+      Goal: 0
+      AchievementBoolean: 0
+  - AchievementName: "R\u0336\u0314\u0332e\u0336\u0307\u0359a\u0336\u0311\u034Dc\u0335\u0344\u0359h\u0336\u033F\u0331 \u0334\u030D\u032Es\u0335\u033D\u0319c\u0336\u0360\u0320o\u0334\u0309\u0323r\u0334\u033F\u0345e\u0338\u0309\u032F \u0335\u0315\u035C9\u0338\u030A\u03479\u0334\u0343\u03329\u0336\u030F\u03199\u0334\u0344\u034D9\u0335\u0300\u031C9\u0335\u0306\u0332"
+    Icon: {fileID: 6151109459583706907, guid: 8dbf8415788dda24db74efd7dfd5df09, type: 3}
+    glitched: 1
+    AchievementsRules:
+    - AchievementType: 6
+      AchivementComparationRuleType: 3
+      Goal: 999999
+      AchievementBoolean: 0
+    VisibilityRule:
+      AchievementType: 6
+      AchivementComparationRuleType: 3
+      Goal: 10000
       AchievementBoolean: 0
   achievementsDefaultValues:
   - key: 0
@@ -78,4 +109,6 @@ MonoBehaviour:
   - key: 4
     value: 0
   - key: 5
+    value: 0
+  - key: 6
     value: 0

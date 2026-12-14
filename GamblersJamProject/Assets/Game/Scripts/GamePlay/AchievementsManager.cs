@@ -8,13 +8,21 @@ public class AchievementsDefinition
 {
     public string AchievementName;
     public Sprite Icon;
+    public bool glitched;
     
     public AchievementsRules[] AchievementsRules;
+    public AchievementsRules VisibilityRule;
 
     public bool IsCompleted
     {
         get => PlayerPrefs.GetInt(AchievementName) != 0;
         set => PlayerPrefs.SetInt(AchievementName, value ? 1 : 0);
+    }
+    
+    public bool IsVisible
+    {
+        get => PlayerPrefs.GetInt(AchievementName + "Visible") != 0;
+        set => PlayerPrefs.SetInt(AchievementName + "Visible", value ? 1 : 0);
     }
 }
 
@@ -34,7 +42,8 @@ public enum AchievementType
     SurviveForXTime,
     EquipXItemsInOneGame,
     Timer,
-    Equip
+    Equip,
+    HighestScore,
 }
 public enum AchievementBoolean
 {
@@ -72,6 +81,8 @@ public class AchievementsManager : MonoBehaviour, IResetComponent
     private void Start()
     {
         GameplayManager.Instance.OnEnemyDied += OnEnemyDiedEvent;
+        ResetComponent();
+        VerifyAchievements();
     }
 
     private void OnEnemyDiedEvent(EnemyCharacterController enemyCharacterController)
@@ -110,7 +121,17 @@ public class AchievementsManager : MonoBehaviour, IResetComponent
             {
                 achievementsDefinitions[i].IsCompleted = true;
             }
+
+            if (VerifyAchievementVisible(achievementsDefinitions[i]))
+            {
+                achievementsDefinitions[i].IsVisible = true;
+            }
         }
+    }
+
+    bool VerifyAchievementVisible(AchievementsDefinition achievement)
+    {
+        return VerifyRules(achievement.VisibilityRule);
     }
 
     bool VerifyAchievement(AchievementsDefinition achievementsDefinition)
